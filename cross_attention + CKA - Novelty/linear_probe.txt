@@ -1,0 +1,8 @@
+loaded runs/pcd_xattn_e30_s0/r18_backbone.pth <All keys matched successfully>
+cached features train (126689, 512) val (5000, 512) in 48s
+ep 10: loss 0.612 top1 75.46 top5 92.88
+ep 20: loss 0.554 top1 75.34 top5 93.06
+ep 30: loss 0.488 top1 76.02 top5 93.10
+ep 40: loss 0.485 top1 76.00 top5 93.04
+ep 50: loss 0.494 top1 76.12 top5 93.10
+{"weights": "runs/pcd_xattn_e30_s0/r18_backbone.pth", "protocol": "cached-center-crop", "final_top1": 76.1199951171875, "best_top1": 76.1199951171875}

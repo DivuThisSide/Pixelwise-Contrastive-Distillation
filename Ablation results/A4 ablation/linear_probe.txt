@@ -1,0 +1,13 @@
+loaded runs/A4_pooled_intra_fn_bs128_50ep/r18_backbone.pth <All keys matched successfully>
+cached features train (126689, 512) val (5000, 512) in 77s
+ep 10: loss 0.579 top1 76.42 top5 93.10
+ep 20: loss 0.551 top1 75.40 top5 93.40
+ep 30: loss 0.518 top1 75.74 top5 92.80
+ep 40: loss 0.485 top1 75.64 top5 92.68
+ep 50: loss 0.423 top1 75.84 top5 92.80
+ep 60: loss 0.433 top1 75.66 top5 92.98
+ep 70: loss 0.450 top1 75.88 top5 92.82
+ep 80: loss 0.505 top1 75.82 top5 92.56
+ep 90: loss 0.443 top1 76.06 top5 92.84
+ep 100: loss 0.394 top1 75.94 top5 92.78
+{"weights": "runs/A4_pooled_intra_fn_bs128_50ep/r18_backbone.pth", "protocol": "cached-center-crop", "final_top1": 75.94000101089478, "best_top1": 76.419997215271}

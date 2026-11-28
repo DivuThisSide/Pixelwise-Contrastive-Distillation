@@ -1,0 +1,23 @@
+**Experiment A2 — PCD-DN Ablation**
+
+- Queue: Pooled
+- Intra-negative: OFF
+- FN filter: ON
+- Training epochs: 50
+- Job ID: 10287
+- Job status: COMPLETED (Exit code 0:0)
+- Training duration: 4h 36m
+
+**Cached Linear Probe (Center Crop)**
+- Final Top-1: 76.50%
+- Best Top-1: 76.56%
+- Train features: 126,689 × 512
+- Validation features: 5,000 × 512
+
+**Files preserved**
+- checkpoint_0049.pth.tar
+- r18_backbone.pth
+- Training log: A2_pooled_fn_10287.out
+
+Dataset: ImageNet-100
+Seed: [record actual seed used]

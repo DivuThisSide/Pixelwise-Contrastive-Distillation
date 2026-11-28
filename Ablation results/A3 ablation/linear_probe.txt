@@ -1,0 +1,13 @@
+loaded /home2/home/ankur_d/pcd_project/notebooks/runs/ablation_A3_pooled_intra/r18_backbone.pth <All keys matched successfully>
+cached features train (126689, 512) val (5000, 512) in 51s
+ep 10: loss 0.550 top1 76.54 top5 93.20
+ep 20: loss 0.550 top1 77.18 top5 93.20
+ep 30: loss 0.490 top1 76.72 top5 93.24
+ep 40: loss 0.492 top1 76.52 top5 93.24
+ep 50: loss 0.477 top1 76.54 top5 93.42
+ep 60: loss 0.412 top1 76.86 top5 93.36
+ep 70: loss 0.430 top1 76.56 top5 93.16
+ep 80: loss 0.460 top1 76.76 top5 93.32
+ep 90: loss 0.388 top1 76.98 top5 93.18
+ep 100: loss 0.426 top1 76.96 top5 93.14
+{"weights": "/home2/home/ankur_d/pcd_project/notebooks/runs/ablation_A3_pooled_intra/r18_backbone.pth", "protocol": "cached-center-crop", "final_top1": 76.9599974155426, "best_top1": 77.17999815940857}

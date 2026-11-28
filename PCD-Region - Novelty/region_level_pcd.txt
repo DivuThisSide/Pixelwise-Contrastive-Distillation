@@ -1,0 +1,108 @@
+PCD-R: region-level contrast with teacher-derived regions
+1. Background: what PCD already does
+
+PCD (Pixel-Wise Contrastive Distillation, ICCV 2023) trains a small student (ResNet-18) to imitate a large frozen teacher (MoCo-v3 ResNet-50) with no labels.
+
+An image goes through both networks.
+At a 224-pixel crop, each network produces a 7×7 map of feature vectors, 256-d after the projection heads.
+For each pixel i, the student feature sᵢ should be most similar to the teacher feature tᵢ at the same position, and dissimilar to the negatives: teacher vectors of other images, kept in a 65,536-entry queue.
+
+That is an InfoNCE loss computed per pixel:
+
+L_pixel = − log [ exp(sᵢ·tᵢ/τ) / ( exp(sᵢ·tᵢ/τ) + Σₙ exp(sᵢ·n/τ) ) ]
+
+with τ = 0.2. After pretraining, only the student backbone is kept and used for downstream tasks.
+
+2. The gap PCD-R targets
+
+PCD supervises at the pixel level only. Nothing in the loss says that a group of pixels forms an object, or that the student's object as a whole should look like the teacher's object. Detection and segmentation work on objects and regions, so this middle level matters.
+
+The paper itself shows that image-level distillation alone is worse than pixel-level. Image-level is too coarse; pixel-level is fine-grained but has no notion of grouping. The region level sits in between and hasn't been tested in PCD.
+
+Prior evidence: DetCon (Hénaff et al., ICCV 2021) contrasts features pooled over object masks and reports large pretraining-efficiency gains for detection and segmentation. DetCon got its masks from a handcrafted unsupervised segmenter (Felzenszwalb). PCD already has a strong teacher whose features naturally group similar pixels, so the masks come for free.
+
+3. The method, step by step
+
+This runs for every image in every training step, implemented in pcd/pcd.py.
+
+Step 1: find regions with the teacher (_teacher_regions).
+
+Take the teacher's 7×7 map t (49 vectors, L2-normalised).
+Run cosine k-means with k = 4 clusters for 10 iterations.
+Centres start at 4 distinct random pixels.
+Each pixel joins the centre it is most similar to.
+Each centre becomes the normalised mean of its pixels.
+An empty cluster keeps its old centre.
+Result: each of the 49 pixels gets one of 4 region labels.
+This runs without gradients. It's a fixed, label-free segmentation produced by the teacher.
+
+Step 2: pool features per region (_region_contrastive_loss). For each region r of each image:
+
+r_s = normalise( Σ{i∈r} sᵢ ), r_t = normalise( Σ{i∈r} tᵢ )
+
+The student and teacher are pooled over the same pixels, defined by the teacher's segmentation. Empty regions are dropped. The log value regions_per_img reports how many regions were non-empty on average (≤ 4).
+
+Step 3: contrast regions. Each student region vector must match its own teacher region vector and be pushed away from all the other candidates:
+
+L_region = − log [ exp(r_s·r_t/τ) / ( Σ{all regions r' in batch} exp(r_s·r't/τ) + Σ_{queue} exp(r_s·n/τ) ) ]
+
+Positive: the teacher vector of the same region in the same image.
+Negatives:
+the other regions of the same image (for example, "dog" against "grass"),
+all regions of the other images in the batch,
+the 65,536 queue entries.
+
+Step 4: combine.
+
+L = L_pixel + λ · L_region, λ = --region-weight = 1.0
+
+The total is averaged over the two augmented views. Gradients reach only the student, because the teacher and its regions are detached.
+
+Why this should help:
+
+Object-level structure. The student must produce region features that summarise objects the way the teacher does.
+Telling parts of one image apart. Same-image negatives force the student to distinguish the parts of a scene. Vanilla PCD never does this, because all its negatives come from other images.
+A stabler signal. A region vector averages about 12 pixels, so it is less noisy than single-pixel targets, which suits a short training schedule.
+4. Experimental design: the three runs
+Run	Loss	Role
+pcd	L_pixel	Baseline
+pcd_region	L_pixel + L_region (k = 4)	The technique
+pcd_region_k1	L_pixel + L_region (k = 1)	Control
+
+Why the k = 1 control matters. With one region, the "region" is the whole image. The region loss then reduces to image-level contrast (mean-pooled student vs mean-pooled teacher), which a test in tests/test_pcd_dn.py checks. So pcd_region_k1 has exactly the same extra loss machinery, but no regions.
+
+Comparing pcd_region against pcd_region_k1 isolates the effect of the regions themselves. Comparing either one against pcd measures the effect of adding any extra pooled loss. Without this control, a gain could be wrongly credited to the regions.
+
+Held constant across all runs:
+
+student, teacher and data (ImageNet-100, about 126k training images),
+20 epochs with 2 warm-up epochs,
+batch size 256, LARS optimizer, bf16 mixed precision,
+queue, temperature and MHSA head,
+seed 0.
+
+Evaluation: the backbone is frozen and its features are cached, then a linear classifier is trained for 50 epochs and evaluated by top-1 on the ImageNet-100 validation set. This is the cached probe protocol.
+
+5. Hypotheses and how to read the results
+Result	Interpretation
+pcd_region > pcd_region_k1 > pcd	Regions add value beyond an extra global loss. This is the claim you want.
+pcd_region > pcd ≈ pcd_region_k1	Regions help, and image-level contrast doesn't. This is also a strong claim.
+pcd_region ≈ pcd_region_k1 > pcd	Gains come from the global term, not from the regions.
+All about equal	No effect detectable at this scale and with this probe.
+pcd_region < pcd	The region loss hurts (see the risks below).
+
+Logged diagnostics in runs/<run>/stdout.txt, per iteration:
+
+region_loss: should fall steadily. A loss that stays flat suggests the student can't follow the region structure.
+regions_per_img: about 4 means the clusters are non-degenerate. Values near 1–2 mean k-means keeps collapsing, so the teacher sees most images as one or two regions.
+6. Known limitations and risks
+Over-segmentation creates false negatives. If k-means splits one object into two clusters, those two regions push each other apart even though they're the same object. DetCon has the same weakness. The queue false-negative filter from PCD-DN isn't applied here.
+Coarse resolution. A 7×7 map with 4 regions means each region averages only about 12 pixels, and region boundaries are blocky.
+The probe measures image classification. A region-level objective should mainly help dense tasks such as detection and segmentation, which a linear classifier on pooled features underestimates. A gain on dense tasks could therefore look like no effect here.
+Statistical power. With one seed and 20 epochs, differences under about 1 point aren't reliable. Rerun with seeds 0, 1 and 2 before claiming a result.
+Same-view only. Regions are defined on the teacher's view of the same crop, so the loss requires --pair-mode same, which is the default.
+7. Natural follow-ups (once the first result is in)
+Sweep k (2, 4, 8) to find the right granularity.
+Combine with PCD-SP (dn_softpos_region): soft positives inside the image plus region contrast.
+Dense evaluation (Hummingbird-style nearest-neighbour segmentation on Pascal VOC) to measure what the method actually targets.
+Drop same-image negatives, contrasting only against other images, to test whether the "distinguish the parts of a scene" component helps or hurts.

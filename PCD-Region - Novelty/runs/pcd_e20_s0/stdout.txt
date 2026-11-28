@@ -1,0 +1,2253 @@
+/home2/home/sargam_g/dl_proj/pcd/main_pcd.py:127: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn(
+[rank1]:[W1125 12:52:19.151188594 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 1]  using GPU 1 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank2]:[W1125 12:52:19.333993112 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 2]  using GPU 2 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank0]:[W1125 12:52:19.352157403 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 0]  using GPU 0 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+2026-11-25 12:52:20.102 +00:00 | INFO     | __mp_main__:main_worker:226 - Data is ready.
+2026-11-25 12:52:21.493 +00:00 | INFO     | __mp_main__:main_worker:239 - PCD(
+  (student): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(512, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (4): Conv2d(256, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (5): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (6): ReLU(inplace=True)
+      (7): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+    (2): MHSA2d(
+      heads=8, head_dim=64, residual=False, pos_enc=None
+      (qkv): Conv2d(256, 1536, kernel_size=(1, 1), stride=(1, 1))
+      (proj): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+  (teacher): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (4): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (5): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(2048, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): SpatialReLU()
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+  )
+)
+2026-11-25 12:52:21.495 +00:00 | INFO     | __mp_main__:main_worker:240 - Model is ready.
+2026-11-25 12:52:21.551 +00:00 | INFO     | __mp_main__:main_worker:279 - amp: True (bf16)
+2026-11-25 12:52:21.552 +00:00 | INFO     | __mp_main__:main_worker:295 - Optimizer is ready.
+2026-11-25 12:52:21.552 +00:00 | INFO     | __mp_main__:main_worker:322 - Start training.
+Use GPU: 0 for training
+teacher backbone: <All keys matched successfully>
+teacher projector: <All keys matched successfully>
+2026-11-25 12:53:06.792 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [1/164], eta: 1d.17h.12m, loss: 11.12 (11.12), lr: 0.0000
+2026-11-25 12:53:11.849 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [11/164], eta: 0d.4h.9m, loss: 10.99 (10.77), lr: 0.0305
+2026-11-25 12:53:16.958 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [21/164], eta: 0d.2h.23m, loss: 10.91 (10.89), lr: 0.0610
+2026-11-25 12:53:22.058 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [31/164], eta: 0d.1h.45m, loss: 10.92 (10.95), lr: 0.0915
+2026-11-25 12:53:27.468 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [41/164], eta: 0d.1h.26m, loss: 10.91 (10.87), lr: 0.1220
+2026-11-25 12:53:32.145 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [51/164], eta: 0d.1h.14m, loss: 10.90 (10.80), lr: 0.1524
+2026-11-25 12:53:36.835 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [61/164], eta: 0d.1h.6m, loss: 10.88 (10.73), lr: 0.1829
+2026-11-25 12:53:41.536 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [71/164], eta: 0d.1h.0m, loss: 10.85 (10.64), lr: 0.2134
+2026-11-25 12:53:46.256 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [81/164], eta: 0d.0h.55m, loss: 10.81 (10.50), lr: 0.2439
+2026-11-25 12:53:50.983 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [91/164], eta: 0d.0h.52m, loss: 10.77 (10.39), lr: 0.2744
+2026-11-25 12:53:55.723 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [101/164], eta: 0d.0h.49m, loss: 10.73 (10.39), lr: 0.3049
+2026-11-25 12:54:00.470 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [111/164], eta: 0d.0h.47m, loss: 10.70 (10.39), lr: 0.3354
+2026-11-25 12:54:05.219 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [121/164], eta: 0d.0h.45m, loss: 10.68 (10.40), lr: 0.3659
+2026-11-25 12:54:09.986 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [131/164], eta: 0d.0h.43m, loss: 10.65 (10.38), lr: 0.3963
+2026-11-25 12:54:14.755 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [141/164], eta: 0d.0h.42m, loss: 10.63 (10.37), lr: 0.4268
+2026-11-25 12:54:19.543 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [151/164], eta: 0d.0h.40m, loss: 10.61 (10.35), lr: 0.4573
+2026-11-25 12:54:24.343 +00:00 | INFO     | __mp_main__:train:435 - epoch: [1/20], iter: [161/164], eta: 0d.0h.39m, loss: 10.60 (10.34), lr: 0.4878
+2026-11-25 12:54:30.427 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [1/164], eta: 0d.0h.40m, loss: 10.59 (10.33), lr: 0.5000
+2026-11-25 12:54:35.208 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [11/164], eta: 0d.0h.39m, loss: 10.58 (10.33), lr: 0.5305
+2026-11-25 12:54:39.991 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [21/164], eta: 0d.0h.38m, loss: 10.56 (10.32), lr: 0.5610
+2026-11-25 12:54:44.786 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [31/164], eta: 0d.0h.37m, loss: 10.55 (10.33), lr: 0.5915
+2026-11-25 12:54:49.590 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [41/164], eta: 0d.0h.36m, loss: 10.54 (10.33), lr: 0.6220
+2026-11-25 12:54:54.408 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [51/164], eta: 0d.0h.36m, loss: 10.53 (10.31), lr: 0.6524
+2026-11-25 12:54:59.228 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [61/164], eta: 0d.0h.35m, loss: 10.52 (10.33), lr: 0.6829
+2026-11-25 12:55:04.056 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [71/164], eta: 0d.0h.34m, loss: 10.51 (10.31), lr: 0.7134
+2026-11-25 12:55:08.890 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [81/164], eta: 0d.0h.34m, loss: 10.50 (10.31), lr: 0.7439
+2026-11-25 12:55:13.725 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [91/164], eta: 0d.0h.33m, loss: 10.50 (10.30), lr: 0.7744
+2026-11-25 12:55:18.568 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [101/164], eta: 0d.0h.33m, loss: 10.49 (10.30), lr: 0.8049
+2026-11-25 12:55:23.420 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [111/164], eta: 0d.0h.33m, loss: 10.48 (10.30), lr: 0.8354
+2026-11-25 12:55:28.281 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [121/164], eta: 0d.0h.32m, loss: 10.48 (10.29), lr: 0.8659
+2026-11-25 12:55:33.142 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [131/164], eta: 0d.0h.32m, loss: 10.47 (10.28), lr: 0.8963
+2026-11-25 12:55:38.011 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [141/164], eta: 0d.0h.31m, loss: 10.46 (10.28), lr: 0.9268
+2026-11-25 12:55:42.890 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [151/164], eta: 0d.0h.31m, loss: 10.46 (10.27), lr: 0.9573
+2026-11-25 12:55:47.772 +00:00 | INFO     | __mp_main__:train:435 - epoch: [2/20], iter: [161/164], eta: 0d.0h.31m, loss: 10.45 (10.26), lr: 0.9878
+2026-11-25 12:55:54.442 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [1/164], eta: 0d.0h.31m, loss: 10.45 (10.26), lr: 1.0000
+2026-11-25 12:55:59.725 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [11/164], eta: 0d.0h.31m, loss: 10.44 (10.26), lr: 1.0000
+2026-11-25 12:56:04.570 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [21/164], eta: 0d.0h.30m, loss: 10.44 (10.25), lr: 0.9999
+2026-11-25 12:56:09.437 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [31/164], eta: 0d.0h.30m, loss: 10.43 (10.22), lr: 0.9997
+2026-11-25 12:56:14.294 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [41/164], eta: 0d.0h.30m, loss: 10.42 (10.22), lr: 0.9995
+2026-11-25 12:56:19.169 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [51/164], eta: 0d.0h.30m, loss: 10.42 (10.24), lr: 0.9993
+2026-11-25 12:56:24.039 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [61/164], eta: 0d.0h.29m, loss: 10.41 (10.21), lr: 0.9990
+2026-11-25 12:56:28.917 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [71/164], eta: 0d.0h.29m, loss: 10.41 (10.20), lr: 0.9986
+2026-11-25 12:56:33.794 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [81/164], eta: 0d.0h.29m, loss: 10.40 (10.19), lr: 0.9982
+2026-11-25 12:56:38.679 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [91/164], eta: 0d.0h.29m, loss: 10.40 (10.19), lr: 0.9977
+2026-11-25 12:56:43.579 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [101/164], eta: 0d.0h.28m, loss: 10.39 (10.16), lr: 0.9972
+2026-11-25 12:56:48.489 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [111/164], eta: 0d.0h.28m, loss: 10.39 (10.17), lr: 0.9966
+2026-11-25 12:56:53.389 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [121/164], eta: 0d.0h.28m, loss: 10.38 (10.17), lr: 0.9959
+2026-11-25 12:56:58.298 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [131/164], eta: 0d.0h.28m, loss: 10.38 (10.12), lr: 0.9952
+2026-11-25 12:57:03.214 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [141/164], eta: 0d.0h.27m, loss: 10.37 (10.12), lr: 0.9945
+2026-11-25 12:57:08.116 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [151/164], eta: 0d.0h.27m, loss: 10.37 (10.14), lr: 0.9936
+2026-11-25 12:57:13.025 +00:00 | INFO     | __mp_main__:train:435 - epoch: [3/20], iter: [161/164], eta: 0d.0h.27m, loss: 10.36 (10.13), lr: 0.9928
+2026-11-25 12:57:19.293 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [1/164], eta: 0d.0h.27m, loss: 10.36 (10.17), lr: 0.9924
+2026-11-25 12:57:25.278 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [11/164], eta: 0d.0h.27m, loss: 10.36 (10.14), lr: 0.9915
+2026-11-25 12:57:30.154 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [21/164], eta: 0d.0h.27m, loss: 10.35 (10.09), lr: 0.9904
+2026-11-25 12:57:35.040 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [31/164], eta: 0d.0h.27m, loss: 10.35 (10.09), lr: 0.9894
+2026-11-25 12:57:39.928 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [41/164], eta: 0d.0h.27m, loss: 10.34 (10.10), lr: 0.9883
+2026-11-25 12:57:44.825 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [51/164], eta: 0d.0h.26m, loss: 10.34 (10.07), lr: 0.9871
+2026-11-25 12:57:49.756 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [61/164], eta: 0d.0h.26m, loss: 10.33 (10.08), lr: 0.9859
+2026-11-25 12:57:54.667 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [71/164], eta: 0d.0h.26m, loss: 10.33 (10.07), lr: 0.9846
+2026-11-25 12:57:59.587 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [81/164], eta: 0d.0h.26m, loss: 10.32 (10.06), lr: 0.9832
+2026-11-25 12:58:04.506 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [91/164], eta: 0d.0h.26m, loss: 10.32 (10.06), lr: 0.9818
+2026-11-25 12:58:09.455 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [101/164], eta: 0d.0h.26m, loss: 10.31 (10.05), lr: 0.9804
+2026-11-25 12:58:14.381 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [111/164], eta: 0d.0h.25m, loss: 10.31 (10.06), lr: 0.9789
+2026-11-25 12:58:19.307 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [121/164], eta: 0d.0h.25m, loss: 10.31 (10.04), lr: 0.9773
+2026-11-25 12:58:24.233 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [131/164], eta: 0d.0h.25m, loss: 10.30 (10.03), lr: 0.9757
+2026-11-25 12:58:29.160 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [141/164], eta: 0d.0h.25m, loss: 10.30 (10.06), lr: 0.9741
+2026-11-25 12:58:34.091 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [151/164], eta: 0d.0h.25m, loss: 10.29 (10.02), lr: 0.9723
+2026-11-25 12:58:39.014 +00:00 | INFO     | __mp_main__:train:435 - epoch: [4/20], iter: [161/164], eta: 0d.0h.25m, loss: 10.29 (10.00), lr: 0.9706
+W1125 12:58:51.989000 3354738 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 3354814 via signal SIGTERM
+W1125 12:58:51.990000 3354738 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 3354816 via signal SIGTERM
+Traceback (most recent call last):
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 439, in <module>
+    main()
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 153, in main
+    mp.spawn(main_worker, nprocs=ngpus_per_node, args=(ngpus_per_node, args))
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 196, in join
+    raise ProcessExitedException(
+torch.multiprocessing.spawn.ProcessExitedException: process 1 terminated with signal SIGTERM
+/home2/home/sargam_g/pcd_env/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 176 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/home2/home/sargam_g/dl_proj/pcd/main_pcd.py:127: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn(
+[rank1]:[W1125 13:21:48.959872627 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 1]  using GPU 1 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank2]:[W1125 13:21:49.337390847 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 2]  using GPU 2 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank0]:[W1125 13:21:49.337538575 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 0]  using GPU 0 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+2026-11-25 13:21:50.071 +00:00 | INFO     | __mp_main__:main_worker:226 - Data is ready.
+2026-11-25 13:21:52.093 +00:00 | INFO     | __mp_main__:main_worker:239 - PCD(
+  (student): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(512, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (4): Conv2d(256, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (5): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (6): ReLU(inplace=True)
+      (7): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+    (2): MHSA2d(
+      heads=8, head_dim=64, residual=False, pos_enc=None
+      (qkv): Conv2d(256, 1536, kernel_size=(1, 1), stride=(1, 1))
+      (proj): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+  (teacher): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (4): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (5): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(2048, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): SpatialReLU()
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+  )
+)
+2026-11-25 13:21:52.096 +00:00 | INFO     | __mp_main__:main_worker:240 - Model is ready.
+2026-11-25 13:21:52.152 +00:00 | INFO     | __mp_main__:main_worker:279 - amp: True (bf16)
+2026-11-25 13:21:52.152 +00:00 | INFO     | __mp_main__:main_worker:295 - Optimizer is ready.
+2026-11-25 13:21:52.153 +00:00 | INFO     | __mp_main__:main_worker:301 - => loading checkpoint 'runs/pcd_e20_s0/checkpoint_last.pth.tar'
+2026-11-25 13:21:52.293 +00:00 | INFO     | __mp_main__:main_worker:314 - => loaded checkpoint 'runs/pcd_e20_s0/checkpoint_last.pth.tar' (epoch 4)
+2026-11-25 13:21:52.294 +00:00 | INFO     | __mp_main__:main_worker:322 - Start training.
+Use GPU: 0 for training
+teacher backbone: <All keys matched successfully>
+teacher projector: <All keys matched successfully>
+2026-11-25 13:22:33.187 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [1/164], eta: 1d.5h.47m, loss: 10.00 (10.00), lr: 0.9698
+2026-11-25 13:22:38.494 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [11/164], eta: 0d.3h.2m, loss: 9.99 (10.01), lr: 0.9680
+2026-11-25 13:22:43.542 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [21/164], eta: 0d.1h.45m, loss: 10.00 (10.03), lr: 0.9661
+2026-11-25 13:22:48.547 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [31/164], eta: 0d.1h.18m, loss: 9.99 (9.99), lr: 0.9641
+2026-11-25 13:22:53.568 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [41/164], eta: 0d.1h.4m, loss: 9.99 (10.01), lr: 0.9621
+2026-11-25 13:22:58.636 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [51/164], eta: 0d.0h.55m, loss: 9.99 (9.94), lr: 0.9601
+2026-11-25 13:23:03.355 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [61/164], eta: 0d.0h.49m, loss: 9.99 (9.98), lr: 0.9580
+2026-11-25 13:23:08.074 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [71/164], eta: 0d.0h.45m, loss: 9.98 (9.97), lr: 0.9558
+2026-11-25 13:23:12.806 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [81/164], eta: 0d.0h.42m, loss: 9.98 (9.98), lr: 0.9536
+2026-11-25 13:23:17.554 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [91/164], eta: 0d.0h.39m, loss: 9.98 (9.97), lr: 0.9513
+2026-11-25 13:23:22.321 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [101/164], eta: 0d.0h.37m, loss: 9.98 (9.93), lr: 0.9490
+2026-11-25 13:23:27.088 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [111/164], eta: 0d.0h.35m, loss: 9.97 (9.94), lr: 0.9467
+2026-11-25 13:23:31.866 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [121/164], eta: 0d.0h.34m, loss: 9.97 (9.89), lr: 0.9442
+2026-11-25 13:23:36.656 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [131/164], eta: 0d.0h.33m, loss: 9.97 (9.92), lr: 0.9418
+2026-11-25 13:23:41.457 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [141/164], eta: 0d.0h.32m, loss: 9.96 (9.92), lr: 0.9393
+2026-11-25 13:23:46.266 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [151/164], eta: 0d.0h.31m, loss: 9.96 (9.98), lr: 0.9367
+2026-11-25 13:23:51.084 +00:00 | INFO     | __mp_main__:train:435 - epoch: [5/20], iter: [161/164], eta: 0d.0h.30m, loss: 9.96 (9.89), lr: 0.9341
+2026-11-25 13:23:58.728 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [1/164], eta: 0d.0h.31m, loss: 9.96 (9.91), lr: 0.9330
+2026-11-25 13:24:03.534 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [11/164], eta: 0d.0h.30m, loss: 9.95 (9.91), lr: 0.9303
+2026-11-25 13:24:08.357 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [21/164], eta: 0d.0h.29m, loss: 9.95 (9.88), lr: 0.9276
+2026-11-25 13:24:13.192 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [31/164], eta: 0d.0h.28m, loss: 9.95 (9.89), lr: 0.9248
+2026-11-25 13:24:18.036 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [41/164], eta: 0d.0h.28m, loss: 9.94 (9.88), lr: 0.9220
+2026-11-25 13:24:22.890 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [51/164], eta: 0d.0h.27m, loss: 9.94 (9.91), lr: 0.9191
+2026-11-25 13:24:27.755 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [61/164], eta: 0d.0h.27m, loss: 9.94 (9.86), lr: 0.9162
+2026-11-25 13:24:32.629 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [71/164], eta: 0d.0h.26m, loss: 9.93 (9.88), lr: 0.9132
+2026-11-25 13:24:37.509 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [81/164], eta: 0d.0h.26m, loss: 9.93 (9.84), lr: 0.9102
+2026-11-25 13:24:42.402 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [91/164], eta: 0d.0h.26m, loss: 9.93 (9.84), lr: 0.9071
+2026-11-25 13:24:47.298 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [101/164], eta: 0d.0h.25m, loss: 9.92 (9.81), lr: 0.9040
+2026-11-25 13:24:52.200 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [111/164], eta: 0d.0h.25m, loss: 9.92 (9.83), lr: 0.9008
+2026-11-25 13:24:57.101 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [121/164], eta: 0d.0h.25m, loss: 9.92 (9.84), lr: 0.8976
+2026-11-25 13:25:02.018 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [131/164], eta: 0d.0h.24m, loss: 9.92 (9.87), lr: 0.8944
+2026-11-25 13:25:06.936 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [141/164], eta: 0d.0h.24m, loss: 9.91 (9.82), lr: 0.8911
+2026-11-25 13:25:11.859 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [151/164], eta: 0d.0h.24m, loss: 9.91 (9.80), lr: 0.8878
+2026-11-25 13:25:16.793 +00:00 | INFO     | __mp_main__:train:435 - epoch: [6/20], iter: [161/164], eta: 0d.0h.23m, loss: 9.91 (9.82), lr: 0.8844
+2026-11-25 13:25:24.771 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [1/164], eta: 0d.0h.24m, loss: 9.91 (9.81), lr: 0.8830
+2026-11-25 13:25:29.663 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [11/164], eta: 0d.0h.24m, loss: 9.90 (9.82), lr: 0.8796
+2026-11-25 13:25:34.562 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [21/164], eta: 0d.0h.23m, loss: 9.90 (9.79), lr: 0.8761
+2026-11-25 13:25:39.472 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [31/164], eta: 0d.0h.23m, loss: 9.90 (9.79), lr: 0.8726
+2026-11-25 13:25:44.390 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [41/164], eta: 0d.0h.23m, loss: 9.89 (9.78), lr: 0.8690
+2026-11-25 13:25:49.316 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [51/164], eta: 0d.0h.23m, loss: 9.89 (9.72), lr: 0.8654
+2026-11-25 13:25:54.241 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [61/164], eta: 0d.0h.22m, loss: 9.89 (9.79), lr: 0.8617
+2026-11-25 13:25:59.176 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [71/164], eta: 0d.0h.22m, loss: 9.89 (9.74), lr: 0.8580
+2026-11-25 13:26:04.117 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [81/164], eta: 0d.0h.22m, loss: 9.88 (9.74), lr: 0.8543
+2026-11-25 13:26:09.073 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [91/164], eta: 0d.0h.22m, loss: 9.88 (9.77), lr: 0.8505
+2026-11-25 13:26:14.031 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [101/164], eta: 0d.0h.22m, loss: 9.88 (9.74), lr: 0.8467
+2026-11-25 13:26:18.991 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [111/164], eta: 0d.0h.21m, loss: 9.87 (9.77), lr: 0.8429
+2026-11-25 13:26:23.953 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [121/164], eta: 0d.0h.21m, loss: 9.87 (9.74), lr: 0.8390
+2026-11-25 13:26:28.920 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [131/164], eta: 0d.0h.21m, loss: 9.87 (9.78), lr: 0.8350
+2026-11-25 13:26:33.891 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [141/164], eta: 0d.0h.21m, loss: 9.87 (9.75), lr: 0.8311
+2026-11-25 13:26:38.868 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [151/164], eta: 0d.0h.21m, loss: 9.86 (9.66), lr: 0.8271
+2026-11-25 13:26:43.843 +00:00 | INFO     | __mp_main__:train:435 - epoch: [7/20], iter: [161/164], eta: 0d.0h.21m, loss: 9.86 (9.68), lr: 0.8230
+2026-11-25 13:26:50.697 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [1/164], eta: 0d.0h.21m, loss: 9.86 (9.74), lr: 0.8214
+2026-11-25 13:26:55.905 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [11/164], eta: 0d.0h.21m, loss: 9.86 (9.70), lr: 0.8173
+2026-11-25 13:27:00.852 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [21/164], eta: 0d.0h.20m, loss: 9.85 (9.74), lr: 0.8132
+2026-11-25 13:27:05.808 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [31/164], eta: 0d.0h.20m, loss: 9.85 (9.71), lr: 0.8090
+2026-11-25 13:27:10.774 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [41/164], eta: 0d.0h.20m, loss: 9.85 (9.70), lr: 0.8048
+2026-11-25 13:27:15.745 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [51/164], eta: 0d.0h.20m, loss: 9.85 (9.72), lr: 0.8006
+2026-11-25 13:27:20.719 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [61/164], eta: 0d.0h.20m, loss: 9.84 (9.69), lr: 0.7963
+2026-11-25 13:27:25.707 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [71/164], eta: 0d.0h.20m, loss: 9.84 (9.66), lr: 0.7920
+2026-11-25 13:27:30.692 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [81/164], eta: 0d.0h.19m, loss: 9.84 (9.68), lr: 0.7877
+2026-11-25 13:27:35.692 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [91/164], eta: 0d.0h.19m, loss: 9.84 (9.67), lr: 0.7833
+2026-11-25 13:27:40.693 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [101/164], eta: 0d.0h.19m, loss: 9.83 (9.65), lr: 0.7789
+2026-11-25 13:27:45.690 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [111/164], eta: 0d.0h.19m, loss: 9.83 (9.67), lr: 0.7745
+2026-11-25 13:27:50.693 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [121/164], eta: 0d.0h.19m, loss: 9.83 (9.68), lr: 0.7700
+2026-11-25 13:27:55.692 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [131/164], eta: 0d.0h.19m, loss: 9.82 (9.68), lr: 0.7655
+2026-11-25 13:28:00.690 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [141/164], eta: 0d.0h.19m, loss: 9.82 (9.66), lr: 0.7610
+2026-11-25 13:28:05.688 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [151/164], eta: 0d.0h.18m, loss: 9.82 (9.67), lr: 0.7564
+2026-11-25 13:28:10.687 +00:00 | INFO     | __mp_main__:train:435 - epoch: [8/20], iter: [161/164], eta: 0d.0h.18m, loss: 9.82 (9.67), lr: 0.7518
+2026-11-25 13:28:17.764 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [1/164], eta: 0d.0h.18m, loss: 9.82 (9.63), lr: 0.7500
+2026-11-25 13:28:22.990 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [11/164], eta: 0d.0h.18m, loss: 9.81 (9.65), lr: 0.7454
+2026-11-25 13:28:27.951 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [21/164], eta: 0d.0h.18m, loss: 9.81 (9.65), lr: 0.7407
+2026-11-25 13:28:32.925 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [31/164], eta: 0d.0h.18m, loss: 9.81 (9.63), lr: 0.7361
+W1125 13:28:41.637000 3385014 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 3385093 via signal SIGTERM
+W1125 13:28:41.638000 3385014 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 3385095 via signal SIGTERM
+Traceback (most recent call last):
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 439, in <module>
+    main()
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 153, in main
+    mp.spawn(main_worker, nprocs=ngpus_per_node, args=(ngpus_per_node, args))
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 196, in join
+    raise ProcessExitedException(
+torch.multiprocessing.spawn.ProcessExitedException: process 1 terminated with signal SIGTERM
+/home2/home/sargam_g/pcd_env/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 176 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/home2/home/sargam_g/dl_proj/pcd/main_pcd.py:127: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn(
+[rank1]:[W1125 13:29:06.444043239 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 1]  using GPU 1 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank0]:[W1125 13:29:06.456624097 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 0]  using GPU 0 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank2]:[W1125 13:29:06.456667116 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 2]  using GPU 2 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+2026-11-25 13:29:07.283 +00:00 | INFO     | __mp_main__:main_worker:226 - Data is ready.
+2026-11-25 13:29:08.851 +00:00 | INFO     | __mp_main__:main_worker:239 - PCD(
+  (student): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(512, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (4): Conv2d(256, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (5): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (6): ReLU(inplace=True)
+      (7): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+    (2): MHSA2d(
+      heads=8, head_dim=64, residual=False, pos_enc=None
+      (qkv): Conv2d(256, 1536, kernel_size=(1, 1), stride=(1, 1))
+      (proj): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+  (teacher): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (4): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (5): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(2048, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): SpatialReLU()
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+  )
+)
+2026-11-25 13:29:08.853 +00:00 | INFO     | __mp_main__:main_worker:240 - Model is ready.
+2026-11-25 13:29:08.929 +00:00 | INFO     | __mp_main__:main_worker:279 - amp: True (bf16)
+2026-11-25 13:29:08.930 +00:00 | INFO     | __mp_main__:main_worker:295 - Optimizer is ready.
+2026-11-25 13:29:08.930 +00:00 | INFO     | __mp_main__:main_worker:301 - => loading checkpoint 'runs/pcd_e20_s0/checkpoint_last.pth.tar'
+2026-11-25 13:29:09.079 +00:00 | INFO     | __mp_main__:main_worker:314 - => loaded checkpoint 'runs/pcd_e20_s0/checkpoint_last.pth.tar' (epoch 8)
+2026-11-25 13:29:09.080 +00:00 | INFO     | __mp_main__:main_worker:322 - Start training.
+Use GPU: 0 for training
+teacher backbone: <All keys matched successfully>
+teacher projector: <All keys matched successfully>
+2026-11-25 13:29:53.017 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [1/164], eta: 1d.0h.0m, loss: 9.62 (9.62), lr: 0.7500
+2026-11-25 13:29:58.269 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [11/164], eta: 0d.2h.25m, loss: 9.64 (9.64), lr: 0.7454
+2026-11-25 13:30:03.464 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [21/164], eta: 0d.1h.24m, loss: 9.64 (9.65), lr: 0.7407
+2026-11-25 13:30:08.574 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [31/164], eta: 0d.1h.1m, loss: 9.64 (9.63), lr: 0.7361
+2026-11-25 13:30:13.789 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [41/164], eta: 0d.0h.50m, loss: 9.64 (9.67), lr: 0.7313
+2026-11-25 13:30:18.547 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [51/164], eta: 0d.0h.43m, loss: 9.64 (9.61), lr: 0.7266
+2026-11-25 13:30:23.324 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [61/164], eta: 0d.0h.38m, loss: 9.64 (9.60), lr: 0.7219
+2026-11-25 13:30:28.110 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [71/164], eta: 0d.0h.35m, loss: 9.63 (9.65), lr: 0.7171
+2026-11-25 13:30:32.908 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [81/164], eta: 0d.0h.32m, loss: 9.63 (9.61), lr: 0.7123
+2026-11-25 13:30:37.720 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [91/164], eta: 0d.0h.30m, loss: 9.63 (9.64), lr: 0.7074
+2026-11-25 13:30:42.555 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [101/164], eta: 0d.0h.28m, loss: 9.63 (9.63), lr: 0.7026
+2026-11-25 13:30:47.403 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [111/164], eta: 0d.0h.27m, loss: 9.63 (9.63), lr: 0.6977
+2026-11-25 13:30:52.259 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [121/164], eta: 0d.0h.26m, loss: 9.63 (9.66), lr: 0.6928
+2026-11-25 13:30:57.122 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [131/164], eta: 0d.0h.25m, loss: 9.63 (9.61), lr: 0.6879
+2026-11-25 13:31:02.001 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [141/164], eta: 0d.0h.24m, loss: 9.63 (9.60), lr: 0.6830
+2026-11-25 13:31:06.890 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [151/164], eta: 0d.0h.23m, loss: 9.62 (9.60), lr: 0.6780
+2026-11-25 13:31:11.786 +00:00 | INFO     | __mp_main__:train:435 - epoch: [9/20], iter: [161/164], eta: 0d.0h.22m, loss: 9.62 (9.59), lr: 0.6730
+2026-11-25 13:31:18.697 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [1/164], eta: 0d.0h.23m, loss: 9.62 (9.62), lr: 0.6710
+2026-11-25 13:31:23.561 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [11/164], eta: 0d.0h.22m, loss: 9.62 (9.59), lr: 0.6660
+2026-11-25 13:31:28.441 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [21/164], eta: 0d.0h.22m, loss: 9.62 (9.60), lr: 0.6610
+2026-11-25 13:31:33.337 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [31/164], eta: 0d.0h.21m, loss: 9.62 (9.57), lr: 0.6559
+2026-11-25 13:31:38.248 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [41/164], eta: 0d.0h.21m, loss: 9.62 (9.60), lr: 0.6509
+2026-11-25 13:31:43.158 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [51/164], eta: 0d.0h.20m, loss: 9.61 (9.58), lr: 0.6458
+2026-11-25 13:31:48.085 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [61/164], eta: 0d.0h.20m, loss: 9.61 (9.58), lr: 0.6407
+2026-11-25 13:31:53.017 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [71/164], eta: 0d.0h.19m, loss: 9.61 (9.61), lr: 0.6356
+2026-11-25 13:31:57.962 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [81/164], eta: 0d.0h.19m, loss: 9.61 (9.57), lr: 0.6304
+2026-11-25 13:32:02.908 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [91/164], eta: 0d.0h.19m, loss: 9.61 (9.56), lr: 0.6253
+2026-11-25 13:32:07.864 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [101/164], eta: 0d.0h.19m, loss: 9.60 (9.52), lr: 0.6201
+2026-11-25 13:32:12.821 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [111/164], eta: 0d.0h.18m, loss: 9.60 (9.58), lr: 0.6150
+2026-11-25 13:32:17.792 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [121/164], eta: 0d.0h.18m, loss: 9.60 (9.54), lr: 0.6098
+2026-11-25 13:32:22.764 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [131/164], eta: 0d.0h.18m, loss: 9.60 (9.56), lr: 0.6046
+2026-11-25 13:32:27.759 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [141/164], eta: 0d.0h.17m, loss: 9.60 (9.53), lr: 0.5994
+2026-11-25 13:32:32.751 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [151/164], eta: 0d.0h.17m, loss: 9.60 (9.49), lr: 0.5942
+2026-11-25 13:32:37.730 +00:00 | INFO     | __mp_main__:train:435 - epoch: [10/20], iter: [161/164], eta: 0d.0h.17m, loss: 9.59 (9.50), lr: 0.5889
+2026-11-25 13:32:45.880 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [1/164], eta: 0d.0h.17m, loss: 9.59 (9.53), lr: 0.5868
+2026-11-25 13:32:50.814 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [11/164], eta: 0d.0h.17m, loss: 9.59 (9.55), lr: 0.5816
+2026-11-25 13:32:55.757 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [21/164], eta: 0d.0h.17m, loss: 9.59 (9.56), lr: 0.5763
+2026-11-25 13:33:00.711 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [31/164], eta: 0d.0h.17m, loss: 9.59 (9.53), lr: 0.5711
+2026-11-25 13:33:05.676 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [41/164], eta: 0d.0h.16m, loss: 9.59 (9.51), lr: 0.5658
+2026-11-25 13:33:10.645 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [51/164], eta: 0d.0h.16m, loss: 9.58 (9.47), lr: 0.5605
+2026-11-25 13:33:15.623 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [61/164], eta: 0d.0h.16m, loss: 9.58 (9.45), lr: 0.5552
+2026-11-25 13:33:20.605 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [71/164], eta: 0d.0h.16m, loss: 9.58 (9.52), lr: 0.5499
+2026-11-25 13:33:25.601 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [81/164], eta: 0d.0h.16m, loss: 9.58 (9.53), lr: 0.5446
+2026-11-25 13:33:30.604 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [91/164], eta: 0d.0h.15m, loss: 9.58 (9.51), lr: 0.5393
+2026-11-25 13:33:35.601 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [101/164], eta: 0d.0h.15m, loss: 9.58 (9.54), lr: 0.5340
+2026-11-25 13:33:40.600 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [111/164], eta: 0d.0h.15m, loss: 9.57 (9.54), lr: 0.5287
+2026-11-25 13:33:45.601 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [121/164], eta: 0d.0h.15m, loss: 9.57 (9.49), lr: 0.5234
+2026-11-25 13:33:50.599 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [131/164], eta: 0d.0h.15m, loss: 9.57 (9.53), lr: 0.5181
+2026-11-25 13:33:55.595 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [141/164], eta: 0d.0h.15m, loss: 9.57 (9.52), lr: 0.5128
+2026-11-25 13:34:00.596 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [151/164], eta: 0d.0h.14m, loss: 9.57 (9.50), lr: 0.5074
+2026-11-25 13:34:05.596 +00:00 | INFO     | __mp_main__:train:435 - epoch: [11/20], iter: [161/164], eta: 0d.0h.14m, loss: 9.57 (9.47), lr: 0.5021
+2026-11-25 13:34:11.745 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [1/164], eta: 0d.0h.14m, loss: 9.57 (9.48), lr: 0.5000
+2026-11-25 13:34:17.097 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [11/164], eta: 0d.0h.14m, loss: 9.56 (9.48), lr: 0.4947
+2026-11-25 13:34:22.065 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [21/164], eta: 0d.0h.14m, loss: 9.56 (9.48), lr: 0.4894
+2026-11-25 13:34:27.039 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [31/164], eta: 0d.0h.14m, loss: 9.56 (9.48), lr: 0.4840
+2026-11-25 13:34:32.023 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [41/164], eta: 0d.0h.14m, loss: 9.56 (9.44), lr: 0.4787
+2026-11-25 13:34:37.019 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [51/164], eta: 0d.0h.14m, loss: 9.56 (9.42), lr: 0.4734
+2026-11-25 13:34:42.020 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [61/164], eta: 0d.0h.14m, loss: 9.56 (9.43), lr: 0.4681
+2026-11-25 13:34:47.022 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [71/164], eta: 0d.0h.13m, loss: 9.56 (9.48), lr: 0.4628
+2026-11-25 13:34:52.022 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [81/164], eta: 0d.0h.13m, loss: 9.55 (9.47), lr: 0.4575
+2026-11-25 13:34:57.019 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [91/164], eta: 0d.0h.13m, loss: 9.55 (9.43), lr: 0.4522
+2026-11-25 13:35:02.019 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [101/164], eta: 0d.0h.13m, loss: 9.55 (9.47), lr: 0.4469
+2026-11-25 13:35:07.016 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [111/164], eta: 0d.0h.13m, loss: 9.55 (9.43), lr: 0.4416
+2026-11-25 13:35:12.016 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [121/164], eta: 0d.0h.13m, loss: 9.55 (9.42), lr: 0.4363
+W1125 13:35:20.942000 3391569 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 3391646 via signal SIGTERM
+W1125 13:35:20.943000 3391569 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 3391647 via signal SIGTERM
+Traceback (most recent call last):
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 439, in <module>
+    main()
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 153, in main
+    mp.spawn(main_worker, nprocs=ngpus_per_node, args=(ngpus_per_node, args))
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 196, in join
+    raise ProcessExitedException(
+torch.multiprocessing.spawn.ProcessExitedException: process 0 terminated with signal SIGTERM
+/home2/home/sargam_g/pcd_env/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 176 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/home2/home/sargam_g/dl_proj/pcd/main_pcd.py:127: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn(
+[rank2]:[W1125 13:35:44.752840977 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 2]  using GPU 2 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank1]:[W1125 13:35:44.818435503 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 1]  using GPU 1 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank0]:[W1125 13:35:44.836785357 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 0]  using GPU 0 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+2026-11-25 13:35:45.606 +00:00 | INFO     | __mp_main__:main_worker:226 - Data is ready.
+2026-11-25 13:35:47.214 +00:00 | INFO     | __mp_main__:main_worker:239 - PCD(
+  (student): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(512, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (4): Conv2d(256, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (5): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (6): ReLU(inplace=True)
+      (7): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+    (2): MHSA2d(
+      heads=8, head_dim=64, residual=False, pos_enc=None
+      (qkv): Conv2d(256, 1536, kernel_size=(1, 1), stride=(1, 1))
+      (proj): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+  (teacher): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (4): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (5): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(2048, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): SpatialReLU()
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+  )
+)
+2026-11-25 13:35:47.217 +00:00 | INFO     | __mp_main__:main_worker:240 - Model is ready.
+2026-11-25 13:35:47.273 +00:00 | INFO     | __mp_main__:main_worker:279 - amp: True (bf16)
+2026-11-25 13:35:47.275 +00:00 | INFO     | __mp_main__:main_worker:295 - Optimizer is ready.
+2026-11-25 13:35:47.275 +00:00 | INFO     | __mp_main__:main_worker:301 - => loading checkpoint 'runs/pcd_e20_s0/checkpoint_last.pth.tar'
+2026-11-25 13:35:47.438 +00:00 | INFO     | __mp_main__:main_worker:314 - => loaded checkpoint 'runs/pcd_e20_s0/checkpoint_last.pth.tar' (epoch 11)
+2026-11-25 13:35:47.438 +00:00 | INFO     | __mp_main__:main_worker:322 - Start training.
+Use GPU: 0 for training
+teacher backbone: <All keys matched successfully>
+teacher projector: <All keys matched successfully>
+2026-11-25 13:36:32.787 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [1/164], eta: 0d.18h.34m, loss: 9.48 (9.48), lr: 0.5000
+2026-11-25 13:36:37.820 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [11/164], eta: 0d.1h.51m, loss: 9.48 (9.49), lr: 0.4947
+2026-11-25 13:36:42.803 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [21/164], eta: 0d.1h.3m, loss: 9.48 (9.50), lr: 0.4894
+2026-11-25 13:36:47.824 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [31/164], eta: 0d.0h.46m, loss: 9.48 (9.48), lr: 0.4840
+2026-11-25 13:36:52.627 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [41/164], eta: 0d.0h.38m, loss: 9.48 (9.45), lr: 0.4787
+2026-11-25 13:36:57.614 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [51/164], eta: 0d.0h.32m, loss: 9.48 (9.42), lr: 0.4734
+2026-11-25 13:37:02.403 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [61/164], eta: 0d.0h.28m, loss: 9.48 (9.44), lr: 0.4681
+2026-11-25 13:37:07.199 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [71/164], eta: 0d.0h.26m, loss: 9.48 (9.47), lr: 0.4628
+2026-11-25 13:37:12.024 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [81/164], eta: 0d.0h.24m, loss: 9.48 (9.46), lr: 0.4575
+2026-11-25 13:37:16.865 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [91/164], eta: 0d.0h.22m, loss: 9.48 (9.45), lr: 0.4522
+2026-11-25 13:37:21.715 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [101/164], eta: 0d.0h.21m, loss: 9.47 (9.47), lr: 0.4469
+2026-11-25 13:37:26.576 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [111/164], eta: 0d.0h.20m, loss: 9.47 (9.43), lr: 0.4416
+2026-11-25 13:37:31.441 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [121/164], eta: 0d.0h.19m, loss: 9.47 (9.44), lr: 0.4363
+2026-11-25 13:37:36.320 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [131/164], eta: 0d.0h.18m, loss: 9.47 (9.53), lr: 0.4310
+2026-11-25 13:37:41.214 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [141/164], eta: 0d.0h.17m, loss: 9.47 (9.46), lr: 0.4258
+2026-11-25 13:37:46.117 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [151/164], eta: 0d.0h.17m, loss: 9.47 (9.44), lr: 0.4205
+2026-11-25 13:37:51.034 +00:00 | INFO     | __mp_main__:train:435 - epoch: [12/20], iter: [161/164], eta: 0d.0h.16m, loss: 9.47 (9.47), lr: 0.4153
+2026-11-25 13:37:58.345 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [1/164], eta: 0d.0h.17m, loss: 9.47 (9.45), lr: 0.4132
+2026-11-25 13:38:03.230 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [11/164], eta: 0d.0h.16m, loss: 9.47 (9.39), lr: 0.4079
+2026-11-25 13:38:08.126 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [21/164], eta: 0d.0h.16m, loss: 9.46 (9.40), lr: 0.4027
+2026-11-25 13:38:13.033 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [31/164], eta: 0d.0h.15m, loss: 9.46 (9.45), lr: 0.3975
+2026-11-25 13:38:17.954 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [41/164], eta: 0d.0h.15m, loss: 9.46 (9.44), lr: 0.3923
+2026-11-25 13:38:22.887 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [51/164], eta: 0d.0h.15m, loss: 9.46 (9.40), lr: 0.3871
+2026-11-25 13:38:27.823 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [61/164], eta: 0d.0h.14m, loss: 9.46 (9.44), lr: 0.3819
+2026-11-25 13:38:32.769 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [71/164], eta: 0d.0h.14m, loss: 9.46 (9.46), lr: 0.3768
+2026-11-25 13:38:37.723 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [81/164], eta: 0d.0h.14m, loss: 9.46 (9.42), lr: 0.3716
+2026-11-25 13:38:42.683 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [91/164], eta: 0d.0h.13m, loss: 9.46 (9.43), lr: 0.3665
+2026-11-25 13:38:47.654 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [101/164], eta: 0d.0h.13m, loss: 9.45 (9.43), lr: 0.3614
+2026-11-25 13:38:52.634 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [111/164], eta: 0d.0h.13m, loss: 9.45 (9.42), lr: 0.3563
+2026-11-25 13:38:57.610 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [121/164], eta: 0d.0h.13m, loss: 9.45 (9.42), lr: 0.3512
+2026-11-25 13:39:02.595 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [131/164], eta: 0d.0h.12m, loss: 9.45 (9.44), lr: 0.3461
+2026-11-25 13:39:07.596 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [141/164], eta: 0d.0h.12m, loss: 9.45 (9.46), lr: 0.3410
+2026-11-25 13:39:12.596 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [151/164], eta: 0d.0h.12m, loss: 9.45 (9.46), lr: 0.3360
+2026-11-25 13:39:17.598 +00:00 | INFO     | __mp_main__:train:435 - epoch: [13/20], iter: [161/164], eta: 0d.0h.12m, loss: 9.45 (9.43), lr: 0.3310
+2026-11-25 13:39:25.359 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [1/164], eta: 0d.0h.12m, loss: 9.45 (9.40), lr: 0.3290
+2026-11-25 13:39:30.304 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [11/164], eta: 0d.0h.12m, loss: 9.45 (9.43), lr: 0.3240
+2026-11-25 13:39:35.265 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [21/164], eta: 0d.0h.12m, loss: 9.45 (9.38), lr: 0.3190
+2026-11-25 13:39:40.224 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [31/164], eta: 0d.0h.11m, loss: 9.45 (9.41), lr: 0.3141
+2026-11-25 13:39:45.190 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [41/164], eta: 0d.0h.11m, loss: 9.44 (9.40), lr: 0.3091
+2026-11-25 13:39:50.180 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [51/164], eta: 0d.0h.11m, loss: 9.44 (9.38), lr: 0.3042
+2026-11-25 13:39:55.180 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [61/164], eta: 0d.0h.11m, loss: 9.44 (9.39), lr: 0.2994
+2026-11-25 13:40:00.180 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [71/164], eta: 0d.0h.11m, loss: 9.44 (9.41), lr: 0.2945
+2026-11-25 13:40:05.180 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [81/164], eta: 0d.0h.11m, loss: 9.44 (9.40), lr: 0.2897
+2026-11-25 13:40:10.180 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [91/164], eta: 0d.0h.10m, loss: 9.44 (9.42), lr: 0.2848
+2026-11-25 13:40:15.179 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [101/164], eta: 0d.0h.10m, loss: 9.44 (9.39), lr: 0.2800
+2026-11-25 13:40:20.177 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [111/164], eta: 0d.0h.10m, loss: 9.44 (9.41), lr: 0.2753
+2026-11-25 13:40:25.176 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [121/164], eta: 0d.0h.10m, loss: 9.44 (9.44), lr: 0.2705
+2026-11-25 13:40:30.174 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [131/164], eta: 0d.0h.10m, loss: 9.43 (9.40), lr: 0.2658
+2026-11-25 13:40:35.174 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [141/164], eta: 0d.0h.10m, loss: 9.43 (9.45), lr: 0.2611
+2026-11-25 13:40:40.173 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [151/164], eta: 0d.0h.10m, loss: 9.43 (9.43), lr: 0.2565
+2026-11-25 13:40:45.170 +00:00 | INFO     | __mp_main__:train:435 - epoch: [14/20], iter: [161/164], eta: 0d.0h.9m, loss: 9.43 (9.37), lr: 0.2518
+2026-11-25 13:40:51.240 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [1/164], eta: 0d.0h.9m, loss: 9.43 (9.33), lr: 0.2500
+2026-11-25 13:40:56.213 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [11/164], eta: 0d.0h.9m, loss: 9.43 (9.43), lr: 0.2454
+2026-11-25 13:41:01.200 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [21/164], eta: 0d.0h.9m, loss: 9.43 (9.38), lr: 0.2408
+2026-11-25 13:41:06.201 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [31/164], eta: 0d.0h.9m, loss: 9.43 (9.37), lr: 0.2363
+2026-11-25 13:41:11.200 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [41/164], eta: 0d.0h.9m, loss: 9.43 (9.39), lr: 0.2318
+2026-11-25 13:41:16.200 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [51/164], eta: 0d.0h.9m, loss: 9.43 (9.37), lr: 0.2273
+2026-11-25 13:41:21.198 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [61/164], eta: 0d.0h.9m, loss: 9.43 (9.38), lr: 0.2229
+2026-11-25 13:41:26.198 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [71/164], eta: 0d.0h.9m, loss: 9.43 (9.40), lr: 0.2185
+2026-11-25 13:41:31.196 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [81/164], eta: 0d.0h.8m, loss: 9.42 (9.39), lr: 0.2141
+2026-11-25 13:41:36.195 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [91/164], eta: 0d.0h.8m, loss: 9.42 (9.36), lr: 0.2097
+2026-11-25 13:41:41.195 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [101/164], eta: 0d.0h.8m, loss: 9.42 (9.39), lr: 0.2054
+2026-11-25 13:41:46.192 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [111/164], eta: 0d.0h.8m, loss: 9.42 (9.32), lr: 0.2011
+2026-11-25 13:41:51.191 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [121/164], eta: 0d.0h.8m, loss: 9.42 (9.39), lr: 0.1969
+2026-11-25 13:41:56.190 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [131/164], eta: 0d.0h.8m, loss: 9.42 (9.40), lr: 0.1927
+2026-11-25 13:42:01.189 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [141/164], eta: 0d.0h.8m, loss: 9.42 (9.38), lr: 0.1885
+2026-11-25 13:42:06.190 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [151/164], eta: 0d.0h.8m, loss: 9.42 (9.33), lr: 0.1843
+2026-11-25 13:42:11.207 +00:00 | INFO     | __mp_main__:train:435 - epoch: [15/20], iter: [161/164], eta: 0d.0h.7m, loss: 9.42 (9.38), lr: 0.1802
+2026-11-25 13:42:18.473 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [1/164], eta: 0d.0h.8m, loss: 9.42 (9.35), lr: 0.1786
+2026-11-25 13:42:23.454 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [11/164], eta: 0d.0h.7m, loss: 9.42 (9.39), lr: 0.1745
+2026-11-25 13:42:28.433 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [21/164], eta: 0d.0h.7m, loss: 9.42 (9.36), lr: 0.1705
+W1125 13:42:37.790000 3399447 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 3399527 via signal SIGTERM
+W1125 13:42:37.791000 3399447 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 3399528 via signal SIGTERM
+Traceback (most recent call last):
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 439, in <module>
+    main()
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 153, in main
+    mp.spawn(main_worker, nprocs=ngpus_per_node, args=(ngpus_per_node, args))
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 196, in join
+    raise ProcessExitedException(
+torch.multiprocessing.spawn.ProcessExitedException: process 2 terminated with signal SIGTERM
+/home2/home/sargam_g/pcd_env/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 176 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/home2/home/sargam_g/dl_proj/pcd/main_pcd.py:127: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn(
+[rank2]:[W1125 13:43:01.955421789 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 2]  using GPU 2 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank0]:[W1125 13:43:01.972948178 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 0]  using GPU 0 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank1]:[W1125 13:43:01.973352291 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 1]  using GPU 1 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+2026-11-25 13:43:02.793 +00:00 | INFO     | __mp_main__:main_worker:226 - Data is ready.
+2026-11-25 13:43:04.109 +00:00 | INFO     | __mp_main__:main_worker:239 - PCD(
+  (student): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(512, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (4): Conv2d(256, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (5): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (6): ReLU(inplace=True)
+      (7): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+    (2): MHSA2d(
+      heads=8, head_dim=64, residual=False, pos_enc=None
+      (qkv): Conv2d(256, 1536, kernel_size=(1, 1), stride=(1, 1))
+      (proj): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+  (teacher): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (4): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (5): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(2048, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): SpatialReLU()
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+  )
+)
+2026-11-25 13:43:04.111 +00:00 | INFO     | __mp_main__:main_worker:240 - Model is ready.
+2026-11-25 13:43:04.162 +00:00 | INFO     | __mp_main__:main_worker:279 - amp: True (bf16)
+2026-11-25 13:43:04.163 +00:00 | INFO     | __mp_main__:main_worker:295 - Optimizer is ready.
+2026-11-25 13:43:04.163 +00:00 | INFO     | __mp_main__:main_worker:301 - => loading checkpoint 'runs/pcd_e20_s0/checkpoint_last.pth.tar'
+2026-11-25 13:43:04.287 +00:00 | INFO     | __mp_main__:main_worker:314 - => loaded checkpoint 'runs/pcd_e20_s0/checkpoint_last.pth.tar' (epoch 15)
+2026-11-25 13:43:04.287 +00:00 | INFO     | __mp_main__:main_worker:322 - Start training.
+Use GPU: 0 for training
+teacher backbone: <All keys matched successfully>
+teacher projector: <All keys matched successfully>
+2026-11-25 13:43:49.024 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [1/164], eta: 0d.10h.10m, loss: 9.34 (9.34), lr: 0.1786
+2026-11-25 13:43:54.028 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [11/164], eta: 0d.1h.0m, loss: 9.37 (9.39), lr: 0.1745
+2026-11-25 13:43:58.991 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [21/164], eta: 0d.0h.34m, loss: 9.36 (9.35), lr: 0.1705
+2026-11-25 13:44:04.079 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [31/164], eta: 0d.0h.25m, loss: 9.36 (9.39), lr: 0.1665
+2026-11-25 13:44:09.117 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [41/164], eta: 0d.0h.20m, loss: 9.36 (9.36), lr: 0.1626
+2026-11-25 13:44:13.890 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [51/164], eta: 0d.0h.17m, loss: 9.36 (9.39), lr: 0.1587
+2026-11-25 13:44:18.679 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [61/164], eta: 0d.0h.15m, loss: 9.36 (9.34), lr: 0.1548
+2026-11-25 13:44:23.482 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [71/164], eta: 0d.0h.13m, loss: 9.36 (9.30), lr: 0.1510
+2026-11-25 13:44:28.306 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [81/164], eta: 0d.0h.12m, loss: 9.36 (9.35), lr: 0.1472
+2026-11-25 13:44:33.145 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [91/164], eta: 0d.0h.11m, loss: 9.36 (9.34), lr: 0.1434
+2026-11-25 13:44:37.987 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [101/164], eta: 0d.0h.11m, loss: 9.36 (9.33), lr: 0.1397
+2026-11-25 13:44:42.846 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [111/164], eta: 0d.0h.10m, loss: 9.36 (9.40), lr: 0.1361
+2026-11-25 13:44:47.722 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [121/164], eta: 0d.0h.9m, loss: 9.36 (9.34), lr: 0.1324
+2026-11-25 13:44:52.605 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [131/164], eta: 0d.0h.9m, loss: 9.35 (9.36), lr: 0.1289
+2026-11-25 13:44:57.505 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [141/164], eta: 0d.0h.9m, loss: 9.35 (9.32), lr: 0.1253
+2026-11-25 13:45:02.412 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [151/164], eta: 0d.0h.8m, loss: 9.35 (9.37), lr: 0.1218
+2026-11-25 13:45:07.319 +00:00 | INFO     | __mp_main__:train:435 - epoch: [16/20], iter: [161/164], eta: 0d.0h.8m, loss: 9.35 (9.36), lr: 0.1183
+2026-11-25 13:45:13.399 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [1/164], eta: 0d.0h.8m, loss: 9.35 (9.35), lr: 0.1170
+2026-11-25 13:45:19.172 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [11/164], eta: 0d.0h.8m, loss: 9.35 (9.33), lr: 0.1136
+2026-11-25 13:45:24.079 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [21/164], eta: 0d.0h.7m, loss: 9.35 (9.32), lr: 0.1102
+2026-11-25 13:45:28.991 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [31/164], eta: 0d.0h.7m, loss: 9.35 (9.31), lr: 0.1069
+2026-11-25 13:45:33.907 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [41/164], eta: 0d.0h.7m, loss: 9.35 (9.31), lr: 0.1036
+2026-11-25 13:45:38.836 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [51/164], eta: 0d.0h.7m, loss: 9.35 (9.35), lr: 0.1004
+2026-11-25 13:45:43.774 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [61/164], eta: 0d.0h.6m, loss: 9.35 (9.32), lr: 0.0973
+2026-11-25 13:45:48.735 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [71/164], eta: 0d.0h.6m, loss: 9.35 (9.34), lr: 0.0941
+2026-11-25 13:45:53.702 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [81/164], eta: 0d.0h.6m, loss: 9.35 (9.32), lr: 0.0910
+2026-11-25 13:45:58.658 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [91/164], eta: 0d.0h.6m, loss: 9.35 (9.30), lr: 0.0880
+2026-11-25 13:46:03.625 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [101/164], eta: 0d.0h.6m, loss: 9.35 (9.38), lr: 0.0850
+2026-11-25 13:46:08.600 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [111/164], eta: 0d.0h.6m, loss: 9.35 (9.33), lr: 0.0821
+2026-11-25 13:46:13.578 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [121/164], eta: 0d.0h.5m, loss: 9.35 (9.33), lr: 0.0792
+2026-11-25 13:46:18.557 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [131/164], eta: 0d.0h.5m, loss: 9.35 (9.38), lr: 0.0763
+2026-11-25 13:46:23.539 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [141/164], eta: 0d.0h.5m, loss: 9.35 (9.38), lr: 0.0735
+2026-11-25 13:46:28.535 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [151/164], eta: 0d.0h.5m, loss: 9.35 (9.35), lr: 0.0708
+2026-11-25 13:46:33.534 +00:00 | INFO     | __mp_main__:train:435 - epoch: [17/20], iter: [161/164], eta: 0d.0h.5m, loss: 9.35 (9.31), lr: 0.0681
+2026-11-25 13:46:39.994 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [1/164], eta: 0d.0h.5m, loss: 9.35 (9.35), lr: 0.0670
+2026-11-25 13:46:45.271 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [11/164], eta: 0d.0h.5m, loss: 9.35 (9.31), lr: 0.0644
+2026-11-25 13:46:50.226 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [21/164], eta: 0d.0h.5m, loss: 9.34 (9.33), lr: 0.0618
+2026-11-25 13:46:55.189 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [31/164], eta: 0d.0h.4m, loss: 9.34 (9.28), lr: 0.0592
+2026-11-25 13:47:00.163 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [41/164], eta: 0d.0h.4m, loss: 9.34 (9.28), lr: 0.0567
+2026-11-25 13:47:05.144 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [51/164], eta: 0d.0h.4m, loss: 9.34 (9.29), lr: 0.0543
+2026-11-25 13:47:10.143 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [61/164], eta: 0d.0h.4m, loss: 9.34 (9.33), lr: 0.0519
+2026-11-25 13:47:15.142 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [71/164], eta: 0d.0h.4m, loss: 9.34 (9.36), lr: 0.0496
+2026-11-25 13:47:20.145 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [81/164], eta: 0d.0h.4m, loss: 9.34 (9.30), lr: 0.0473
+2026-11-25 13:47:25.144 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [91/164], eta: 0d.0h.4m, loss: 9.34 (9.30), lr: 0.0451
+2026-11-25 13:47:30.142 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [101/164], eta: 0d.0h.4m, loss: 9.34 (9.40), lr: 0.0429
+2026-11-25 13:47:35.141 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [111/164], eta: 0d.0h.3m, loss: 9.34 (9.31), lr: 0.0408
+2026-11-25 13:47:40.140 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [121/164], eta: 0d.0h.3m, loss: 9.34 (9.29), lr: 0.0387
+2026-11-25 13:47:45.138 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [131/164], eta: 0d.0h.3m, loss: 9.34 (9.33), lr: 0.0366
+2026-11-25 13:47:50.136 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [141/164], eta: 0d.0h.3m, loss: 9.34 (9.33), lr: 0.0347
+2026-11-25 13:47:55.135 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [151/164], eta: 0d.0h.3m, loss: 9.34 (9.31), lr: 0.0328
+2026-11-25 13:48:00.134 +00:00 | INFO     | __mp_main__:train:435 - epoch: [18/20], iter: [161/164], eta: 0d.0h.3m, loss: 9.34 (9.31), lr: 0.0309
+2026-11-25 13:48:06.705 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [1/164], eta: 0d.0h.3m, loss: 9.34 (9.27), lr: 0.0302
+2026-11-25 13:48:12.151 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [11/164], eta: 0d.0h.3m, loss: 9.34 (9.31), lr: 0.0284
+2026-11-25 13:48:17.127 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [21/164], eta: 0d.0h.3m, loss: 9.34 (9.29), lr: 0.0266
+2026-11-25 13:48:22.121 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [31/164], eta: 0d.0h.2m, loss: 9.34 (9.34), lr: 0.0249
+2026-11-25 13:48:27.122 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [41/164], eta: 0d.0h.2m, loss: 9.34 (9.35), lr: 0.0233
+2026-11-25 13:48:32.121 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [51/164], eta: 0d.0h.2m, loss: 9.34 (9.36), lr: 0.0217
+2026-11-25 13:48:37.121 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [61/164], eta: 0d.0h.2m, loss: 9.34 (9.31), lr: 0.0202
+2026-11-25 13:48:42.120 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [71/164], eta: 0d.0h.2m, loss: 9.34 (9.38), lr: 0.0187
+2026-11-25 13:48:47.118 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [81/164], eta: 0d.0h.2m, loss: 9.34 (9.31), lr: 0.0173
+2026-11-25 13:48:52.118 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [91/164], eta: 0d.0h.2m, loss: 9.34 (9.29), lr: 0.0160
+2026-11-25 13:48:57.116 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [101/164], eta: 0d.0h.2m, loss: 9.34 (9.33), lr: 0.0146
+2026-11-25 13:49:02.115 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [111/164], eta: 0d.0h.2m, loss: 9.34 (9.34), lr: 0.0134
+2026-11-25 13:49:07.113 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [121/164], eta: 0d.0h.2m, loss: 9.34 (9.31), lr: 0.0122
+2026-11-25 13:49:12.112 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [131/164], eta: 0d.0h.1m, loss: 9.34 (9.36), lr: 0.0111
+2026-11-25 13:49:17.111 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [141/164], eta: 0d.0h.1m, loss: 9.34 (9.34), lr: 0.0100
+W1125 13:49:26.724000 3409006 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 3409085 via signal SIGTERM
+W1125 13:49:26.725000 3409006 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 3409086 via signal SIGTERM
+Traceback (most recent call last):
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 439, in <module>
+    main()
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 153, in main
+    mp.spawn(main_worker, nprocs=ngpus_per_node, args=(ngpus_per_node, args))
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 196, in join
+    raise ProcessExitedException(
+torch.multiprocessing.spawn.ProcessExitedException: process 2 terminated with signal SIGTERM
+/home2/home/sargam_g/pcd_env/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 176 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/home2/home/sargam_g/dl_proj/pcd/main_pcd.py:127: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn(
+[rank2]:[W1125 13:49:50.358440306 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 2]  using GPU 2 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank1]:[W1125 13:49:50.488541510 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 1]  using GPU 1 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+[rank0]:[W1125 13:49:50.557083378 ProcessGroupNCCL.cpp:4561] [PG ID 0 PG GUID 0 Rank 0]  using GPU 0 to perform barrier as devices used by this process are currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. Specify device_ids in barrier() to force use of a particular device, or call init_process_group() with a device_id.
+2026-11-25 13:49:51.229 +00:00 | INFO     | __mp_main__:main_worker:226 - Data is ready.
+2026-11-25 13:49:52.927 +00:00 | INFO     | __mp_main__:main_worker:239 - PCD(
+  (student): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(512, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (4): Conv2d(256, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (5): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (6): ReLU(inplace=True)
+      (7): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+    (2): MHSA2d(
+      heads=8, head_dim=64, residual=False, pos_enc=None
+      (qkv): Conv2d(256, 1536, kernel_size=(1, 1), stride=(1, 1))
+      (proj): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+  (teacher): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (4): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (5): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(2048, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): SpatialReLU()
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+  )
+)
+2026-11-25 13:49:52.929 +00:00 | INFO     | __mp_main__:main_worker:240 - Model is ready.
+2026-11-25 13:49:53.001 +00:00 | INFO     | __mp_main__:main_worker:279 - amp: True (bf16)
+2026-11-25 13:49:53.001 +00:00 | INFO     | __mp_main__:main_worker:295 - Optimizer is ready.
+2026-11-25 13:49:53.001 +00:00 | INFO     | __mp_main__:main_worker:301 - => loading checkpoint 'runs/pcd_e20_s0/checkpoint_last.pth.tar'
+2026-11-25 13:49:53.102 +00:00 | INFO     | __mp_main__:main_worker:314 - => loaded checkpoint 'runs/pcd_e20_s0/checkpoint_last.pth.tar' (epoch 18)
+2026-11-25 13:49:53.102 +00:00 | INFO     | __mp_main__:main_worker:322 - Start training.
+Use GPU: 0 for training
+teacher backbone: <All keys matched successfully>
+teacher projector: <All keys matched successfully>
+2026-11-25 13:50:34.919 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [1/164], eta: 0d.3h.47m, loss: 9.29 (9.29), lr: 0.0302
+2026-11-25 13:50:40.073 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [11/164], eta: 0d.0h.22m, loss: 9.32 (9.31), lr: 0.0284
+2026-11-25 13:50:45.169 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [21/164], eta: 0d.0h.12m, loss: 9.32 (9.32), lr: 0.0266
+2026-11-25 13:50:50.479 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [31/164], eta: 0d.0h.9m, loss: 9.32 (9.35), lr: 0.0249
+2026-11-25 13:50:55.558 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [41/164], eta: 0d.0h.7m, loss: 9.32 (9.36), lr: 0.0233
+2026-11-25 13:51:00.633 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [51/164], eta: 0d.0h.6m, loss: 9.32 (9.32), lr: 0.0217
+2026-11-25 13:51:05.433 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [61/164], eta: 0d.0h.5m, loss: 9.32 (9.28), lr: 0.0202
+2026-11-25 13:51:10.247 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [71/164], eta: 0d.0h.4m, loss: 9.32 (9.37), lr: 0.0187
+2026-11-25 13:51:15.068 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [81/164], eta: 0d.0h.4m, loss: 9.32 (9.30), lr: 0.0173
+2026-11-25 13:51:19.908 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [91/164], eta: 0d.0h.3m, loss: 9.32 (9.29), lr: 0.0160
+2026-11-25 13:51:24.774 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [101/164], eta: 0d.0h.3m, loss: 9.32 (9.32), lr: 0.0146
+2026-11-25 13:51:29.640 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [111/164], eta: 0d.0h.3m, loss: 9.32 (9.33), lr: 0.0134
+2026-11-25 13:51:34.519 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [121/164], eta: 0d.0h.2m, loss: 9.32 (9.35), lr: 0.0122
+2026-11-25 13:51:39.405 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [131/164], eta: 0d.0h.2m, loss: 9.32 (9.36), lr: 0.0111
+2026-11-25 13:51:44.301 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [141/164], eta: 0d.0h.2m, loss: 9.32 (9.35), lr: 0.0100
+2026-11-25 13:51:49.211 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [151/164], eta: 0d.0h.2m, loss: 9.32 (9.29), lr: 0.0089
+2026-11-25 13:51:54.123 +00:00 | INFO     | __mp_main__:train:435 - epoch: [19/20], iter: [161/164], eta: 0d.0h.2m, loss: 9.32 (9.34), lr: 0.0080
+2026-11-25 13:52:01.932 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [1/164], eta: 0d.0h.2m, loss: 9.32 (9.30), lr: 0.0076
+2026-11-25 13:52:06.823 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [11/164], eta: 0d.0h.1m, loss: 9.32 (9.30), lr: 0.0067
+2026-11-25 13:52:11.726 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [21/164], eta: 0d.0h.1m, loss: 9.32 (9.33), lr: 0.0059
+2026-11-25 13:52:16.644 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [31/164], eta: 0d.0h.1m, loss: 9.32 (9.28), lr: 0.0051
+2026-11-25 13:52:21.571 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [41/164], eta: 0d.0h.1m, loss: 9.32 (9.33), lr: 0.0043
+2026-11-25 13:52:26.499 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [51/164], eta: 0d.0h.1m, loss: 9.32 (9.30), lr: 0.0037
+2026-11-25 13:52:31.441 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [61/164], eta: 0d.0h.1m, loss: 9.32 (9.34), lr: 0.0031
+2026-11-25 13:52:36.396 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [71/164], eta: 0d.0h.1m, loss: 9.32 (9.31), lr: 0.0025
+2026-11-25 13:52:41.359 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [81/164], eta: 0d.0h.0m, loss: 9.32 (9.36), lr: 0.0020
+2026-11-25 13:52:46.332 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [91/164], eta: 0d.0h.0m, loss: 9.32 (9.32), lr: 0.0015
+2026-11-25 13:52:51.299 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [101/164], eta: 0d.0h.0m, loss: 9.32 (9.33), lr: 0.0012
+2026-11-25 13:52:56.277 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [111/164], eta: 0d.0h.0m, loss: 9.32 (9.31), lr: 0.0008
+2026-11-25 13:53:01.273 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [121/164], eta: 0d.0h.0m, loss: 9.32 (9.33), lr: 0.0005
+2026-11-25 13:53:06.272 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [131/164], eta: 0d.0h.0m, loss: 9.32 (9.30), lr: 0.0003
+2026-11-25 13:53:11.272 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [141/164], eta: 0d.0h.0m, loss: 9.32 (9.31), lr: 0.0002
+2026-11-25 13:53:16.274 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [151/164], eta: 0d.0h.0m, loss: 9.32 (9.32), lr: 0.0001
+2026-11-25 13:53:21.271 +00:00 | INFO     | __mp_main__:train:435 - epoch: [20/20], iter: [161/164], eta: 0d.0h.0m, loss: 9.32 (9.29), lr: 0.0000
+2026-11-25 13:53:24.784 +00:00 | INFO     | __mp_main__:main_worker:368 - Training is done.
+[rank0]:[W1125 13:54:45.113973292 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

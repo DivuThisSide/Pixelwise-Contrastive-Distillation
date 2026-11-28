@@ -1,0 +1,173 @@
+=== job start Wed Nov 25 09:35:18 AM UTC 2026 on ub | presets: pcd pcd_region pcd_region_k1 | seeds: 0 | epochs: 20
+=== tests
+[ok] vanilla PCD                            loss=4.17167 ref=4.17167 {}
+[ok] intra r=1                              loss=4.40366 ref=4.40366 {'intra_kept': 9.75}
+[ok] intra r=0 (only self excluded)         loss=4.55924 ref=4.55924 {'intra_kept': 15.0}
+[ok] fn filter 0.3                          loss=3.99966 ref=3.99966 {'fn_q_frac': 0.131, 'tq_sim_p99': 0.602}
+[ok] intra r=1 + fn 0.2                     loss=4.10150 ref=4.10150 {'fn_q_frac': 0.228, 'tq_sim_p99': 0.602, 'fn_i_frac': 0.282, 'tt_sim_mean': 0.026, 'intra_kept': 7.0}
+[ok] intra r=1 + fn 0.2 (queue only)        loss=4.18480 ref=4.18480 {'fn_q_frac': 0.228, 'tq_sim_p99': 0.602, 'fn_i_frac': 0.282, 'tt_sim_mean': 0.026, 'intra_kept': 9.75}
+[ok] intra r=1 + fn 0.2 (intra only)        loss=4.33794 ref=4.33794 {'fn_q_frac': 0.228, 'tq_sim_p99': 0.602, 'fn_i_frac': 0.282, 'tt_sim_mean': 0.026, 'intra_kept': 7.0}
+[ok] soft pos T=0.1                         loss=4.55818 ref=4.55818 {'soft_pos_mass': 0.984}
+[ok] soft pos T=0.5                         loss=4.53224 ref=4.53224 {'soft_pos_mass': 0.293}
+[ok] soft pos: T->0 == intra r=0; T->inf spreads target; gradients finite, teacher detached
+[ok] region loss == per-region reference (4.42087); k=1 == image-level; k-means splits halves
+[ok] fn_threshold>1 == vanilla (stats-only mode)
+[ok] all-masked -> loss 0; gradients finite
+[ok] queue modes pooled/pixel/both enqueue 1/P/P+1 normalised keys per image; pointer wraps
+[ok] forward/backward pair_mode=same: {'loss': 4.557, 'top1': 0.0, 'top5': 0.0, 'fn_q_frac': 0.021, 'tq_sim_p99': 0.552, 'fn_i_frac': 0.04, 'tt_sim_mean': 0.007, 'intra_kept': 9.359}
+[ok] forward/backward pair_mode=cross: {'loss': 4.452, 'top1': 0.0, 'top5': 25.0, 'fn_q_frac': 0.016, 'tq_sim_p99': 0.537, 'fn_i_frac': 0.056, 'tt_sim_mean': 0.02, 'intra_kept': 9.203}
+ALL PCD-DN TESTS PASSED
+=== 2026-11-25 09:35:24 pcd seed=0
+=== pcd: (vanilla PCD)
+/home2/home/sargam_g/dl_proj/pcd/main_pcd.py:124: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn(
+Use GPU: 0 for training
+W1125 09:35:29.212000 2774300 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2774368 via signal SIGTERM
+W1125 09:35:29.213000 2774300 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2774369 via signal SIGTERM
+W1125 09:35:29.213000 2774300 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2774370 via signal SIGTERM
+W1125 09:35:29.214000 2774300 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2774371 via signal SIGTERM
+W1125 09:35:29.214000 2774300 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2774372 via signal SIGTERM
+Traceback (most recent call last):
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 436, in <module>
+    main()
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 150, in main
+    mp.spawn(main_worker, nprocs=ngpus_per_node, args=(ngpus_per_node, args))
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 215, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+    fn(i, *args)
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 181, in main_worker
+    dist.init_process_group(
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py", line 1714, in init_process_group
+    store, rank, world_size = next(rendezvous_iterator)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/rendezvous.py", line 226, in _tcp_rendezvous_handler
+    store = _create_c10d_store(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/rendezvous.py", line 194, in _create_c10d_store
+    return TCPStore(
+           ^^^^^^^^^
+RuntimeError: The server socket has failed to listen on any local network address. port: 23456, useIpv6: 0, code: -98, name: EADDRINUSE, message: address already in use
+
+!!! pcd seed=0 failed (exit 1), continuing
+=== 2026-11-25 09:35:29 pcd_region seed=0
+=== pcd_region: --region-weight 1.0
+/home2/home/sargam_g/dl_proj/pcd/main_pcd.py:124: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn(
+Use GPU: 0 for training
+W1125 09:35:34.904000 2774825 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2774911 via signal SIGTERM
+W1125 09:35:34.904000 2774825 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2774912 via signal SIGTERM
+W1125 09:35:34.905000 2774825 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2774913 via signal SIGTERM
+W1125 09:35:34.906000 2774825 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2774914 via signal SIGTERM
+W1125 09:35:34.907000 2774825 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2774915 via signal SIGTERM
+Traceback (most recent call last):
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 436, in <module>
+    main()
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 150, in main
+    mp.spawn(main_worker, nprocs=ngpus_per_node, args=(ngpus_per_node, args))
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 215, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+    fn(i, *args)
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 181, in main_worker
+    dist.init_process_group(
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py", line 1714, in init_process_group
+    store, rank, world_size = next(rendezvous_iterator)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/rendezvous.py", line 226, in _tcp_rendezvous_handler
+    store = _create_c10d_store(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/rendezvous.py", line 194, in _create_c10d_store
+    return TCPStore(
+           ^^^^^^^^^
+RuntimeError: The server socket has failed to listen on any local network address. port: 23456, useIpv6: 0, code: -98, name: EADDRINUSE, message: address already in use
+
+!!! pcd_region seed=0 failed (exit 1), continuing
+=== 2026-11-25 09:35:35 pcd_region_k1 seed=0
+=== pcd_region_k1: --region-weight 1.0 --region-k 1
+/home2/home/sargam_g/dl_proj/pcd/main_pcd.py:124: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn(
+Use GPU: 0 for training
+W1125 09:35:40.659000 2775453 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2775561 via signal SIGTERM
+W1125 09:35:40.659000 2775453 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2775562 via signal SIGTERM
+W1125 09:35:40.660000 2775453 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2775563 via signal SIGTERM
+W1125 09:35:40.660000 2775453 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2775564 via signal SIGTERM
+W1125 09:35:40.660000 2775453 site-packages/torch/multiprocessing/spawn.py:169] Terminating process 2775565 via signal SIGTERM
+Traceback (most recent call last):
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 436, in <module>
+    main()
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 150, in main
+    mp.spawn(main_worker, nprocs=ngpus_per_node, args=(ngpus_per_node, args))
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 215, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+    fn(i, *args)
+  File "/home2/home/sargam_g/dl_proj/pcd/main_pcd.py", line 181, in main_worker
+    dist.init_process_group(
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py", line 1714, in init_process_group
+    store, rank, world_size = next(rendezvous_iterator)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/rendezvous.py", line 226, in _tcp_rendezvous_handler
+    store = _create_c10d_store(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/sargam_g/pcd_env/lib/python3.11/site-packages/torch/distributed/rendezvous.py", line 194, in _create_c10d_store
+    return TCPStore(
+           ^^^^^^^^^
+RuntimeError: The server socket has failed to listen on any local network address. port: 23456, useIpv6: 0, code: -98, name: EADDRINUSE, message: address already in use
+
+!!! pcd_region_k1 seed=0 failed (exit 1), continuing
+=== summary
+config                       probe                 n top1 mean   std  runs
+pcd_xattn_e30                cached-center-crop    1     76.12   nan  pcd_xattn_e30_s0=76.12
+in progress: pcd_e20_s0 
+in progress: pcd_region_e20_s0 
+in progress: pcd_region_k1_e20_s0 
+=== job end Wed Nov 25 09:35:41 AM UTC 2026

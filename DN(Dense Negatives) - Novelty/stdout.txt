@@ -1,0 +1,1133 @@
+[32m2026-11-24 17:55:07.847 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m181[0m - [1mData is ready.[0m
+[32m2026-11-24 17:55:10.357 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m196[0m - [1mPCD(
+  (student): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(512, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (4): Conv2d(256, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (5): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (6): ReLU(inplace=True)
+      (7): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+    (2): MHSA2d(
+      heads=8, head_dim=64, residual=False, pos_enc=None
+      (qkv): Conv2d(256, 1536, kernel_size=(1, 1), stride=(1, 1))
+      (proj): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+  (teacher): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (4): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (5): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(2048, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): SpatialReLU()
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+  )
+)[0m
+[32m2026-11-24 17:55:10.360 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m197[0m - [1mModel is ready.[0m
+[32m2026-11-24 17:55:10.399 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m236[0m - [1mamp: True (bf16)[0m
+[32m2026-11-24 17:55:10.400 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m252[0m - [1mOptimizer is ready.[0m
+[32m2026-11-24 17:55:10.400 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m279[0m - [1mStart training.[0m
+Use GPU: 0 for training
+<All keys matched successfully>
+<All keys matched successfully>
+Traceback (most recent call last):
+  File [35m"/home2/home/ankur_d/pcd_project/notebooks/pcd/main_pcd.py"[0m, line [35m394[0m, in [35m<module>[0m
+    [31mmain[0m[1;31m()[0m
+    [31m~~~~[0m[1;31m^^[0m
+  File [35m"/home2/home/ankur_d/pcd_project/notebooks/pcd/main_pcd.py"[0m, line [35m123[0m, in [35mmain[0m
+    [31mmp.spawn[0m[1;31m(main_worker, nprocs=ngpus_per_node, args=(ngpus_per_node, args))[0m
+    [31m~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/home2/home/ankur_d/pcd_project/venv/lib/python3.13/site-packages/torch/multiprocessing/spawn.py"[0m, line [35m349[0m, in [35mspawn[0m
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+  File [35m"/home2/home/ankur_d/pcd_project/venv/lib/python3.13/site-packages/torch/multiprocessing/spawn.py"[0m, line [35m305[0m, in [35mstart_processes[0m
+    while not [31mcontext.join[0m[1;31m()[0m:
+              [31m~~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/home2/home/ankur_d/pcd_project/venv/lib/python3.13/site-packages/torch/multiprocessing/spawn.py"[0m, line [35m220[0m, in [35mjoin[0m
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+[1;35mtorch.multiprocessing.spawn.ProcessRaisedException[0m: [35m
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "/home2/home/ankur_d/pcd_project/venv/lib/python3.13/site-packages/torch/multiprocessing/spawn.py", line 89, in _wrap
+    fn(i, *args)
+    ~~^^^^^^^^^^
+  File "/home2/home/ankur_d/pcd_project/notebooks/pcd/main_pcd.py", line 287, in main_worker
+    train(args, train_loader, model, optimizer, epoch, logger)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/ankur_d/pcd_project/notebooks/pcd/main_pcd.py", line 359, in train
+    output_dict = model(*images)
+  File "/home2/home/ankur_d/pcd_project/venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home2/home/ankur_d/pcd_project/venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home2/home/ankur_d/pcd_project/venv/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1912, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/ankur_d/pcd_project/venv/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1737, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home2/home/ankur_d/pcd_project/venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home2/home/ankur_d/pcd_project/venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home2/home/ankur_d/pcd_project/notebooks/pcd/pcd/pcd.py", line 152, in forward
+    l, st = self._pixelwise_contrastive_loss(s_out, t_out)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home2/home/ankur_d/pcd_project/notebooks/pcd/pcd/pcd.py", line 97, in _pixelwise_contrastive_loss
+    stats["tq_sim_p99"] = torch.quantile(sample, 0.99)
+                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+RuntimeError: quantile() input tensor must be either float or double dtype
+[0m
+2026-11-24 18:44:53.121 +00:00 | INFO     | __mp_main__:main_worker:181 - Data is ready.
+2026-11-24 18:44:54.127 +00:00 | INFO     | __mp_main__:main_worker:196 - PCD(
+  (student): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(512, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (4): Conv2d(256, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (5): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (6): ReLU(inplace=True)
+      (7): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+    (2): MHSA2d(
+      heads=8, head_dim=64, residual=False, pos_enc=None
+      (qkv): Conv2d(256, 1536, kernel_size=(1, 1), stride=(1, 1))
+      (proj): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+  (teacher): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (4): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (5): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(2048, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): SpatialReLU()
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+  )
+)
+2026-11-24 18:44:54.130 +00:00 | INFO     | __mp_main__:main_worker:197 - Model is ready.
+2026-11-24 18:44:54.173 +00:00 | INFO     | __mp_main__:main_worker:236 - amp: True (bf16)
+2026-11-24 18:44:54.174 +00:00 | INFO     | __mp_main__:main_worker:252 - Optimizer is ready.
+2026-11-24 18:44:54.174 +00:00 | INFO     | __mp_main__:main_worker:279 - Start training.
+Use GPU: 0 for training
+<All keys matched successfully>
+<All keys matched successfully>
+2026-11-24 18:45:18.209 +00:00 | INFO     | __mp_main__:train:390 - epoch: [1/50], iter: [1/989], eta: 13d.18h.7m, loss: 11.22 (11.22), fn_q_frac: 0.0000, tq_sim_p99: 0.1455, fn_i_frac: 0.4328, tt_sim_mean: 0.1050, intra_kept: 23.6129, lr: 0.0000
+2026-11-24 18:45:50.045 +00:00 | INFO     | __mp_main__:train:390 - epoch: [1/50], iter: [101/989], eta: 0d.7h.34m, loss: 11.05 (11.08), fn_q_frac: 0.0039, tq_sim_p99: 0.2304, fn_i_frac: 0.4329, tt_sim_mean: 0.0990, intra_kept: 23.6101, lr: 0.0101
+2026-11-24 18:46:21.736 +00:00 | INFO     | __mp_main__:train:390 - epoch: [1/50], iter: [201/989], eta: 0d.5h.57m, loss: 11.07 (11.10), fn_q_frac: 0.0069, tq_sim_p99: 0.2846, fn_i_frac: 0.4333, tt_sim_mean: 0.1001, intra_kept: 23.5930, lr: 0.0202
+2026-11-24 18:46:53.760 +00:00 | INFO     | __mp_main__:train:390 - epoch: [1/50], iter: [301/989], eta: 0d.5h.25m, loss: 11.08 (11.09), fn_q_frac: 0.0079, tq_sim_p99: 0.3034, fn_i_frac: 0.4329, tt_sim_mean: 0.0997, intra_kept: 23.6110, lr: 0.0303
+2026-11-24 18:47:26.072 +00:00 | INFO     | __mp_main__:train:390 - epoch: [1/50], iter: [401/989], eta: 0d.5h.9m, loss: 11.08 (11.06), fn_q_frac: 0.0085, tq_sim_p99: 0.3128, fn_i_frac: 0.4330, tt_sim_mean: 0.0997, intra_kept: 23.6057, lr: 0.0404
+2026-11-24 18:47:58.433 +00:00 | INFO     | __mp_main__:train:390 - epoch: [1/50], iter: [501/989], eta: 0d.5h.0m, loss: 11.07 (11.03), fn_q_frac: 0.0087, tq_sim_p99: 0.3177, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6148, lr: 0.0506
+2026-11-24 18:48:30.741 +00:00 | INFO     | __mp_main__:train:390 - epoch: [1/50], iter: [601/989], eta: 0d.4h.53m, loss: 11.06 (11.05), fn_q_frac: 0.0089, tq_sim_p99: 0.3209, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6188, lr: 0.0607
+2026-11-24 18:49:03.222 +00:00 | INFO     | __mp_main__:train:390 - epoch: [1/50], iter: [701/989], eta: 0d.4h.48m, loss: 11.06 (11.00), fn_q_frac: 0.0091, tq_sim_p99: 0.3236, fn_i_frac: 0.4325, tt_sim_mean: 0.0993, intra_kept: 23.6250, lr: 0.0708
+2026-11-24 18:49:36.032 +00:00 | INFO     | __mp_main__:train:390 - epoch: [1/50], iter: [801/989], eta: 0d.4h.45m, loss: 11.05 (10.93), fn_q_frac: 0.0092, tq_sim_p99: 0.3255, fn_i_frac: 0.4326, tt_sim_mean: 0.0994, intra_kept: 23.6237, lr: 0.0809
+2026-11-24 18:50:08.704 +00:00 | INFO     | __mp_main__:train:390 - epoch: [1/50], iter: [901/989], eta: 0d.4h.42m, loss: 11.03 (10.89), fn_q_frac: 0.0092, tq_sim_p99: 0.3269, fn_i_frac: 0.4327, tt_sim_mean: 0.0996, intra_kept: 23.6177, lr: 0.0910
+2026-11-24 18:50:59.094 +00:00 | INFO     | __mp_main__:train:390 - epoch: [2/50], iter: [1/989], eta: 0d.4h.56m, loss: 11.02 (10.84), fn_q_frac: 0.0093, tq_sim_p99: 0.3279, fn_i_frac: 0.4327, tt_sim_mean: 0.0995, intra_kept: 23.6171, lr: 0.1000
+2026-11-24 18:51:31.071 +00:00 | INFO     | __mp_main__:train:390 - epoch: [2/50], iter: [101/989], eta: 0d.4h.52m, loss: 11.00 (10.82), fn_q_frac: 0.0093, tq_sim_p99: 0.3289, fn_i_frac: 0.4327, tt_sim_mean: 0.0995, intra_kept: 23.6175, lr: 0.1101
+2026-11-24 18:52:03.252 +00:00 | INFO     | __mp_main__:train:390 - epoch: [2/50], iter: [201/989], eta: 0d.4h.48m, loss: 10.99 (10.79), fn_q_frac: 0.0094, tq_sim_p99: 0.3298, fn_i_frac: 0.4327, tt_sim_mean: 0.0995, intra_kept: 23.6186, lr: 0.1202
+2026-11-24 18:52:35.323 +00:00 | INFO     | __mp_main__:train:390 - epoch: [2/50], iter: [301/989], eta: 0d.4h.45m, loss: 10.97 (10.80), fn_q_frac: 0.0094, tq_sim_p99: 0.3301, fn_i_frac: 0.4326, tt_sim_mean: 0.0994, intra_kept: 23.6208, lr: 0.1303
+2026-11-24 18:53:07.660 +00:00 | INFO     | __mp_main__:train:390 - epoch: [2/50], iter: [401/989], eta: 0d.4h.43m, loss: 10.96 (10.73), fn_q_frac: 0.0094, tq_sim_p99: 0.3309, fn_i_frac: 0.4326, tt_sim_mean: 0.0994, intra_kept: 23.6203, lr: 0.1404
+2026-11-24 18:53:39.914 +00:00 | INFO     | __mp_main__:train:390 - epoch: [2/50], iter: [501/989], eta: 0d.4h.40m, loss: 10.94 (10.77), fn_q_frac: 0.0095, tq_sim_p99: 0.3313, fn_i_frac: 0.4326, tt_sim_mean: 0.0993, intra_kept: 23.6239, lr: 0.1506
+2026-11-24 18:54:12.239 +00:00 | INFO     | __mp_main__:train:390 - epoch: [2/50], iter: [601/989], eta: 0d.4h.38m, loss: 10.93 (10.77), fn_q_frac: 0.0095, tq_sim_p99: 0.3316, fn_i_frac: 0.4326, tt_sim_mean: 0.0993, intra_kept: 23.6228, lr: 0.1607
+2026-11-24 18:54:44.413 +00:00 | INFO     | __mp_main__:train:390 - epoch: [2/50], iter: [701/989], eta: 0d.4h.37m, loss: 10.92 (10.71), fn_q_frac: 0.0095, tq_sim_p99: 0.3322, fn_i_frac: 0.4326, tt_sim_mean: 0.0993, intra_kept: 23.6243, lr: 0.1708
+2026-11-24 18:55:16.484 +00:00 | INFO     | __mp_main__:train:390 - epoch: [2/50], iter: [801/989], eta: 0d.4h.35m, loss: 10.91 (10.69), fn_q_frac: 0.0095, tq_sim_p99: 0.3327, fn_i_frac: 0.4326, tt_sim_mean: 0.0992, intra_kept: 23.6229, lr: 0.1809
+2026-11-24 18:55:48.790 +00:00 | INFO     | __mp_main__:train:390 - epoch: [2/50], iter: [901/989], eta: 0d.4h.33m, loss: 10.89 (10.68), fn_q_frac: 0.0096, tq_sim_p99: 0.3332, fn_i_frac: 0.4326, tt_sim_mean: 0.0993, intra_kept: 23.6229, lr: 0.1910
+2026-11-24 18:56:40.047 +00:00 | INFO     | __mp_main__:train:390 - epoch: [3/50], iter: [1/989], eta: 0d.4h.40m, loss: 10.88 (10.64), fn_q_frac: 0.0096, tq_sim_p99: 0.3336, fn_i_frac: 0.4326, tt_sim_mean: 0.0993, intra_kept: 23.6208, lr: 0.2000
+2026-11-24 18:57:12.193 +00:00 | INFO     | __mp_main__:train:390 - epoch: [3/50], iter: [101/989], eta: 0d.4h.38m, loss: 10.87 (10.66), fn_q_frac: 0.0096, tq_sim_p99: 0.3340, fn_i_frac: 0.4326, tt_sim_mean: 0.0992, intra_kept: 23.6242, lr: 0.2101
+2026-11-24 18:57:44.378 +00:00 | INFO     | __mp_main__:train:390 - epoch: [3/50], iter: [201/989], eta: 0d.4h.36m, loss: 10.86 (10.60), fn_q_frac: 0.0097, tq_sim_p99: 0.3344, fn_i_frac: 0.4326, tt_sim_mean: 0.0993, intra_kept: 23.6235, lr: 0.2202
+2026-11-24 18:58:16.612 +00:00 | INFO     | __mp_main__:train:390 - epoch: [3/50], iter: [301/989], eta: 0d.4h.35m, loss: 10.85 (10.60), fn_q_frac: 0.0097, tq_sim_p99: 0.3347, fn_i_frac: 0.4326, tt_sim_mean: 0.0993, intra_kept: 23.6220, lr: 0.2303
+2026-11-24 18:58:48.731 +00:00 | INFO     | __mp_main__:train:390 - epoch: [3/50], iter: [401/989], eta: 0d.4h.33m, loss: 10.84 (10.56), fn_q_frac: 0.0097, tq_sim_p99: 0.3349, fn_i_frac: 0.4326, tt_sim_mean: 0.0993, intra_kept: 23.6211, lr: 0.2404
+2026-11-24 18:59:21.044 +00:00 | INFO     | __mp_main__:train:390 - epoch: [3/50], iter: [501/989], eta: 0d.4h.32m, loss: 10.83 (10.55), fn_q_frac: 0.0097, tq_sim_p99: 0.3352, fn_i_frac: 0.4326, tt_sim_mean: 0.0993, intra_kept: 23.6220, lr: 0.2506
+2026-11-24 18:59:53.364 +00:00 | INFO     | __mp_main__:train:390 - epoch: [3/50], iter: [601/989], eta: 0d.4h.31m, loss: 10.82 (10.58), fn_q_frac: 0.0097, tq_sim_p99: 0.3354, fn_i_frac: 0.4326, tt_sim_mean: 0.0993, intra_kept: 23.6211, lr: 0.2607
+2026-11-24 19:00:25.700 +00:00 | INFO     | __mp_main__:train:390 - epoch: [3/50], iter: [701/989], eta: 0d.4h.29m, loss: 10.81 (10.50), fn_q_frac: 0.0097, tq_sim_p99: 0.3355, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6200, lr: 0.2708
+2026-11-24 19:00:58.227 +00:00 | INFO     | __mp_main__:train:390 - epoch: [3/50], iter: [801/989], eta: 0d.4h.28m, loss: 10.80 (10.48), fn_q_frac: 0.0097, tq_sim_p99: 0.3357, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6189, lr: 0.2809
+2026-11-24 19:01:30.540 +00:00 | INFO     | __mp_main__:train:390 - epoch: [3/50], iter: [901/989], eta: 0d.4h.27m, loss: 10.79 (10.43), fn_q_frac: 0.0097, tq_sim_p99: 0.3359, fn_i_frac: 0.4326, tt_sim_mean: 0.0993, intra_kept: 23.6208, lr: 0.2910
+2026-11-24 19:02:21.663 +00:00 | INFO     | __mp_main__:train:390 - epoch: [4/50], iter: [1/989], eta: 0d.4h.31m, loss: 10.78 (10.45), fn_q_frac: 0.0097, tq_sim_p99: 0.3360, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6190, lr: 0.3000
+2026-11-24 19:02:53.880 +00:00 | INFO     | __mp_main__:train:390 - epoch: [4/50], iter: [101/989], eta: 0d.4h.30m, loss: 10.77 (10.49), fn_q_frac: 0.0097, tq_sim_p99: 0.3361, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6182, lr: 0.3101
+2026-11-24 19:03:26.384 +00:00 | INFO     | __mp_main__:train:390 - epoch: [4/50], iter: [201/989], eta: 0d.4h.29m, loss: 10.76 (10.42), fn_q_frac: 0.0098, tq_sim_p99: 0.3362, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6185, lr: 0.3202
+2026-11-24 19:03:58.728 +00:00 | INFO     | __mp_main__:train:390 - epoch: [4/50], iter: [301/989], eta: 0d.4h.27m, loss: 10.75 (10.44), fn_q_frac: 0.0098, tq_sim_p99: 0.3363, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6178, lr: 0.3303
+2026-11-24 19:04:31.022 +00:00 | INFO     | __mp_main__:train:390 - epoch: [4/50], iter: [401/989], eta: 0d.4h.26m, loss: 10.74 (10.34), fn_q_frac: 0.0098, tq_sim_p99: 0.3364, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6172, lr: 0.3404
+2026-11-24 19:05:03.056 +00:00 | INFO     | __mp_main__:train:390 - epoch: [4/50], iter: [501/989], eta: 0d.4h.25m, loss: 10.73 (10.31), fn_q_frac: 0.0098, tq_sim_p99: 0.3365, fn_i_frac: 0.4327, tt_sim_mean: 0.0995, intra_kept: 23.6178, lr: 0.3506
+2026-11-24 19:05:34.978 +00:00 | INFO     | __mp_main__:train:390 - epoch: [4/50], iter: [601/989], eta: 0d.4h.24m, loss: 10.72 (10.47), fn_q_frac: 0.0098, tq_sim_p99: 0.3366, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6199, lr: 0.3607
+2026-11-24 19:06:07.136 +00:00 | INFO     | __mp_main__:train:390 - epoch: [4/50], iter: [701/989], eta: 0d.4h.23m, loss: 10.71 (10.33), fn_q_frac: 0.0098, tq_sim_p99: 0.3367, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6198, lr: 0.3708
+2026-11-24 19:06:39.297 +00:00 | INFO     | __mp_main__:train:390 - epoch: [4/50], iter: [801/989], eta: 0d.4h.22m, loss: 10.70 (10.31), fn_q_frac: 0.0098, tq_sim_p99: 0.3367, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6189, lr: 0.3809
+2026-11-24 19:07:11.246 +00:00 | INFO     | __mp_main__:train:390 - epoch: [4/50], iter: [901/989], eta: 0d.4h.21m, loss: 10.69 (10.35), fn_q_frac: 0.0098, tq_sim_p99: 0.3367, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6181, lr: 0.3910
+2026-11-24 19:08:01.299 +00:00 | INFO     | __mp_main__:train:390 - epoch: [5/50], iter: [1/989], eta: 0d.4h.24m, loss: 10.68 (10.28), fn_q_frac: 0.0098, tq_sim_p99: 0.3367, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6166, lr: 0.4000
+2026-11-24 19:08:33.370 +00:00 | INFO     | __mp_main__:train:390 - epoch: [5/50], iter: [101/989], eta: 0d.4h.22m, loss: 10.67 (10.37), fn_q_frac: 0.0098, tq_sim_p99: 0.3367, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6167, lr: 0.4101
+2026-11-24 19:09:05.614 +00:00 | INFO     | __mp_main__:train:390 - epoch: [5/50], iter: [201/989], eta: 0d.4h.21m, loss: 10.66 (10.28), fn_q_frac: 0.0098, tq_sim_p99: 0.3367, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6171, lr: 0.4202
+2026-11-24 19:09:37.717 +00:00 | INFO     | __mp_main__:train:390 - epoch: [5/50], iter: [301/989], eta: 0d.4h.20m, loss: 10.66 (10.25), fn_q_frac: 0.0098, tq_sim_p99: 0.3368, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6170, lr: 0.4303
+2026-11-24 19:10:09.743 +00:00 | INFO     | __mp_main__:train:390 - epoch: [5/50], iter: [401/989], eta: 0d.4h.19m, loss: 10.65 (10.18), fn_q_frac: 0.0098, tq_sim_p99: 0.3369, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6164, lr: 0.4404
+2026-11-24 19:10:41.695 +00:00 | INFO     | __mp_main__:train:390 - epoch: [5/50], iter: [501/989], eta: 0d.4h.18m, loss: 10.64 (10.25), fn_q_frac: 0.0098, tq_sim_p99: 0.3370, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6166, lr: 0.4506
+2026-11-24 19:11:13.690 +00:00 | INFO     | __mp_main__:train:390 - epoch: [5/50], iter: [601/989], eta: 0d.4h.17m, loss: 10.63 (10.15), fn_q_frac: 0.0098, tq_sim_p99: 0.3370, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6173, lr: 0.4607
+2026-11-24 19:11:45.765 +00:00 | INFO     | __mp_main__:train:390 - epoch: [5/50], iter: [701/989], eta: 0d.4h.16m, loss: 10.62 (10.19), fn_q_frac: 0.0098, tq_sim_p99: 0.3370, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6173, lr: 0.4708
+2026-11-24 19:12:18.094 +00:00 | INFO     | __mp_main__:train:390 - epoch: [5/50], iter: [801/989], eta: 0d.4h.15m, loss: 10.61 (10.14), fn_q_frac: 0.0098, tq_sim_p99: 0.3371, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6171, lr: 0.4809
+2026-11-24 19:12:50.393 +00:00 | INFO     | __mp_main__:train:390 - epoch: [5/50], iter: [901/989], eta: 0d.4h.15m, loss: 10.60 (10.29), fn_q_frac: 0.0098, tq_sim_p99: 0.3370, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6168, lr: 0.4910
+2026-11-24 19:13:40.652 +00:00 | INFO     | __mp_main__:train:390 - epoch: [6/50], iter: [1/989], eta: 0d.4h.17m, loss: 10.59 (10.01), fn_q_frac: 0.0098, tq_sim_p99: 0.3371, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6174, lr: 0.5000
+2026-11-24 19:14:12.902 +00:00 | INFO     | __mp_main__:train:390 - epoch: [6/50], iter: [101/989], eta: 0d.4h.16m, loss: 10.58 (10.01), fn_q_frac: 0.0098, tq_sim_p99: 0.3371, fn_i_frac: 0.4327, tt_sim_mean: 0.0995, intra_kept: 23.6163, lr: 0.5000
+2026-11-24 19:14:45.389 +00:00 | INFO     | __mp_main__:train:390 - epoch: [6/50], iter: [201/989], eta: 0d.4h.15m, loss: 10.57 (10.14), fn_q_frac: 0.0098, tq_sim_p99: 0.3372, fn_i_frac: 0.4327, tt_sim_mean: 0.0995, intra_kept: 23.6161, lr: 0.5000
+2026-11-24 19:15:18.070 +00:00 | INFO     | __mp_main__:train:390 - epoch: [6/50], iter: [301/989], eta: 0d.4h.14m, loss: 10.57 (10.07), fn_q_frac: 0.0098, tq_sim_p99: 0.3372, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6152, lr: 0.4999
+2026-11-24 19:15:50.802 +00:00 | INFO     | __mp_main__:train:390 - epoch: [6/50], iter: [401/989], eta: 0d.4h.13m, loss: 10.56 (10.18), fn_q_frac: 0.0098, tq_sim_p99: 0.3373, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6153, lr: 0.4999
+2026-11-24 19:16:23.370 +00:00 | INFO     | __mp_main__:train:390 - epoch: [6/50], iter: [501/989], eta: 0d.4h.12m, loss: 10.55 (10.16), fn_q_frac: 0.0098, tq_sim_p99: 0.3373, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6165, lr: 0.4998
+2026-11-24 19:16:55.838 +00:00 | INFO     | __mp_main__:train:390 - epoch: [6/50], iter: [601/989], eta: 0d.4h.11m, loss: 10.54 (9.94), fn_q_frac: 0.0098, tq_sim_p99: 0.3372, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6169, lr: 0.4998
+2026-11-24 19:17:28.454 +00:00 | INFO     | __mp_main__:train:390 - epoch: [6/50], iter: [701/989], eta: 0d.4h.11m, loss: 10.53 (10.07), fn_q_frac: 0.0098, tq_sim_p99: 0.3373, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6167, lr: 0.4997
+2026-11-24 19:18:00.847 +00:00 | INFO     | __mp_main__:train:390 - epoch: [6/50], iter: [801/989], eta: 0d.4h.10m, loss: 10.52 (10.00), fn_q_frac: 0.0098, tq_sim_p99: 0.3373, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6169, lr: 0.4996
+2026-11-24 19:18:33.497 +00:00 | INFO     | __mp_main__:train:390 - epoch: [6/50], iter: [901/989], eta: 0d.4h.9m, loss: 10.51 (10.02), fn_q_frac: 0.0098, tq_sim_p99: 0.3374, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6170, lr: 0.4995
+2026-11-24 19:19:24.024 +00:00 | INFO     | __mp_main__:train:390 - epoch: [7/50], iter: [1/989], eta: 0d.4h.11m, loss: 10.50 (10.15), fn_q_frac: 0.0098, tq_sim_p99: 0.3374, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6165, lr: 0.4994
+2026-11-24 19:19:56.530 +00:00 | INFO     | __mp_main__:train:390 - epoch: [7/50], iter: [101/989], eta: 0d.4h.10m, loss: 10.49 (10.01), fn_q_frac: 0.0098, tq_sim_p99: 0.3374, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6176, lr: 0.4993
+2026-11-24 19:20:28.747 +00:00 | INFO     | __mp_main__:train:390 - epoch: [7/50], iter: [201/989], eta: 0d.4h.9m, loss: 10.49 (9.97), fn_q_frac: 0.0098, tq_sim_p99: 0.3375, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6183, lr: 0.4991
+2026-11-24 19:21:01.360 +00:00 | INFO     | __mp_main__:train:390 - epoch: [7/50], iter: [301/989], eta: 0d.4h.8m, loss: 10.48 (9.86), fn_q_frac: 0.0098, tq_sim_p99: 0.3375, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6181, lr: 0.4990
+2026-11-24 19:21:33.911 +00:00 | INFO     | __mp_main__:train:390 - epoch: [7/50], iter: [401/989], eta: 0d.4h.7m, loss: 10.47 (9.85), fn_q_frac: 0.0098, tq_sim_p99: 0.3375, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6177, lr: 0.4988
+2026-11-24 19:22:06.527 +00:00 | INFO     | __mp_main__:train:390 - epoch: [7/50], iter: [501/989], eta: 0d.4h.7m, loss: 10.46 (9.83), fn_q_frac: 0.0098, tq_sim_p99: 0.3375, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6174, lr: 0.4986
+2026-11-24 19:22:38.570 +00:00 | INFO     | __mp_main__:train:390 - epoch: [7/50], iter: [601/989], eta: 0d.4h.6m, loss: 10.45 (9.84), fn_q_frac: 0.0098, tq_sim_p99: 0.3376, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6172, lr: 0.4984
+2026-11-24 19:23:10.941 +00:00 | INFO     | __mp_main__:train:390 - epoch: [7/50], iter: [701/989], eta: 0d.4h.5m, loss: 10.44 (9.72), fn_q_frac: 0.0098, tq_sim_p99: 0.3376, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6169, lr: 0.4982
+2026-11-24 19:23:43.009 +00:00 | INFO     | __mp_main__:train:390 - epoch: [7/50], iter: [801/989], eta: 0d.4h.4m, loss: 10.43 (9.89), fn_q_frac: 0.0098, tq_sim_p99: 0.3377, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6178, lr: 0.4980
+2026-11-24 19:24:15.083 +00:00 | INFO     | __mp_main__:train:390 - epoch: [7/50], iter: [901/989], eta: 0d.4h.3m, loss: 10.43 (9.80), fn_q_frac: 0.0098, tq_sim_p99: 0.3377, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6169, lr: 0.4978
+2026-11-24 19:25:05.511 +00:00 | INFO     | __mp_main__:train:390 - epoch: [8/50], iter: [1/989], eta: 0d.4h.5m, loss: 10.42 (9.82), fn_q_frac: 0.0098, tq_sim_p99: 0.3377, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6166, lr: 0.4976
+2026-11-24 19:25:37.504 +00:00 | INFO     | __mp_main__:train:390 - epoch: [8/50], iter: [101/989], eta: 0d.4h.4m, loss: 10.41 (9.66), fn_q_frac: 0.0098, tq_sim_p99: 0.3378, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6168, lr: 0.4973
+2026-11-24 19:26:09.332 +00:00 | INFO     | __mp_main__:train:390 - epoch: [8/50], iter: [201/989], eta: 0d.4h.3m, loss: 10.40 (9.78), fn_q_frac: 0.0098, tq_sim_p99: 0.3378, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6167, lr: 0.4971
+2026-11-24 19:26:41.371 +00:00 | INFO     | __mp_main__:train:390 - epoch: [8/50], iter: [301/989], eta: 0d.4h.2m, loss: 10.39 (9.87), fn_q_frac: 0.0098, tq_sim_p99: 0.3379, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6167, lr: 0.4968
+2026-11-24 19:27:13.714 +00:00 | INFO     | __mp_main__:train:390 - epoch: [8/50], iter: [401/989], eta: 0d.4h.1m, loss: 10.39 (9.66), fn_q_frac: 0.0098, tq_sim_p99: 0.3379, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6171, lr: 0.4965
+2026-11-24 19:27:45.695 +00:00 | INFO     | __mp_main__:train:390 - epoch: [8/50], iter: [501/989], eta: 0d.4h.1m, loss: 10.38 (9.83), fn_q_frac: 0.0098, tq_sim_p99: 0.3379, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6174, lr: 0.4962
+2026-11-24 19:28:17.853 +00:00 | INFO     | __mp_main__:train:390 - epoch: [8/50], iter: [601/989], eta: 0d.4h.0m, loss: 10.37 (9.62), fn_q_frac: 0.0098, tq_sim_p99: 0.3379, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6171, lr: 0.4959
+2026-11-24 19:28:49.939 +00:00 | INFO     | __mp_main__:train:390 - epoch: [8/50], iter: [701/989], eta: 0d.3h.59m, loss: 10.36 (9.70), fn_q_frac: 0.0098, tq_sim_p99: 0.3379, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6171, lr: 0.4955
+2026-11-24 19:29:22.087 +00:00 | INFO     | __mp_main__:train:390 - epoch: [8/50], iter: [801/989], eta: 0d.3h.58m, loss: 10.35 (9.79), fn_q_frac: 0.0098, tq_sim_p99: 0.3379, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6170, lr: 0.4952
+2026-11-24 19:29:54.311 +00:00 | INFO     | __mp_main__:train:390 - epoch: [8/50], iter: [901/989], eta: 0d.3h.57m, loss: 10.35 (9.76), fn_q_frac: 0.0098, tq_sim_p99: 0.3379, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6168, lr: 0.4949
+2026-11-24 19:30:44.341 +00:00 | INFO     | __mp_main__:train:390 - epoch: [9/50], iter: [1/989], eta: 0d.3h.58m, loss: 10.34 (9.67), fn_q_frac: 0.0098, tq_sim_p99: 0.3379, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6169, lr: 0.4945
+2026-11-24 19:31:16.295 +00:00 | INFO     | __mp_main__:train:390 - epoch: [9/50], iter: [101/989], eta: 0d.3h.58m, loss: 10.33 (9.76), fn_q_frac: 0.0098, tq_sim_p99: 0.3379, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6176, lr: 0.4942
+2026-11-24 19:31:48.106 +00:00 | INFO     | __mp_main__:train:390 - epoch: [9/50], iter: [201/989], eta: 0d.3h.57m, loss: 10.33 (9.66), fn_q_frac: 0.0098, tq_sim_p99: 0.3379, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6174, lr: 0.4938
+2026-11-24 19:32:20.302 +00:00 | INFO     | __mp_main__:train:390 - epoch: [9/50], iter: [301/989], eta: 0d.3h.56m, loss: 10.32 (9.66), fn_q_frac: 0.0098, tq_sim_p99: 0.3379, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6175, lr: 0.4934
+2026-11-24 19:32:52.350 +00:00 | INFO     | __mp_main__:train:390 - epoch: [9/50], iter: [401/989], eta: 0d.3h.55m, loss: 10.31 (9.71), fn_q_frac: 0.0098, tq_sim_p99: 0.3380, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6179, lr: 0.4930
+2026-11-24 19:33:24.570 +00:00 | INFO     | __mp_main__:train:390 - epoch: [9/50], iter: [501/989], eta: 0d.3h.55m, loss: 10.30 (9.58), fn_q_frac: 0.0098, tq_sim_p99: 0.3380, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6179, lr: 0.4926
+2026-11-24 19:33:57.219 +00:00 | INFO     | __mp_main__:train:390 - epoch: [9/50], iter: [601/989], eta: 0d.3h.54m, loss: 10.30 (9.68), fn_q_frac: 0.0098, tq_sim_p99: 0.3380, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6176, lr: 0.4921
+2026-11-24 19:34:29.787 +00:00 | INFO     | __mp_main__:train:390 - epoch: [9/50], iter: [701/989], eta: 0d.3h.53m, loss: 10.29 (9.69), fn_q_frac: 0.0099, tq_sim_p99: 0.3380, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6177, lr: 0.4917
+2026-11-24 19:35:02.097 +00:00 | INFO     | __mp_main__:train:390 - epoch: [9/50], iter: [801/989], eta: 0d.3h.52m, loss: 10.28 (9.63), fn_q_frac: 0.0099, tq_sim_p99: 0.3381, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6171, lr: 0.4912
+2026-11-24 19:35:34.663 +00:00 | INFO     | __mp_main__:train:390 - epoch: [9/50], iter: [901/989], eta: 0d.3h.52m, loss: 10.28 (9.56), fn_q_frac: 0.0099, tq_sim_p99: 0.3381, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6164, lr: 0.4907
+2026-11-24 19:36:25.883 +00:00 | INFO     | __mp_main__:train:390 - epoch: [10/50], iter: [1/989], eta: 0d.3h.53m, loss: 10.27 (9.75), fn_q_frac: 0.0099, tq_sim_p99: 0.3381, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6170, lr: 0.4903
+2026-11-24 19:36:58.057 +00:00 | INFO     | __mp_main__:train:390 - epoch: [10/50], iter: [101/989], eta: 0d.3h.52m, loss: 10.26 (9.70), fn_q_frac: 0.0099, tq_sim_p99: 0.3382, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6173, lr: 0.4898
+2026-11-24 19:37:30.609 +00:00 | INFO     | __mp_main__:train:390 - epoch: [10/50], iter: [201/989], eta: 0d.3h.51m, loss: 10.26 (9.70), fn_q_frac: 0.0099, tq_sim_p99: 0.3382, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6169, lr: 0.4893
+2026-11-24 19:38:03.405 +00:00 | INFO     | __mp_main__:train:390 - epoch: [10/50], iter: [301/989], eta: 0d.3h.50m, loss: 10.25 (9.67), fn_q_frac: 0.0099, tq_sim_p99: 0.3382, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6169, lr: 0.4888
+2026-11-24 19:38:36.191 +00:00 | INFO     | __mp_main__:train:390 - epoch: [10/50], iter: [401/989], eta: 0d.3h.50m, loss: 10.24 (9.69), fn_q_frac: 0.0099, tq_sim_p99: 0.3382, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6170, lr: 0.4883
+2026-11-24 19:39:08.883 +00:00 | INFO     | __mp_main__:train:390 - epoch: [10/50], iter: [501/989], eta: 0d.3h.49m, loss: 10.24 (9.76), fn_q_frac: 0.0099, tq_sim_p99: 0.3382, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6167, lr: 0.4877
+2026-11-24 19:39:41.953 +00:00 | INFO     | __mp_main__:train:390 - epoch: [10/50], iter: [601/989], eta: 0d.3h.48m, loss: 10.23 (9.53), fn_q_frac: 0.0099, tq_sim_p99: 0.3382, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6171, lr: 0.4872
+2026-11-24 19:40:14.739 +00:00 | INFO     | __mp_main__:train:390 - epoch: [10/50], iter: [701/989], eta: 0d.3h.48m, loss: 10.22 (9.66), fn_q_frac: 0.0099, tq_sim_p99: 0.3383, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6169, lr: 0.4866
+2026-11-24 19:40:47.732 +00:00 | INFO     | __mp_main__:train:390 - epoch: [10/50], iter: [801/989], eta: 0d.3h.47m, loss: 10.22 (9.52), fn_q_frac: 0.0099, tq_sim_p99: 0.3383, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6167, lr: 0.4860
+2026-11-24 19:41:20.949 +00:00 | INFO     | __mp_main__:train:390 - epoch: [10/50], iter: [901/989], eta: 0d.3h.46m, loss: 10.21 (9.67), fn_q_frac: 0.0099, tq_sim_p99: 0.3383, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6171, lr: 0.4855
+2026-11-24 19:42:12.502 +00:00 | INFO     | __mp_main__:train:390 - epoch: [11/50], iter: [1/989], eta: 0d.3h.47m, loss: 10.21 (9.65), fn_q_frac: 0.0099, tq_sim_p99: 0.3383, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6173, lr: 0.4849
+2026-11-24 19:42:44.770 +00:00 | INFO     | __mp_main__:train:390 - epoch: [11/50], iter: [101/989], eta: 0d.3h.46m, loss: 10.20 (9.44), fn_q_frac: 0.0099, tq_sim_p99: 0.3383, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6174, lr: 0.4843
+2026-11-24 19:43:17.117 +00:00 | INFO     | __mp_main__:train:390 - epoch: [11/50], iter: [201/989], eta: 0d.3h.46m, loss: 10.19 (9.63), fn_q_frac: 0.0099, tq_sim_p99: 0.3383, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6173, lr: 0.4837
+2026-11-24 19:43:49.898 +00:00 | INFO     | __mp_main__:train:390 - epoch: [11/50], iter: [301/989], eta: 0d.3h.45m, loss: 10.19 (9.55), fn_q_frac: 0.0099, tq_sim_p99: 0.3383, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6174, lr: 0.4831
+2026-11-24 19:44:22.528 +00:00 | INFO     | __mp_main__:train:390 - epoch: [11/50], iter: [401/989], eta: 0d.3h.44m, loss: 10.18 (9.56), fn_q_frac: 0.0099, tq_sim_p99: 0.3383, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6170, lr: 0.4824
+2026-11-24 19:44:55.377 +00:00 | INFO     | __mp_main__:train:390 - epoch: [11/50], iter: [501/989], eta: 0d.3h.44m, loss: 10.17 (9.41), fn_q_frac: 0.0099, tq_sim_p99: 0.3384, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6172, lr: 0.4818
+2026-11-24 19:45:27.884 +00:00 | INFO     | __mp_main__:train:390 - epoch: [11/50], iter: [601/989], eta: 0d.3h.43m, loss: 10.17 (9.67), fn_q_frac: 0.0099, tq_sim_p99: 0.3384, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6172, lr: 0.4811
+2026-11-24 19:46:00.368 +00:00 | INFO     | __mp_main__:train:390 - epoch: [11/50], iter: [701/989], eta: 0d.3h.42m, loss: 10.16 (9.59), fn_q_frac: 0.0099, tq_sim_p99: 0.3384, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6167, lr: 0.4804
+2026-11-24 19:46:32.849 +00:00 | INFO     | __mp_main__:train:390 - epoch: [11/50], iter: [801/989], eta: 0d.3h.42m, loss: 10.16 (9.57), fn_q_frac: 0.0099, tq_sim_p99: 0.3384, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6164, lr: 0.4797
+2026-11-24 19:47:05.647 +00:00 | INFO     | __mp_main__:train:390 - epoch: [11/50], iter: [901/989], eta: 0d.3h.41m, loss: 10.15 (9.55), fn_q_frac: 0.0099, tq_sim_p99: 0.3384, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6162, lr: 0.4790
+2026-11-24 19:47:56.165 +00:00 | INFO     | __mp_main__:train:390 - epoch: [12/50], iter: [1/989], eta: 0d.3h.41m, loss: 10.15 (9.67), fn_q_frac: 0.0099, tq_sim_p99: 0.3384, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6163, lr: 0.4784
+2026-11-24 19:48:29.053 +00:00 | INFO     | __mp_main__:train:390 - epoch: [12/50], iter: [101/989], eta: 0d.3h.41m, loss: 10.14 (9.40), fn_q_frac: 0.0099, tq_sim_p99: 0.3384, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6163, lr: 0.4777
+2026-11-24 19:49:02.037 +00:00 | INFO     | __mp_main__:train:390 - epoch: [12/50], iter: [201/989], eta: 0d.3h.40m, loss: 10.13 (9.58), fn_q_frac: 0.0099, tq_sim_p99: 0.3384, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6166, lr: 0.4769
+2026-11-24 19:49:34.627 +00:00 | INFO     | __mp_main__:train:390 - epoch: [12/50], iter: [301/989], eta: 0d.3h.39m, loss: 10.13 (9.38), fn_q_frac: 0.0099, tq_sim_p99: 0.3384, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6170, lr: 0.4762
+2026-11-24 19:50:07.215 +00:00 | INFO     | __mp_main__:train:390 - epoch: [12/50], iter: [401/989], eta: 0d.3h.39m, loss: 10.12 (9.58), fn_q_frac: 0.0099, tq_sim_p99: 0.3384, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6166, lr: 0.4754
+2026-11-24 19:50:40.204 +00:00 | INFO     | __mp_main__:train:390 - epoch: [12/50], iter: [501/989], eta: 0d.3h.38m, loss: 10.12 (9.31), fn_q_frac: 0.0099, tq_sim_p99: 0.3384, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6168, lr: 0.4747
+2026-11-24 19:51:12.922 +00:00 | INFO     | __mp_main__:train:390 - epoch: [12/50], iter: [601/989], eta: 0d.3h.37m, loss: 10.11 (9.63), fn_q_frac: 0.0099, tq_sim_p99: 0.3385, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6166, lr: 0.4739
+2026-11-24 19:51:45.382 +00:00 | INFO     | __mp_main__:train:390 - epoch: [12/50], iter: [701/989], eta: 0d.3h.37m, loss: 10.11 (9.46), fn_q_frac: 0.0099, tq_sim_p99: 0.3385, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6163, lr: 0.4731
+2026-11-24 19:52:18.033 +00:00 | INFO     | __mp_main__:train:390 - epoch: [12/50], iter: [801/989], eta: 0d.3h.36m, loss: 10.10 (9.46), fn_q_frac: 0.0099, tq_sim_p99: 0.3385, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6165, lr: 0.4723
+2026-11-24 19:52:50.536 +00:00 | INFO     | __mp_main__:train:390 - epoch: [12/50], iter: [901/989], eta: 0d.3h.35m, loss: 10.10 (9.57), fn_q_frac: 0.0099, tq_sim_p99: 0.3385, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6166, lr: 0.4715
+2026-11-24 19:53:41.818 +00:00 | INFO     | __mp_main__:train:390 - epoch: [13/50], iter: [1/989], eta: 0d.3h.36m, loss: 10.09 (9.40), fn_q_frac: 0.0099, tq_sim_p99: 0.3385, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6163, lr: 0.4707
+2026-11-24 19:54:14.268 +00:00 | INFO     | __mp_main__:train:390 - epoch: [13/50], iter: [101/989], eta: 0d.3h.35m, loss: 10.09 (9.43), fn_q_frac: 0.0099, tq_sim_p99: 0.3385, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6162, lr: 0.4699
+2026-11-24 19:54:46.819 +00:00 | INFO     | __mp_main__:train:390 - epoch: [13/50], iter: [201/989], eta: 0d.3h.34m, loss: 10.08 (9.46), fn_q_frac: 0.0099, tq_sim_p99: 0.3385, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6166, lr: 0.4691
+2026-11-24 19:55:19.614 +00:00 | INFO     | __mp_main__:train:390 - epoch: [13/50], iter: [301/989], eta: 0d.3h.34m, loss: 10.08 (9.52), fn_q_frac: 0.0099, tq_sim_p99: 0.3385, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6169, lr: 0.4682
+2026-11-24 19:55:52.104 +00:00 | INFO     | __mp_main__:train:390 - epoch: [13/50], iter: [401/989], eta: 0d.3h.33m, loss: 10.07 (9.29), fn_q_frac: 0.0099, tq_sim_p99: 0.3385, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6170, lr: 0.4673
+2026-11-24 19:56:24.303 +00:00 | INFO     | __mp_main__:train:390 - epoch: [13/50], iter: [501/989], eta: 0d.3h.32m, loss: 10.07 (9.54), fn_q_frac: 0.0099, tq_sim_p99: 0.3385, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6172, lr: 0.4665
+2026-11-24 19:56:56.403 +00:00 | INFO     | __mp_main__:train:390 - epoch: [13/50], iter: [601/989], eta: 0d.3h.32m, loss: 10.06 (9.41), fn_q_frac: 0.0099, tq_sim_p99: 0.3386, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6166, lr: 0.4656
+2026-11-24 19:57:28.473 +00:00 | INFO     | __mp_main__:train:390 - epoch: [13/50], iter: [701/989], eta: 0d.3h.31m, loss: 10.06 (9.51), fn_q_frac: 0.0099, tq_sim_p99: 0.3386, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6166, lr: 0.4647
+2026-11-24 19:58:00.618 +00:00 | INFO     | __mp_main__:train:390 - epoch: [13/50], iter: [801/989], eta: 0d.3h.30m, loss: 10.05 (9.28), fn_q_frac: 0.0099, tq_sim_p99: 0.3386, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6166, lr: 0.4638
+2026-11-24 19:58:33.223 +00:00 | INFO     | __mp_main__:train:390 - epoch: [13/50], iter: [901/989], eta: 0d.3h.30m, loss: 10.05 (9.53), fn_q_frac: 0.0099, tq_sim_p99: 0.3386, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6168, lr: 0.4628
+2026-11-24 19:59:23.641 +00:00 | INFO     | __mp_main__:train:390 - epoch: [14/50], iter: [1/989], eta: 0d.3h.30m, loss: 10.04 (9.24), fn_q_frac: 0.0099, tq_sim_p99: 0.3386, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6165, lr: 0.4620
+2026-11-24 19:59:55.505 +00:00 | INFO     | __mp_main__:train:390 - epoch: [14/50], iter: [101/989], eta: 0d.3h.29m, loss: 10.04 (9.47), fn_q_frac: 0.0099, tq_sim_p99: 0.3386, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6164, lr: 0.4611
+2026-11-24 20:00:27.395 +00:00 | INFO     | __mp_main__:train:390 - epoch: [14/50], iter: [201/989], eta: 0d.3h.29m, loss: 10.03 (9.45), fn_q_frac: 0.0099, tq_sim_p99: 0.3386, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6163, lr: 0.4601
+2026-11-24 20:00:59.256 +00:00 | INFO     | __mp_main__:train:390 - epoch: [14/50], iter: [301/989], eta: 0d.3h.28m, loss: 10.03 (9.31), fn_q_frac: 0.0099, tq_sim_p99: 0.3386, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6163, lr: 0.4592
+2026-11-24 20:01:31.165 +00:00 | INFO     | __mp_main__:train:390 - epoch: [14/50], iter: [401/989], eta: 0d.3h.27m, loss: 10.02 (9.50), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4327, tt_sim_mean: 0.0994, intra_kept: 23.6162, lr: 0.4582
+2026-11-24 20:02:03.116 +00:00 | INFO     | __mp_main__:train:390 - epoch: [14/50], iter: [501/989], eta: 0d.3h.27m, loss: 10.02 (9.43), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6159, lr: 0.4572
+2026-11-24 20:02:34.946 +00:00 | INFO     | __mp_main__:train:390 - epoch: [14/50], iter: [601/989], eta: 0d.3h.26m, loss: 10.01 (9.37), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6158, lr: 0.4562
+2026-11-24 20:03:06.752 +00:00 | INFO     | __mp_main__:train:390 - epoch: [14/50], iter: [701/989], eta: 0d.3h.25m, loss: 10.01 (9.49), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6155, lr: 0.4552
+2026-11-24 20:03:38.576 +00:00 | INFO     | __mp_main__:train:390 - epoch: [14/50], iter: [801/989], eta: 0d.3h.24m, loss: 10.01 (9.30), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6155, lr: 0.4542
+2026-11-24 20:04:10.422 +00:00 | INFO     | __mp_main__:train:390 - epoch: [14/50], iter: [901/989], eta: 0d.3h.24m, loss: 10.00 (9.43), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6154, lr: 0.4532
+2026-11-24 20:05:00.077 +00:00 | INFO     | __mp_main__:train:390 - epoch: [15/50], iter: [1/989], eta: 0d.3h.24m, loss: 10.00 (9.31), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6151, lr: 0.4523
+2026-11-24 20:05:31.873 +00:00 | INFO     | __mp_main__:train:390 - epoch: [15/50], iter: [101/989], eta: 0d.3h.23m, loss: 9.99 (9.22), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6149, lr: 0.4512
+2026-11-24 20:06:03.741 +00:00 | INFO     | __mp_main__:train:390 - epoch: [15/50], iter: [201/989], eta: 0d.3h.23m, loss: 9.99 (9.38), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6145, lr: 0.4502
+2026-11-24 20:06:35.734 +00:00 | INFO     | __mp_main__:train:390 - epoch: [15/50], iter: [301/989], eta: 0d.3h.22m, loss: 9.98 (9.32), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6149, lr: 0.4491
+2026-11-24 20:07:07.629 +00:00 | INFO     | __mp_main__:train:390 - epoch: [15/50], iter: [401/989], eta: 0d.3h.21m, loss: 9.98 (9.24), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6149, lr: 0.4480
+2026-11-24 20:07:39.496 +00:00 | INFO     | __mp_main__:train:390 - epoch: [15/50], iter: [501/989], eta: 0d.3h.21m, loss: 9.98 (9.40), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6151, lr: 0.4469
+2026-11-24 20:08:11.191 +00:00 | INFO     | __mp_main__:train:390 - epoch: [15/50], iter: [601/989], eta: 0d.3h.20m, loss: 9.97 (9.37), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6151, lr: 0.4459
+2026-11-24 20:08:42.920 +00:00 | INFO     | __mp_main__:train:390 - epoch: [15/50], iter: [701/989], eta: 0d.3h.19m, loss: 9.97 (9.38), fn_q_frac: 0.0099, tq_sim_p99: 0.3387, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6148, lr: 0.4447
+2026-11-24 20:09:15.014 +00:00 | INFO     | __mp_main__:train:390 - epoch: [15/50], iter: [801/989], eta: 0d.3h.19m, loss: 9.96 (9.29), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6148, lr: 0.4436
+2026-11-24 20:09:47.388 +00:00 | INFO     | __mp_main__:train:390 - epoch: [15/50], iter: [901/989], eta: 0d.3h.18m, loss: 9.96 (9.20), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6147, lr: 0.4425
+2026-11-24 20:10:36.714 +00:00 | INFO     | __mp_main__:train:390 - epoch: [16/50], iter: [1/989], eta: 0d.3h.18m, loss: 9.95 (9.39), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6146, lr: 0.4415
+2026-11-24 20:11:08.948 +00:00 | INFO     | __mp_main__:train:390 - epoch: [16/50], iter: [101/989], eta: 0d.3h.17m, loss: 9.95 (9.32), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6145, lr: 0.4404
+2026-11-24 20:11:40.903 +00:00 | INFO     | __mp_main__:train:390 - epoch: [16/50], iter: [201/989], eta: 0d.3h.17m, loss: 9.95 (9.32), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6143, lr: 0.4392
+2026-11-24 20:12:13.104 +00:00 | INFO     | __mp_main__:train:390 - epoch: [16/50], iter: [301/989], eta: 0d.3h.16m, loss: 9.94 (9.44), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6143, lr: 0.4381
+2026-11-24 20:12:45.232 +00:00 | INFO     | __mp_main__:train:390 - epoch: [16/50], iter: [401/989], eta: 0d.3h.15m, loss: 9.94 (9.37), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6143, lr: 0.4369
+2026-11-24 20:13:17.394 +00:00 | INFO     | __mp_main__:train:390 - epoch: [16/50], iter: [501/989], eta: 0d.3h.15m, loss: 9.93 (9.36), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6143, lr: 0.4357
+2026-11-24 20:13:49.610 +00:00 | INFO     | __mp_main__:train:390 - epoch: [16/50], iter: [601/989], eta: 0d.3h.14m, loss: 9.93 (9.41), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6145, lr: 0.4345
+2026-11-24 20:14:21.691 +00:00 | INFO     | __mp_main__:train:390 - epoch: [16/50], iter: [701/989], eta: 0d.3h.13m, loss: 9.93 (9.32), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6147, lr: 0.4333
+2026-11-24 20:14:53.833 +00:00 | INFO     | __mp_main__:train:390 - epoch: [16/50], iter: [801/989], eta: 0d.3h.13m, loss: 9.92 (9.41), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6149, lr: 0.4321
+2026-11-24 20:15:25.963 +00:00 | INFO     | __mp_main__:train:390 - epoch: [16/50], iter: [901/989], eta: 0d.3h.12m, loss: 9.92 (9.34), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6150, lr: 0.4309
+2026-11-24 20:16:15.176 +00:00 | INFO     | __mp_main__:train:390 - epoch: [17/50], iter: [1/989], eta: 0d.3h.12m, loss: 9.92 (9.36), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6153, lr: 0.4298
+2026-11-24 20:16:46.960 +00:00 | INFO     | __mp_main__:train:390 - epoch: [17/50], iter: [101/989], eta: 0d.3h.12m, loss: 9.91 (9.29), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6153, lr: 0.4286
+2026-11-24 20:17:18.843 +00:00 | INFO     | __mp_main__:train:390 - epoch: [17/50], iter: [201/989], eta: 0d.3h.11m, loss: 9.91 (9.24), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6151, lr: 0.4274
+2026-11-24 20:17:50.361 +00:00 | INFO     | __mp_main__:train:390 - epoch: [17/50], iter: [301/989], eta: 0d.3h.10m, loss: 9.90 (9.31), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6153, lr: 0.4261
+2026-11-24 20:18:22.472 +00:00 | INFO     | __mp_main__:train:390 - epoch: [17/50], iter: [401/989], eta: 0d.3h.10m, loss: 9.90 (9.22), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6155, lr: 0.4249
+2026-11-24 20:18:54.525 +00:00 | INFO     | __mp_main__:train:390 - epoch: [17/50], iter: [501/989], eta: 0d.3h.9m, loss: 9.90 (9.22), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6154, lr: 0.4236
+2026-11-24 20:19:26.505 +00:00 | INFO     | __mp_main__:train:390 - epoch: [17/50], iter: [601/989], eta: 0d.3h.8m, loss: 9.89 (9.30), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6154, lr: 0.4223
+2026-11-24 20:19:58.432 +00:00 | INFO     | __mp_main__:train:390 - epoch: [17/50], iter: [701/989], eta: 0d.3h.8m, loss: 9.89 (9.24), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6151, lr: 0.4210
+2026-11-24 20:20:30.371 +00:00 | INFO     | __mp_main__:train:390 - epoch: [17/50], iter: [801/989], eta: 0d.3h.7m, loss: 9.88 (9.16), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6152, lr: 0.4197
+2026-11-24 20:21:02.456 +00:00 | INFO     | __mp_main__:train:390 - epoch: [17/50], iter: [901/989], eta: 0d.3h.6m, loss: 9.88 (9.21), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6150, lr: 0.4184
+2026-11-24 20:21:53.479 +00:00 | INFO     | __mp_main__:train:390 - epoch: [18/50], iter: [1/989], eta: 0d.3h.6m, loss: 9.88 (9.11), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6147, lr: 0.4173
+2026-11-24 20:22:26.229 +00:00 | INFO     | __mp_main__:train:390 - epoch: [18/50], iter: [101/989], eta: 0d.3h.6m, loss: 9.87 (9.20), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6147, lr: 0.4160
+2026-11-24 20:22:58.460 +00:00 | INFO     | __mp_main__:train:390 - epoch: [18/50], iter: [201/989], eta: 0d.3h.5m, loss: 9.87 (9.42), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6147, lr: 0.4146
+2026-11-24 20:23:30.239 +00:00 | INFO     | __mp_main__:train:390 - epoch: [18/50], iter: [301/989], eta: 0d.3h.4m, loss: 9.87 (9.17), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6148, lr: 0.4133
+2026-11-24 20:24:02.392 +00:00 | INFO     | __mp_main__:train:390 - epoch: [18/50], iter: [401/989], eta: 0d.3h.4m, loss: 9.86 (9.30), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6147, lr: 0.4120
+2026-11-24 20:24:34.412 +00:00 | INFO     | __mp_main__:train:390 - epoch: [18/50], iter: [501/989], eta: 0d.3h.3m, loss: 9.86 (9.33), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6146, lr: 0.4106
+2026-11-24 20:25:06.751 +00:00 | INFO     | __mp_main__:train:390 - epoch: [18/50], iter: [601/989], eta: 0d.3h.3m, loss: 9.86 (9.43), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6145, lr: 0.4093
+2026-11-24 20:25:38.932 +00:00 | INFO     | __mp_main__:train:390 - epoch: [18/50], iter: [701/989], eta: 0d.3h.2m, loss: 9.85 (9.08), fn_q_frac: 0.0099, tq_sim_p99: 0.3388, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6146, lr: 0.4079
+2026-11-24 20:26:11.159 +00:00 | INFO     | __mp_main__:train:390 - epoch: [18/50], iter: [801/989], eta: 0d.3h.1m, loss: 9.85 (9.27), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6145, lr: 0.4065
+2026-11-24 20:26:43.169 +00:00 | INFO     | __mp_main__:train:390 - epoch: [18/50], iter: [901/989], eta: 0d.3h.1m, loss: 9.85 (9.09), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6144, lr: 0.4051
+2026-11-24 20:27:35.019 +00:00 | INFO     | __mp_main__:train:390 - epoch: [19/50], iter: [1/989], eta: 0d.3h.1m, loss: 9.84 (9.12), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6143, lr: 0.4039
+2026-11-24 20:28:08.398 +00:00 | INFO     | __mp_main__:train:390 - epoch: [19/50], iter: [101/989], eta: 0d.3h.0m, loss: 9.84 (9.25), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6145, lr: 0.4025
+2026-11-24 20:28:41.195 +00:00 | INFO     | __mp_main__:train:390 - epoch: [19/50], iter: [201/989], eta: 0d.2h.59m, loss: 9.84 (9.03), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6143, lr: 0.4011
+2026-11-24 20:29:13.923 +00:00 | INFO     | __mp_main__:train:390 - epoch: [19/50], iter: [301/989], eta: 0d.2h.59m, loss: 9.83 (9.28), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6145, lr: 0.3997
+2026-11-24 20:29:46.481 +00:00 | INFO     | __mp_main__:train:390 - epoch: [19/50], iter: [401/989], eta: 0d.2h.58m, loss: 9.83 (9.23), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6144, lr: 0.3983
+2026-11-24 20:30:19.307 +00:00 | INFO     | __mp_main__:train:390 - epoch: [19/50], iter: [501/989], eta: 0d.2h.58m, loss: 9.83 (9.23), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6143, lr: 0.3969
+2026-11-24 20:30:52.270 +00:00 | INFO     | __mp_main__:train:390 - epoch: [19/50], iter: [601/989], eta: 0d.2h.57m, loss: 9.82 (9.23), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.3954
+2026-11-24 20:31:25.219 +00:00 | INFO     | __mp_main__:train:390 - epoch: [19/50], iter: [701/989], eta: 0d.2h.56m, loss: 9.82 (9.31), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.3940
+2026-11-24 20:31:57.757 +00:00 | INFO     | __mp_main__:train:390 - epoch: [19/50], iter: [801/989], eta: 0d.2h.56m, loss: 9.82 (9.30), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.3926
+2026-11-24 20:32:30.747 +00:00 | INFO     | __mp_main__:train:390 - epoch: [19/50], iter: [901/989], eta: 0d.2h.55m, loss: 9.81 (9.13), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.3911
+2026-11-24 20:33:22.222 +00:00 | INFO     | __mp_main__:train:390 - epoch: [20/50], iter: [1/989], eta: 0d.2h.55m, loss: 9.81 (9.27), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.3898
+2026-11-24 20:33:54.937 +00:00 | INFO     | __mp_main__:train:390 - epoch: [20/50], iter: [101/989], eta: 0d.2h.55m, loss: 9.81 (9.21), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.3883
+2026-11-24 20:34:27.244 +00:00 | INFO     | __mp_main__:train:390 - epoch: [20/50], iter: [201/989], eta: 0d.2h.54m, loss: 9.80 (9.21), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.3869
+2026-11-24 20:34:59.283 +00:00 | INFO     | __mp_main__:train:390 - epoch: [20/50], iter: [301/989], eta: 0d.2h.53m, loss: 9.80 (9.34), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.3854
+2026-11-24 20:35:31.610 +00:00 | INFO     | __mp_main__:train:390 - epoch: [20/50], iter: [401/989], eta: 0d.2h.53m, loss: 9.80 (9.03), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.3839
+2026-11-24 20:36:04.011 +00:00 | INFO     | __mp_main__:train:390 - epoch: [20/50], iter: [501/989], eta: 0d.2h.52m, loss: 9.79 (9.23), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6143, lr: 0.3824
+2026-11-24 20:36:36.376 +00:00 | INFO     | __mp_main__:train:390 - epoch: [20/50], iter: [601/989], eta: 0d.2h.51m, loss: 9.79 (9.25), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6146, lr: 0.3809
+2026-11-24 20:37:08.924 +00:00 | INFO     | __mp_main__:train:390 - epoch: [20/50], iter: [701/989], eta: 0d.2h.51m, loss: 9.79 (9.27), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6144, lr: 0.3794
+2026-11-24 20:37:41.212 +00:00 | INFO     | __mp_main__:train:390 - epoch: [20/50], iter: [801/989], eta: 0d.2h.50m, loss: 9.79 (9.35), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.3779
+2026-11-24 20:38:13.853 +00:00 | INFO     | __mp_main__:train:390 - epoch: [20/50], iter: [901/989], eta: 0d.2h.50m, loss: 9.78 (9.15), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.3764
+2026-11-24 20:39:05.445 +00:00 | INFO     | __mp_main__:train:390 - epoch: [21/50], iter: [1/989], eta: 0d.2h.50m, loss: 9.78 (9.24), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.3750
+2026-11-24 20:39:37.797 +00:00 | INFO     | __mp_main__:train:390 - epoch: [21/50], iter: [101/989], eta: 0d.2h.49m, loss: 9.78 (9.28), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.3735
+2026-11-24 20:40:10.500 +00:00 | INFO     | __mp_main__:train:390 - epoch: [21/50], iter: [201/989], eta: 0d.2h.48m, loss: 9.77 (9.25), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.3719
+2026-11-24 20:40:43.493 +00:00 | INFO     | __mp_main__:train:390 - epoch: [21/50], iter: [301/989], eta: 0d.2h.48m, loss: 9.77 (9.20), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.3704
+2026-11-24 20:41:15.912 +00:00 | INFO     | __mp_main__:train:390 - epoch: [21/50], iter: [401/989], eta: 0d.2h.47m, loss: 9.77 (9.16), fn_q_frac: 0.0099, tq_sim_p99: 0.3389, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.3688
+2026-11-24 20:41:48.804 +00:00 | INFO     | __mp_main__:train:390 - epoch: [21/50], iter: [501/989], eta: 0d.2h.46m, loss: 9.76 (9.28), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.3673
+2026-11-24 20:42:21.775 +00:00 | INFO     | __mp_main__:train:390 - epoch: [21/50], iter: [601/989], eta: 0d.2h.46m, loss: 9.76 (9.19), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.3657
+2026-11-24 20:42:54.090 +00:00 | INFO     | __mp_main__:train:390 - epoch: [21/50], iter: [701/989], eta: 0d.2h.45m, loss: 9.76 (9.14), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.3642
+2026-11-24 20:43:26.152 +00:00 | INFO     | __mp_main__:train:390 - epoch: [21/50], iter: [801/989], eta: 0d.2h.45m, loss: 9.76 (9.17), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.3626
+2026-11-24 20:43:58.549 +00:00 | INFO     | __mp_main__:train:390 - epoch: [21/50], iter: [901/989], eta: 0d.2h.44m, loss: 9.75 (9.21), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.3610
+2026-11-24 20:44:48.917 +00:00 | INFO     | __mp_main__:train:390 - epoch: [22/50], iter: [1/989], eta: 0d.2h.44m, loss: 9.75 (9.31), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.3596
+2026-11-24 20:45:20.916 +00:00 | INFO     | __mp_main__:train:390 - epoch: [22/50], iter: [101/989], eta: 0d.2h.43m, loss: 9.75 (9.20), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.3580
+2026-11-24 20:45:52.846 +00:00 | INFO     | __mp_main__:train:390 - epoch: [22/50], iter: [201/989], eta: 0d.2h.43m, loss: 9.74 (9.19), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.3564
+2026-11-24 20:46:25.093 +00:00 | INFO     | __mp_main__:train:390 - epoch: [22/50], iter: [301/989], eta: 0d.2h.42m, loss: 9.74 (9.10), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.3548
+2026-11-24 20:46:57.455 +00:00 | INFO     | __mp_main__:train:390 - epoch: [22/50], iter: [401/989], eta: 0d.2h.41m, loss: 9.74 (8.95), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.3532
+2026-11-24 20:47:29.766 +00:00 | INFO     | __mp_main__:train:390 - epoch: [22/50], iter: [501/989], eta: 0d.2h.41m, loss: 9.74 (9.20), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.3516
+2026-11-24 20:48:01.850 +00:00 | INFO     | __mp_main__:train:390 - epoch: [22/50], iter: [601/989], eta: 0d.2h.40m, loss: 9.73 (9.16), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.3500
+2026-11-24 20:48:33.815 +00:00 | INFO     | __mp_main__:train:390 - epoch: [22/50], iter: [701/989], eta: 0d.2h.40m, loss: 9.73 (9.04), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.3484
+2026-11-24 20:49:05.871 +00:00 | INFO     | __mp_main__:train:390 - epoch: [22/50], iter: [801/989], eta: 0d.2h.39m, loss: 9.73 (9.14), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.3467
+2026-11-24 20:49:37.616 +00:00 | INFO     | __mp_main__:train:390 - epoch: [22/50], iter: [901/989], eta: 0d.2h.38m, loss: 9.73 (9.13), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.3451
+2026-11-24 20:50:26.823 +00:00 | INFO     | __mp_main__:train:390 - epoch: [23/50], iter: [1/989], eta: 0d.2h.38m, loss: 9.72 (9.03), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.3437
+2026-11-24 20:50:59.356 +00:00 | INFO     | __mp_main__:train:390 - epoch: [23/50], iter: [101/989], eta: 0d.2h.37m, loss: 9.72 (9.22), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.3420
+2026-11-24 20:51:31.193 +00:00 | INFO     | __mp_main__:train:390 - epoch: [23/50], iter: [201/989], eta: 0d.2h.37m, loss: 9.72 (9.12), fn_q_frac: 0.0099, tq_sim_p99: 0.3390, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.3404
+2026-11-24 20:52:03.278 +00:00 | INFO     | __mp_main__:train:390 - epoch: [23/50], iter: [301/989], eta: 0d.2h.36m, loss: 9.71 (9.19), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.3387
+2026-11-24 20:52:35.417 +00:00 | INFO     | __mp_main__:train:390 - epoch: [23/50], iter: [401/989], eta: 0d.2h.36m, loss: 9.71 (9.14), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.3371
+2026-11-24 20:53:07.580 +00:00 | INFO     | __mp_main__:train:390 - epoch: [23/50], iter: [501/989], eta: 0d.2h.35m, loss: 9.71 (9.13), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.3354
+2026-11-24 20:53:39.731 +00:00 | INFO     | __mp_main__:train:390 - epoch: [23/50], iter: [601/989], eta: 0d.2h.34m, loss: 9.71 (9.29), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.3338
+2026-11-24 20:54:11.803 +00:00 | INFO     | __mp_main__:train:390 - epoch: [23/50], iter: [701/989], eta: 0d.2h.34m, loss: 9.70 (9.09), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.3321
+2026-11-24 20:54:43.851 +00:00 | INFO     | __mp_main__:train:390 - epoch: [23/50], iter: [801/989], eta: 0d.2h.33m, loss: 9.70 (9.18), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.3304
+2026-11-24 20:55:15.776 +00:00 | INFO     | __mp_main__:train:390 - epoch: [23/50], iter: [901/989], eta: 0d.2h.33m, loss: 9.70 (9.07), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.3287
+2026-11-24 20:56:05.149 +00:00 | INFO     | __mp_main__:train:390 - epoch: [24/50], iter: [1/989], eta: 0d.2h.32m, loss: 9.70 (9.15), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.3273
+2026-11-24 20:56:37.129 +00:00 | INFO     | __mp_main__:train:390 - epoch: [24/50], iter: [101/989], eta: 0d.2h.32m, loss: 9.69 (9.10), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.3256
+2026-11-24 20:57:08.941 +00:00 | INFO     | __mp_main__:train:390 - epoch: [24/50], iter: [201/989], eta: 0d.2h.31m, loss: 9.69 (9.08), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.3239
+2026-11-24 20:57:41.173 +00:00 | INFO     | __mp_main__:train:390 - epoch: [24/50], iter: [301/989], eta: 0d.2h.30m, loss: 9.69 (9.14), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.3222
+2026-11-24 20:58:13.120 +00:00 | INFO     | __mp_main__:train:390 - epoch: [24/50], iter: [401/989], eta: 0d.2h.30m, loss: 9.69 (8.99), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.3205
+2026-11-24 20:58:45.194 +00:00 | INFO     | __mp_main__:train:390 - epoch: [24/50], iter: [501/989], eta: 0d.2h.29m, loss: 9.68 (9.08), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.3188
+2026-11-24 20:59:17.099 +00:00 | INFO     | __mp_main__:train:390 - epoch: [24/50], iter: [601/989], eta: 0d.2h.29m, loss: 9.68 (9.06), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.3171
+2026-11-24 20:59:48.968 +00:00 | INFO     | __mp_main__:train:390 - epoch: [24/50], iter: [701/989], eta: 0d.2h.28m, loss: 9.68 (9.05), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.3154
+2026-11-24 21:00:20.895 +00:00 | INFO     | __mp_main__:train:390 - epoch: [24/50], iter: [801/989], eta: 0d.2h.27m, loss: 9.68 (9.06), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.3137
+2026-11-24 21:00:52.711 +00:00 | INFO     | __mp_main__:train:390 - epoch: [24/50], iter: [901/989], eta: 0d.2h.27m, loss: 9.67 (8.98), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.3120
+2026-11-24 21:01:41.933 +00:00 | INFO     | __mp_main__:train:390 - epoch: [25/50], iter: [1/989], eta: 0d.2h.27m, loss: 9.67 (9.11), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.3105
+2026-11-24 21:02:13.908 +00:00 | INFO     | __mp_main__:train:390 - epoch: [25/50], iter: [101/989], eta: 0d.2h.26m, loss: 9.67 (9.07), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.3088
+2026-11-24 21:02:45.855 +00:00 | INFO     | __mp_main__:train:390 - epoch: [25/50], iter: [201/989], eta: 0d.2h.25m, loss: 9.67 (9.10), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.3070
+2026-11-24 21:03:17.734 +00:00 | INFO     | __mp_main__:train:390 - epoch: [25/50], iter: [301/989], eta: 0d.2h.25m, loss: 9.66 (9.11), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.3053
+2026-11-24 21:03:49.495 +00:00 | INFO     | __mp_main__:train:390 - epoch: [25/50], iter: [401/989], eta: 0d.2h.24m, loss: 9.66 (9.05), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.3036
+2026-11-24 21:04:21.719 +00:00 | INFO     | __mp_main__:train:390 - epoch: [25/50], iter: [501/989], eta: 0d.2h.24m, loss: 9.66 (9.04), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.3019
+2026-11-24 21:04:53.767 +00:00 | INFO     | __mp_main__:train:390 - epoch: [25/50], iter: [601/989], eta: 0d.2h.23m, loss: 9.66 (9.07), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.3002
+2026-11-24 21:05:26.096 +00:00 | INFO     | __mp_main__:train:390 - epoch: [25/50], iter: [701/989], eta: 0d.2h.22m, loss: 9.65 (9.01), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.2984
+2026-11-24 21:05:58.162 +00:00 | INFO     | __mp_main__:train:390 - epoch: [25/50], iter: [801/989], eta: 0d.2h.22m, loss: 9.65 (9.12), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.2967
+2026-11-24 21:06:30.636 +00:00 | INFO     | __mp_main__:train:390 - epoch: [25/50], iter: [901/989], eta: 0d.2h.21m, loss: 9.65 (9.18), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.2950
+2026-11-24 21:07:20.521 +00:00 | INFO     | __mp_main__:train:390 - epoch: [26/50], iter: [1/989], eta: 0d.2h.21m, loss: 9.65 (8.97), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.2934
+2026-11-24 21:07:52.805 +00:00 | INFO     | __mp_main__:train:390 - epoch: [26/50], iter: [101/989], eta: 0d.2h.20m, loss: 9.65 (9.02), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.2917
+2026-11-24 21:08:24.782 +00:00 | INFO     | __mp_main__:train:390 - epoch: [26/50], iter: [201/989], eta: 0d.2h.20m, loss: 9.64 (9.08), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.2899
+2026-11-24 21:08:56.918 +00:00 | INFO     | __mp_main__:train:390 - epoch: [26/50], iter: [301/989], eta: 0d.2h.19m, loss: 9.64 (9.00), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.2882
+2026-11-24 21:09:28.649 +00:00 | INFO     | __mp_main__:train:390 - epoch: [26/50], iter: [401/989], eta: 0d.2h.18m, loss: 9.64 (9.01), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.2864
+2026-11-24 21:10:00.862 +00:00 | INFO     | __mp_main__:train:390 - epoch: [26/50], iter: [501/989], eta: 0d.2h.18m, loss: 9.64 (8.97), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.2847
+2026-11-24 21:10:33.152 +00:00 | INFO     | __mp_main__:train:390 - epoch: [26/50], iter: [601/989], eta: 0d.2h.17m, loss: 9.63 (9.05), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.2829
+2026-11-24 21:11:05.323 +00:00 | INFO     | __mp_main__:train:390 - epoch: [26/50], iter: [701/989], eta: 0d.2h.17m, loss: 9.63 (9.06), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.2812
+2026-11-24 21:11:37.533 +00:00 | INFO     | __mp_main__:train:390 - epoch: [26/50], iter: [801/989], eta: 0d.2h.16m, loss: 9.63 (9.06), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.2794
+2026-11-24 21:12:09.544 +00:00 | INFO     | __mp_main__:train:390 - epoch: [26/50], iter: [901/989], eta: 0d.2h.15m, loss: 9.63 (9.05), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.2777
+2026-11-24 21:12:58.467 +00:00 | INFO     | __mp_main__:train:390 - epoch: [27/50], iter: [1/989], eta: 0d.2h.15m, loss: 9.62 (8.80), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.2761
+2026-11-24 21:13:30.490 +00:00 | INFO     | __mp_main__:train:390 - epoch: [27/50], iter: [101/989], eta: 0d.2h.15m, loss: 9.62 (8.96), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.2744
+2026-11-24 21:14:02.491 +00:00 | INFO     | __mp_main__:train:390 - epoch: [27/50], iter: [201/989], eta: 0d.2h.14m, loss: 9.62 (9.02), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.2726
+2026-11-24 21:14:34.535 +00:00 | INFO     | __mp_main__:train:390 - epoch: [27/50], iter: [301/989], eta: 0d.2h.13m, loss: 9.62 (9.23), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.2709
+2026-11-24 21:15:06.731 +00:00 | INFO     | __mp_main__:train:390 - epoch: [27/50], iter: [401/989], eta: 0d.2h.13m, loss: 9.62 (8.97), fn_q_frac: 0.0099, tq_sim_p99: 0.3391, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.2691
+2026-11-24 21:15:38.920 +00:00 | INFO     | __mp_main__:train:390 - epoch: [27/50], iter: [501/989], eta: 0d.2h.12m, loss: 9.61 (9.08), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.2673
+2026-11-24 21:16:10.924 +00:00 | INFO     | __mp_main__:train:390 - epoch: [27/50], iter: [601/989], eta: 0d.2h.12m, loss: 9.61 (8.90), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.2656
+2026-11-24 21:16:42.974 +00:00 | INFO     | __mp_main__:train:390 - epoch: [27/50], iter: [701/989], eta: 0d.2h.11m, loss: 9.61 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.2638
+2026-11-24 21:17:15.101 +00:00 | INFO     | __mp_main__:train:390 - epoch: [27/50], iter: [801/989], eta: 0d.2h.10m, loss: 9.61 (8.98), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.2621
+2026-11-24 21:17:47.163 +00:00 | INFO     | __mp_main__:train:390 - epoch: [27/50], iter: [901/989], eta: 0d.2h.10m, loss: 9.60 (8.99), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.2603
+2026-11-24 21:18:36.429 +00:00 | INFO     | __mp_main__:train:390 - epoch: [28/50], iter: [1/989], eta: 0d.2h.9m, loss: 9.60 (9.10), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.2587
+2026-11-24 21:19:08.341 +00:00 | INFO     | __mp_main__:train:390 - epoch: [28/50], iter: [101/989], eta: 0d.2h.9m, loss: 9.60 (8.99), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.2570
+2026-11-24 21:19:40.339 +00:00 | INFO     | __mp_main__:train:390 - epoch: [28/50], iter: [201/989], eta: 0d.2h.8m, loss: 9.60 (8.97), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.2552
+2026-11-24 21:20:12.531 +00:00 | INFO     | __mp_main__:train:390 - epoch: [28/50], iter: [301/989], eta: 0d.2h.8m, loss: 9.60 (8.98), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2534
+2026-11-24 21:20:44.543 +00:00 | INFO     | __mp_main__:train:390 - epoch: [28/50], iter: [401/989], eta: 0d.2h.7m, loss: 9.59 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6145, lr: 0.2517
+2026-11-24 21:21:16.447 +00:00 | INFO     | __mp_main__:train:390 - epoch: [28/50], iter: [501/989], eta: 0d.2h.6m, loss: 9.59 (9.17), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6145, lr: 0.2499
+2026-11-24 21:21:48.717 +00:00 | INFO     | __mp_main__:train:390 - epoch: [28/50], iter: [601/989], eta: 0d.2h.6m, loss: 9.59 (8.98), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6145, lr: 0.2481
+2026-11-24 21:22:20.620 +00:00 | INFO     | __mp_main__:train:390 - epoch: [28/50], iter: [701/989], eta: 0d.2h.5m, loss: 9.59 (8.97), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6144, lr: 0.2464
+2026-11-24 21:22:52.513 +00:00 | INFO     | __mp_main__:train:390 - epoch: [28/50], iter: [801/989], eta: 0d.2h.5m, loss: 9.59 (8.98), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2446
+2026-11-24 21:23:24.807 +00:00 | INFO     | __mp_main__:train:390 - epoch: [28/50], iter: [901/989], eta: 0d.2h.4m, loss: 9.58 (9.06), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2428
+2026-11-24 21:24:14.155 +00:00 | INFO     | __mp_main__:train:390 - epoch: [29/50], iter: [1/989], eta: 0d.2h.4m, loss: 9.58 (8.98), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2413
+2026-11-24 21:24:45.958 +00:00 | INFO     | __mp_main__:train:390 - epoch: [29/50], iter: [101/989], eta: 0d.2h.3m, loss: 9.58 (9.03), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2395
+2026-11-24 21:25:17.945 +00:00 | INFO     | __mp_main__:train:390 - epoch: [29/50], iter: [201/989], eta: 0d.2h.3m, loss: 9.58 (8.88), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2377
+2026-11-24 21:25:49.998 +00:00 | INFO     | __mp_main__:train:390 - epoch: [29/50], iter: [301/989], eta: 0d.2h.2m, loss: 9.58 (8.95), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6143, lr: 0.2360
+2026-11-24 21:26:22.155 +00:00 | INFO     | __mp_main__:train:390 - epoch: [29/50], iter: [401/989], eta: 0d.2h.1m, loss: 9.57 (9.15), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6143, lr: 0.2342
+2026-11-24 21:26:53.988 +00:00 | INFO     | __mp_main__:train:390 - epoch: [29/50], iter: [501/989], eta: 0d.2h.1m, loss: 9.57 (9.00), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2325
+2026-11-24 21:27:26.110 +00:00 | INFO     | __mp_main__:train:390 - epoch: [29/50], iter: [601/989], eta: 0d.2h.0m, loss: 9.57 (9.02), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2307
+2026-11-24 21:27:58.021 +00:00 | INFO     | __mp_main__:train:390 - epoch: [29/50], iter: [701/989], eta: 0d.2h.0m, loss: 9.57 (8.98), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2289
+2026-11-24 21:28:30.015 +00:00 | INFO     | __mp_main__:train:390 - epoch: [29/50], iter: [801/989], eta: 0d.1h.59m, loss: 9.57 (9.05), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6143, lr: 0.2272
+2026-11-24 21:29:01.990 +00:00 | INFO     | __mp_main__:train:390 - epoch: [29/50], iter: [901/989], eta: 0d.1h.58m, loss: 9.56 (9.03), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6143, lr: 0.2254
+2026-11-24 21:29:50.666 +00:00 | INFO     | __mp_main__:train:390 - epoch: [30/50], iter: [1/989], eta: 0d.1h.58m, loss: 9.56 (8.97), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2239
+2026-11-24 21:30:22.803 +00:00 | INFO     | __mp_main__:train:390 - epoch: [30/50], iter: [101/989], eta: 0d.1h.57m, loss: 9.56 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.2221
+2026-11-24 21:30:54.672 +00:00 | INFO     | __mp_main__:train:390 - epoch: [30/50], iter: [201/989], eta: 0d.1h.57m, loss: 9.56 (9.15), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.2204
+2026-11-24 21:31:26.590 +00:00 | INFO     | __mp_main__:train:390 - epoch: [30/50], iter: [301/989], eta: 0d.1h.56m, loss: 9.56 (9.07), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.2186
+2026-11-24 21:31:58.618 +00:00 | INFO     | __mp_main__:train:390 - epoch: [30/50], iter: [401/989], eta: 0d.1h.56m, loss: 9.55 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.2169
+2026-11-24 21:32:30.700 +00:00 | INFO     | __mp_main__:train:390 - epoch: [30/50], iter: [501/989], eta: 0d.1h.55m, loss: 9.55 (8.95), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.2151
+2026-11-24 21:33:02.610 +00:00 | INFO     | __mp_main__:train:390 - epoch: [30/50], iter: [601/989], eta: 0d.1h.54m, loss: 9.55 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.2134
+2026-11-24 21:33:34.961 +00:00 | INFO     | __mp_main__:train:390 - epoch: [30/50], iter: [701/989], eta: 0d.1h.54m, loss: 9.55 (9.07), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.2116
+2026-11-24 21:34:07.006 +00:00 | INFO     | __mp_main__:train:390 - epoch: [30/50], iter: [801/989], eta: 0d.1h.53m, loss: 9.55 (9.10), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.2099
+2026-11-24 21:34:39.097 +00:00 | INFO     | __mp_main__:train:390 - epoch: [30/50], iter: [901/989], eta: 0d.1h.53m, loss: 9.54 (9.11), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.2081
+2026-11-24 21:35:27.888 +00:00 | INFO     | __mp_main__:train:390 - epoch: [31/50], iter: [1/989], eta: 0d.1h.52m, loss: 9.54 (8.76), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2066
+2026-11-24 21:35:59.926 +00:00 | INFO     | __mp_main__:train:390 - epoch: [31/50], iter: [101/989], eta: 0d.1h.52m, loss: 9.54 (9.01), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.2049
+2026-11-24 21:36:31.854 +00:00 | INFO     | __mp_main__:train:390 - epoch: [31/50], iter: [201/989], eta: 0d.1h.51m, loss: 9.54 (9.06), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.2031
+2026-11-24 21:37:03.842 +00:00 | INFO     | __mp_main__:train:390 - epoch: [31/50], iter: [301/989], eta: 0d.1h.51m, loss: 9.54 (8.89), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.2014
+2026-11-24 21:37:35.999 +00:00 | INFO     | __mp_main__:train:390 - epoch: [31/50], iter: [401/989], eta: 0d.1h.50m, loss: 9.53 (8.97), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.1997
+2026-11-24 21:38:08.089 +00:00 | INFO     | __mp_main__:train:390 - epoch: [31/50], iter: [501/989], eta: 0d.1h.49m, loss: 9.53 (8.85), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1979
+2026-11-24 21:38:40.145 +00:00 | INFO     | __mp_main__:train:390 - epoch: [31/50], iter: [601/989], eta: 0d.1h.49m, loss: 9.53 (8.83), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1962
+2026-11-24 21:39:12.056 +00:00 | INFO     | __mp_main__:train:390 - epoch: [31/50], iter: [701/989], eta: 0d.1h.48m, loss: 9.53 (9.02), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1945
+2026-11-24 21:39:44.018 +00:00 | INFO     | __mp_main__:train:390 - epoch: [31/50], iter: [801/989], eta: 0d.1h.48m, loss: 9.53 (9.00), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1928
+2026-11-24 21:40:16.124 +00:00 | INFO     | __mp_main__:train:390 - epoch: [31/50], iter: [901/989], eta: 0d.1h.47m, loss: 9.53 (8.99), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1910
+2026-11-24 21:41:05.462 +00:00 | INFO     | __mp_main__:train:390 - epoch: [32/50], iter: [1/989], eta: 0d.1h.47m, loss: 9.52 (8.85), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1895
+2026-11-24 21:41:37.392 +00:00 | INFO     | __mp_main__:train:390 - epoch: [32/50], iter: [101/989], eta: 0d.1h.46m, loss: 9.52 (8.97), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.1878
+2026-11-24 21:42:09.277 +00:00 | INFO     | __mp_main__:train:390 - epoch: [32/50], iter: [201/989], eta: 0d.1h.45m, loss: 9.52 (8.96), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1861
+2026-11-24 21:42:41.309 +00:00 | INFO     | __mp_main__:train:390 - epoch: [32/50], iter: [301/989], eta: 0d.1h.45m, loss: 9.52 (8.88), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1844
+2026-11-24 21:43:13.536 +00:00 | INFO     | __mp_main__:train:390 - epoch: [32/50], iter: [401/989], eta: 0d.1h.44m, loss: 9.52 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1827
+2026-11-24 21:43:45.334 +00:00 | INFO     | __mp_main__:train:390 - epoch: [32/50], iter: [501/989], eta: 0d.1h.44m, loss: 9.51 (8.98), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1810
+2026-11-24 21:44:17.303 +00:00 | INFO     | __mp_main__:train:390 - epoch: [32/50], iter: [601/989], eta: 0d.1h.43m, loss: 9.51 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1793
+2026-11-24 21:44:49.324 +00:00 | INFO     | __mp_main__:train:390 - epoch: [32/50], iter: [701/989], eta: 0d.1h.43m, loss: 9.51 (9.02), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.1776
+2026-11-24 21:45:21.304 +00:00 | INFO     | __mp_main__:train:390 - epoch: [32/50], iter: [801/989], eta: 0d.1h.42m, loss: 9.51 (9.04), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1759
+2026-11-24 21:45:53.378 +00:00 | INFO     | __mp_main__:train:390 - epoch: [32/50], iter: [901/989], eta: 0d.1h.41m, loss: 9.51 (8.96), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.1742
+2026-11-24 21:46:43.105 +00:00 | INFO     | __mp_main__:train:390 - epoch: [33/50], iter: [1/989], eta: 0d.1h.41m, loss: 9.51 (8.90), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1727
+2026-11-24 21:47:14.820 +00:00 | INFO     | __mp_main__:train:390 - epoch: [33/50], iter: [101/989], eta: 0d.1h.40m, loss: 9.50 (9.07), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1711
+2026-11-24 21:47:46.479 +00:00 | INFO     | __mp_main__:train:390 - epoch: [33/50], iter: [201/989], eta: 0d.1h.40m, loss: 9.50 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1694
+2026-11-24 21:48:18.285 +00:00 | INFO     | __mp_main__:train:390 - epoch: [33/50], iter: [301/989], eta: 0d.1h.39m, loss: 9.50 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.1677
+2026-11-24 21:48:50.250 +00:00 | INFO     | __mp_main__:train:390 - epoch: [33/50], iter: [401/989], eta: 0d.1h.39m, loss: 9.50 (8.99), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.1661
+2026-11-24 21:49:22.155 +00:00 | INFO     | __mp_main__:train:390 - epoch: [33/50], iter: [501/989], eta: 0d.1h.38m, loss: 9.50 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1644
+2026-11-24 21:49:54.369 +00:00 | INFO     | __mp_main__:train:390 - epoch: [33/50], iter: [601/989], eta: 0d.1h.37m, loss: 9.50 (8.89), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1627
+2026-11-24 21:50:26.464 +00:00 | INFO     | __mp_main__:train:390 - epoch: [33/50], iter: [701/989], eta: 0d.1h.37m, loss: 9.49 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.1611
+2026-11-24 21:50:58.762 +00:00 | INFO     | __mp_main__:train:390 - epoch: [33/50], iter: [801/989], eta: 0d.1h.36m, loss: 9.49 (8.97), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1594
+2026-11-24 21:51:30.548 +00:00 | INFO     | __mp_main__:train:390 - epoch: [33/50], iter: [901/989], eta: 0d.1h.36m, loss: 9.49 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1578
+2026-11-24 21:52:20.026 +00:00 | INFO     | __mp_main__:train:390 - epoch: [34/50], iter: [1/989], eta: 0d.1h.35m, loss: 9.49 (8.90), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.1563
+2026-11-24 21:52:51.773 +00:00 | INFO     | __mp_main__:train:390 - epoch: [34/50], iter: [101/989], eta: 0d.1h.35m, loss: 9.49 (8.98), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1547
+2026-11-24 21:53:23.715 +00:00 | INFO     | __mp_main__:train:390 - epoch: [34/50], iter: [201/989], eta: 0d.1h.34m, loss: 9.49 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.1531
+2026-11-24 21:53:55.675 +00:00 | INFO     | __mp_main__:train:390 - epoch: [34/50], iter: [301/989], eta: 0d.1h.34m, loss: 9.48 (9.15), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1515
+2026-11-24 21:54:27.772 +00:00 | INFO     | __mp_main__:train:390 - epoch: [34/50], iter: [401/989], eta: 0d.1h.33m, loss: 9.48 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1498
+2026-11-24 21:54:59.847 +00:00 | INFO     | __mp_main__:train:390 - epoch: [34/50], iter: [501/989], eta: 0d.1h.32m, loss: 9.48 (9.01), fn_q_frac: 0.0099, tq_sim_p99: 0.3392, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1482
+2026-11-24 21:55:31.868 +00:00 | INFO     | __mp_main__:train:390 - epoch: [34/50], iter: [601/989], eta: 0d.1h.32m, loss: 9.48 (8.83), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.1466
+2026-11-24 21:56:03.983 +00:00 | INFO     | __mp_main__:train:390 - epoch: [34/50], iter: [701/989], eta: 0d.1h.31m, loss: 9.48 (8.90), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6143, lr: 0.1450
+2026-11-24 21:56:36.009 +00:00 | INFO     | __mp_main__:train:390 - epoch: [34/50], iter: [801/989], eta: 0d.1h.31m, loss: 9.48 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.1434
+2026-11-24 21:57:08.101 +00:00 | INFO     | __mp_main__:train:390 - epoch: [34/50], iter: [901/989], eta: 0d.1h.30m, loss: 9.47 (8.95), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.1418
+2026-11-24 21:57:57.837 +00:00 | INFO     | __mp_main__:train:390 - epoch: [35/50], iter: [1/989], eta: 0d.1h.30m, loss: 9.47 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.1404
+2026-11-24 21:58:29.847 +00:00 | INFO     | __mp_main__:train:390 - epoch: [35/50], iter: [101/989], eta: 0d.1h.29m, loss: 9.47 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1388
+2026-11-24 21:59:01.894 +00:00 | INFO     | __mp_main__:train:390 - epoch: [35/50], iter: [201/989], eta: 0d.1h.28m, loss: 9.47 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1372
+2026-11-24 21:59:33.833 +00:00 | INFO     | __mp_main__:train:390 - epoch: [35/50], iter: [301/989], eta: 0d.1h.28m, loss: 9.47 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.1357
+2026-11-24 22:00:05.962 +00:00 | INFO     | __mp_main__:train:390 - epoch: [35/50], iter: [401/989], eta: 0d.1h.27m, loss: 9.47 (8.88), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6143, lr: 0.1341
+2026-11-24 22:00:37.877 +00:00 | INFO     | __mp_main__:train:390 - epoch: [35/50], iter: [501/989], eta: 0d.1h.27m, loss: 9.46 (9.05), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6144, lr: 0.1325
+2026-11-24 22:01:10.102 +00:00 | INFO     | __mp_main__:train:390 - epoch: [35/50], iter: [601/989], eta: 0d.1h.26m, loss: 9.46 (9.00), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6142, lr: 0.1310
+2026-11-24 22:01:42.113 +00:00 | INFO     | __mp_main__:train:390 - epoch: [35/50], iter: [701/989], eta: 0d.1h.26m, loss: 9.46 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1294
+2026-11-24 22:02:14.266 +00:00 | INFO     | __mp_main__:train:390 - epoch: [35/50], iter: [801/989], eta: 0d.1h.25m, loss: 9.46 (8.99), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1279
+2026-11-24 22:02:46.162 +00:00 | INFO     | __mp_main__:train:390 - epoch: [35/50], iter: [901/989], eta: 0d.1h.24m, loss: 9.46 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1264
+2026-11-24 22:03:35.133 +00:00 | INFO     | __mp_main__:train:390 - epoch: [36/50], iter: [1/989], eta: 0d.1h.24m, loss: 9.46 (9.01), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6141, lr: 0.1250
+2026-11-24 22:04:07.224 +00:00 | INFO     | __mp_main__:train:390 - epoch: [36/50], iter: [101/989], eta: 0d.1h.23m, loss: 9.45 (8.85), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.1235
+2026-11-24 22:04:39.254 +00:00 | INFO     | __mp_main__:train:390 - epoch: [36/50], iter: [201/989], eta: 0d.1h.23m, loss: 9.45 (8.84), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1220
+2026-11-24 22:05:11.280 +00:00 | INFO     | __mp_main__:train:390 - epoch: [36/50], iter: [301/989], eta: 0d.1h.22m, loss: 9.45 (8.88), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6140, lr: 0.1204
+2026-11-24 22:05:43.410 +00:00 | INFO     | __mp_main__:train:390 - epoch: [36/50], iter: [401/989], eta: 0d.1h.22m, loss: 9.45 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6139, lr: 0.1189
+2026-11-24 22:06:15.411 +00:00 | INFO     | __mp_main__:train:390 - epoch: [36/50], iter: [501/989], eta: 0d.1h.21m, loss: 9.45 (8.77), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.1174
+2026-11-24 22:06:47.465 +00:00 | INFO     | __mp_main__:train:390 - epoch: [36/50], iter: [601/989], eta: 0d.1h.21m, loss: 9.45 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.1159
+2026-11-24 22:07:19.720 +00:00 | INFO     | __mp_main__:train:390 - epoch: [36/50], iter: [701/989], eta: 0d.1h.20m, loss: 9.44 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.1145
+2026-11-24 22:07:51.834 +00:00 | INFO     | __mp_main__:train:390 - epoch: [36/50], iter: [801/989], eta: 0d.1h.19m, loss: 9.44 (9.07), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6138, lr: 0.1130
+2026-11-24 22:08:23.866 +00:00 | INFO     | __mp_main__:train:390 - epoch: [36/50], iter: [901/989], eta: 0d.1h.19m, loss: 9.44 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.1115
+2026-11-24 22:09:13.322 +00:00 | INFO     | __mp_main__:train:390 - epoch: [37/50], iter: [1/989], eta: 0d.1h.18m, loss: 9.44 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.1102
+2026-11-24 22:09:45.342 +00:00 | INFO     | __mp_main__:train:390 - epoch: [37/50], iter: [101/989], eta: 0d.1h.18m, loss: 9.44 (8.87), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.1087
+2026-11-24 22:10:17.466 +00:00 | INFO     | __mp_main__:train:390 - epoch: [37/50], iter: [201/989], eta: 0d.1h.17m, loss: 9.44 (8.97), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.1073
+2026-11-24 22:10:49.379 +00:00 | INFO     | __mp_main__:train:390 - epoch: [37/50], iter: [301/989], eta: 0d.1h.17m, loss: 9.44 (8.76), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.1058
+2026-11-24 22:11:21.577 +00:00 | INFO     | __mp_main__:train:390 - epoch: [37/50], iter: [401/989], eta: 0d.1h.16m, loss: 9.43 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.1044
+2026-11-24 22:11:53.718 +00:00 | INFO     | __mp_main__:train:390 - epoch: [37/50], iter: [501/989], eta: 0d.1h.15m, loss: 9.43 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.1030
+2026-11-24 22:12:25.953 +00:00 | INFO     | __mp_main__:train:390 - epoch: [37/50], iter: [601/989], eta: 0d.1h.15m, loss: 9.43 (8.79), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.1016
+2026-11-24 22:12:58.116 +00:00 | INFO     | __mp_main__:train:390 - epoch: [37/50], iter: [701/989], eta: 0d.1h.14m, loss: 9.43 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.1001
+2026-11-24 22:13:30.412 +00:00 | INFO     | __mp_main__:train:390 - epoch: [37/50], iter: [801/989], eta: 0d.1h.14m, loss: 9.43 (8.96), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0987
+2026-11-24 22:14:02.948 +00:00 | INFO     | __mp_main__:train:390 - epoch: [37/50], iter: [901/989], eta: 0d.1h.13m, loss: 9.43 (8.83), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0973
+2026-11-24 22:14:52.084 +00:00 | INFO     | __mp_main__:train:390 - epoch: [38/50], iter: [1/989], eta: 0d.1h.13m, loss: 9.43 (8.79), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0961
+2026-11-24 22:15:23.882 +00:00 | INFO     | __mp_main__:train:390 - epoch: [38/50], iter: [101/989], eta: 0d.1h.12m, loss: 9.42 (8.89), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0947
+2026-11-24 22:15:55.793 +00:00 | INFO     | __mp_main__:train:390 - epoch: [38/50], iter: [201/989], eta: 0d.1h.12m, loss: 9.42 (8.83), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0933
+2026-11-24 22:16:27.743 +00:00 | INFO     | __mp_main__:train:390 - epoch: [38/50], iter: [301/989], eta: 0d.1h.11m, loss: 9.42 (8.82), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0919
+2026-11-24 22:16:59.613 +00:00 | INFO     | __mp_main__:train:390 - epoch: [38/50], iter: [401/989], eta: 0d.1h.10m, loss: 9.42 (8.84), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0906
+2026-11-24 22:17:31.651 +00:00 | INFO     | __mp_main__:train:390 - epoch: [38/50], iter: [501/989], eta: 0d.1h.10m, loss: 9.42 (8.89), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0892
+2026-11-24 22:18:03.730 +00:00 | INFO     | __mp_main__:train:390 - epoch: [38/50], iter: [601/989], eta: 0d.1h.9m, loss: 9.42 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3393, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0879
+2026-11-24 22:18:35.894 +00:00 | INFO     | __mp_main__:train:390 - epoch: [38/50], iter: [701/989], eta: 0d.1h.9m, loss: 9.42 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0865
+2026-11-24 22:19:08.070 +00:00 | INFO     | __mp_main__:train:390 - epoch: [38/50], iter: [801/989], eta: 0d.1h.8m, loss: 9.41 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0852
+2026-11-24 22:19:40.097 +00:00 | INFO     | __mp_main__:train:390 - epoch: [38/50], iter: [901/989], eta: 0d.1h.7m, loss: 9.41 (8.84), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0839
+2026-11-24 22:20:29.465 +00:00 | INFO     | __mp_main__:train:390 - epoch: [39/50], iter: [1/989], eta: 0d.1h.7m, loss: 9.41 (8.89), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0827
+2026-11-24 22:21:01.571 +00:00 | INFO     | __mp_main__:train:390 - epoch: [39/50], iter: [101/989], eta: 0d.1h.6m, loss: 9.41 (8.96), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0814
+2026-11-24 22:21:33.500 +00:00 | INFO     | __mp_main__:train:390 - epoch: [39/50], iter: [201/989], eta: 0d.1h.6m, loss: 9.41 (8.83), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0801
+2026-11-24 22:22:05.569 +00:00 | INFO     | __mp_main__:train:390 - epoch: [39/50], iter: [301/989], eta: 0d.1h.5m, loss: 9.41 (8.70), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0788
+2026-11-24 22:22:37.606 +00:00 | INFO     | __mp_main__:train:390 - epoch: [39/50], iter: [401/989], eta: 0d.1h.5m, loss: 9.41 (8.82), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0775
+2026-11-24 22:23:09.731 +00:00 | INFO     | __mp_main__:train:390 - epoch: [39/50], iter: [501/989], eta: 0d.1h.4m, loss: 9.40 (8.83), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6132, lr: 0.0763
+2026-11-24 22:23:41.739 +00:00 | INFO     | __mp_main__:train:390 - epoch: [39/50], iter: [601/989], eta: 0d.1h.4m, loss: 9.40 (8.95), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6131, lr: 0.0750
+2026-11-24 22:24:13.524 +00:00 | INFO     | __mp_main__:train:390 - epoch: [39/50], iter: [701/989], eta: 0d.1h.3m, loss: 9.40 (8.89), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0737
+2026-11-24 22:24:45.648 +00:00 | INFO     | __mp_main__:train:390 - epoch: [39/50], iter: [801/989], eta: 0d.1h.2m, loss: 9.40 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6131, lr: 0.0725
+2026-11-24 22:25:17.677 +00:00 | INFO     | __mp_main__:train:390 - epoch: [39/50], iter: [901/989], eta: 0d.1h.2m, loss: 9.40 (8.68), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6131, lr: 0.0713
+2026-11-24 22:26:06.768 +00:00 | INFO     | __mp_main__:train:390 - epoch: [40/50], iter: [1/989], eta: 0d.1h.1m, loss: 9.40 (8.88), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0702
+2026-11-24 22:26:38.622 +00:00 | INFO     | __mp_main__:train:390 - epoch: [40/50], iter: [101/989], eta: 0d.1h.1m, loss: 9.40 (8.75), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6131, lr: 0.0689
+2026-11-24 22:27:10.615 +00:00 | INFO     | __mp_main__:train:390 - epoch: [40/50], iter: [201/989], eta: 0d.1h.0m, loss: 9.39 (8.84), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0677
+2026-11-24 22:27:42.557 +00:00 | INFO     | __mp_main__:train:390 - epoch: [40/50], iter: [301/989], eta: 0d.1h.0m, loss: 9.39 (8.95), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0665
+2026-11-24 22:28:14.808 +00:00 | INFO     | __mp_main__:train:390 - epoch: [40/50], iter: [401/989], eta: 0d.0h.59m, loss: 9.39 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0653
+2026-11-24 22:28:46.987 +00:00 | INFO     | __mp_main__:train:390 - epoch: [40/50], iter: [501/989], eta: 0d.0h.59m, loss: 9.39 (8.73), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0641
+2026-11-24 22:29:19.281 +00:00 | INFO     | __mp_main__:train:390 - epoch: [40/50], iter: [601/989], eta: 0d.0h.58m, loss: 9.39 (8.83), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0630
+2026-11-24 22:29:51.327 +00:00 | INFO     | __mp_main__:train:390 - epoch: [40/50], iter: [701/989], eta: 0d.0h.57m, loss: 9.39 (8.77), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0618
+2026-11-24 22:30:23.577 +00:00 | INFO     | __mp_main__:train:390 - epoch: [40/50], iter: [801/989], eta: 0d.0h.57m, loss: 9.39 (8.80), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0606
+2026-11-24 22:30:55.767 +00:00 | INFO     | __mp_main__:train:390 - epoch: [40/50], iter: [901/989], eta: 0d.0h.56m, loss: 9.38 (8.83), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0595
+2026-11-24 22:31:44.738 +00:00 | INFO     | __mp_main__:train:390 - epoch: [41/50], iter: [1/989], eta: 0d.0h.56m, loss: 9.38 (8.88), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0585
+2026-11-24 22:32:16.652 +00:00 | INFO     | __mp_main__:train:390 - epoch: [41/50], iter: [101/989], eta: 0d.0h.55m, loss: 9.38 (8.96), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0574
+2026-11-24 22:32:48.420 +00:00 | INFO     | __mp_main__:train:390 - epoch: [41/50], iter: [201/989], eta: 0d.0h.55m, loss: 9.38 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0562
+2026-11-24 22:33:20.523 +00:00 | INFO     | __mp_main__:train:390 - epoch: [41/50], iter: [301/989], eta: 0d.0h.54m, loss: 9.38 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0551
+2026-11-24 22:33:52.556 +00:00 | INFO     | __mp_main__:train:390 - epoch: [41/50], iter: [401/989], eta: 0d.0h.53m, loss: 9.38 (8.78), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0540
+2026-11-24 22:34:24.395 +00:00 | INFO     | __mp_main__:train:390 - epoch: [41/50], iter: [501/989], eta: 0d.0h.53m, loss: 9.38 (8.79), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0529
+2026-11-24 22:34:56.564 +00:00 | INFO     | __mp_main__:train:390 - epoch: [41/50], iter: [601/989], eta: 0d.0h.52m, loss: 9.38 (8.65), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0519
+2026-11-24 22:35:28.496 +00:00 | INFO     | __mp_main__:train:390 - epoch: [41/50], iter: [701/989], eta: 0d.0h.52m, loss: 9.37 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0508
+2026-11-24 22:36:00.372 +00:00 | INFO     | __mp_main__:train:390 - epoch: [41/50], iter: [801/989], eta: 0d.0h.51m, loss: 9.37 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0497
+2026-11-24 22:36:32.418 +00:00 | INFO     | __mp_main__:train:390 - epoch: [41/50], iter: [901/989], eta: 0d.0h.51m, loss: 9.37 (8.87), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0487
+2026-11-24 22:37:22.141 +00:00 | INFO     | __mp_main__:train:390 - epoch: [42/50], iter: [1/989], eta: 0d.0h.50m, loss: 9.37 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0477
+2026-11-24 22:37:54.010 +00:00 | INFO     | __mp_main__:train:390 - epoch: [42/50], iter: [101/989], eta: 0d.0h.50m, loss: 9.37 (8.75), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0467
+2026-11-24 22:38:25.879 +00:00 | INFO     | __mp_main__:train:390 - epoch: [42/50], iter: [201/989], eta: 0d.0h.49m, loss: 9.37 (8.69), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0995, intra_kept: 23.6131, lr: 0.0457
+2026-11-24 22:38:57.812 +00:00 | INFO     | __mp_main__:train:390 - epoch: [42/50], iter: [301/989], eta: 0d.0h.48m, loss: 9.37 (8.72), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0447
+2026-11-24 22:39:29.798 +00:00 | INFO     | __mp_main__:train:390 - epoch: [42/50], iter: [401/989], eta: 0d.0h.48m, loss: 9.37 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0437
+2026-11-24 22:40:02.109 +00:00 | INFO     | __mp_main__:train:390 - epoch: [42/50], iter: [501/989], eta: 0d.0h.47m, loss: 9.36 (8.84), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0427
+2026-11-24 22:40:34.089 +00:00 | INFO     | __mp_main__:train:390 - epoch: [42/50], iter: [601/989], eta: 0d.0h.47m, loss: 9.36 (8.83), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0417
+2026-11-24 22:41:05.998 +00:00 | INFO     | __mp_main__:train:390 - epoch: [42/50], iter: [701/989], eta: 0d.0h.46m, loss: 9.36 (8.79), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0407
+2026-11-24 22:41:38.145 +00:00 | INFO     | __mp_main__:train:390 - epoch: [42/50], iter: [801/989], eta: 0d.0h.46m, loss: 9.36 (8.89), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0398
+2026-11-24 22:42:10.251 +00:00 | INFO     | __mp_main__:train:390 - epoch: [42/50], iter: [901/989], eta: 0d.0h.45m, loss: 9.36 (8.85), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0388
+2026-11-24 22:43:00.030 +00:00 | INFO     | __mp_main__:train:390 - epoch: [43/50], iter: [1/989], eta: 0d.0h.45m, loss: 9.36 (8.84), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0380
+2026-11-24 22:43:31.658 +00:00 | INFO     | __mp_main__:train:390 - epoch: [43/50], iter: [101/989], eta: 0d.0h.44m, loss: 9.36 (8.88), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0371
+2026-11-24 22:44:03.540 +00:00 | INFO     | __mp_main__:train:390 - epoch: [43/50], iter: [201/989], eta: 0d.0h.43m, loss: 9.36 (8.81), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0361
+2026-11-24 22:44:35.554 +00:00 | INFO     | __mp_main__:train:390 - epoch: [43/50], iter: [301/989], eta: 0d.0h.43m, loss: 9.35 (8.85), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.0352
+2026-11-24 22:45:07.389 +00:00 | INFO     | __mp_main__:train:390 - epoch: [43/50], iter: [401/989], eta: 0d.0h.42m, loss: 9.35 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0343
+2026-11-24 22:45:39.364 +00:00 | INFO     | __mp_main__:train:390 - epoch: [43/50], iter: [501/989], eta: 0d.0h.42m, loss: 9.35 (8.84), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.0334
+2026-11-24 22:46:11.456 +00:00 | INFO     | __mp_main__:train:390 - epoch: [43/50], iter: [601/989], eta: 0d.0h.41m, loss: 9.35 (8.65), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0326
+2026-11-24 22:46:43.539 +00:00 | INFO     | __mp_main__:train:390 - epoch: [43/50], iter: [701/989], eta: 0d.0h.40m, loss: 9.35 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0317
+2026-11-24 22:47:15.676 +00:00 | INFO     | __mp_main__:train:390 - epoch: [43/50], iter: [801/989], eta: 0d.0h.40m, loss: 9.35 (8.93), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0308
+2026-11-24 22:47:47.656 +00:00 | INFO     | __mp_main__:train:390 - epoch: [43/50], iter: [901/989], eta: 0d.0h.39m, loss: 9.35 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0300
+2026-11-24 22:48:36.723 +00:00 | INFO     | __mp_main__:train:390 - epoch: [44/50], iter: [1/989], eta: 0d.0h.39m, loss: 9.35 (8.75), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.0293
+2026-11-24 22:49:08.756 +00:00 | INFO     | __mp_main__:train:390 - epoch: [44/50], iter: [101/989], eta: 0d.0h.38m, loss: 9.35 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.0284
+2026-11-24 22:49:40.789 +00:00 | INFO     | __mp_main__:train:390 - epoch: [44/50], iter: [201/989], eta: 0d.0h.38m, loss: 9.34 (8.88), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.0276
+2026-11-24 22:50:12.818 +00:00 | INFO     | __mp_main__:train:390 - epoch: [44/50], iter: [301/989], eta: 0d.0h.37m, loss: 9.34 (8.97), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.0268
+2026-11-24 22:50:44.690 +00:00 | INFO     | __mp_main__:train:390 - epoch: [44/50], iter: [401/989], eta: 0d.0h.37m, loss: 9.34 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.0260
+2026-11-24 22:51:16.743 +00:00 | INFO     | __mp_main__:train:390 - epoch: [44/50], iter: [501/989], eta: 0d.0h.36m, loss: 9.34 (8.84), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0253
+2026-11-24 22:51:48.868 +00:00 | INFO     | __mp_main__:train:390 - epoch: [44/50], iter: [601/989], eta: 0d.0h.35m, loss: 9.34 (8.87), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0245
+2026-11-24 22:52:20.937 +00:00 | INFO     | __mp_main__:train:390 - epoch: [44/50], iter: [701/989], eta: 0d.0h.35m, loss: 9.34 (8.73), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0237
+2026-11-24 22:52:52.973 +00:00 | INFO     | __mp_main__:train:390 - epoch: [44/50], iter: [801/989], eta: 0d.0h.34m, loss: 9.34 (8.78), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0230
+2026-11-24 22:53:24.884 +00:00 | INFO     | __mp_main__:train:390 - epoch: [44/50], iter: [901/989], eta: 0d.0h.34m, loss: 9.34 (9.07), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0223
+2026-11-24 22:54:14.545 +00:00 | INFO     | __mp_main__:train:390 - epoch: [45/50], iter: [1/989], eta: 0d.0h.33m, loss: 9.33 (8.74), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0216
+2026-11-24 22:54:46.311 +00:00 | INFO     | __mp_main__:train:390 - epoch: [45/50], iter: [101/989], eta: 0d.0h.33m, loss: 9.33 (8.95), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0209
+2026-11-24 22:55:18.323 +00:00 | INFO     | __mp_main__:train:390 - epoch: [45/50], iter: [201/989], eta: 0d.0h.32m, loss: 9.33 (8.82), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0202
+2026-11-24 22:55:50.340 +00:00 | INFO     | __mp_main__:train:390 - epoch: [45/50], iter: [301/989], eta: 0d.0h.32m, loss: 9.33 (8.79), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6137, lr: 0.0195
+2026-11-24 22:56:22.494 +00:00 | INFO     | __mp_main__:train:390 - epoch: [45/50], iter: [401/989], eta: 0d.0h.31m, loss: 9.33 (8.58), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0188
+2026-11-24 22:56:54.455 +00:00 | INFO     | __mp_main__:train:390 - epoch: [45/50], iter: [501/989], eta: 0d.0h.30m, loss: 9.33 (8.87), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0182
+2026-11-24 22:57:26.540 +00:00 | INFO     | __mp_main__:train:390 - epoch: [45/50], iter: [601/989], eta: 0d.0h.30m, loss: 9.33 (8.90), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0175
+2026-11-24 22:57:58.567 +00:00 | INFO     | __mp_main__:train:390 - epoch: [45/50], iter: [701/989], eta: 0d.0h.29m, loss: 9.33 (8.76), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0169
+2026-11-24 22:58:30.408 +00:00 | INFO     | __mp_main__:train:390 - epoch: [45/50], iter: [801/989], eta: 0d.0h.29m, loss: 9.33 (8.89), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0162
+2026-11-24 22:59:02.265 +00:00 | INFO     | __mp_main__:train:390 - epoch: [45/50], iter: [901/989], eta: 0d.0h.28m, loss: 9.32 (8.94), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0156
+2026-11-24 22:59:51.742 +00:00 | INFO     | __mp_main__:train:390 - epoch: [46/50], iter: [1/989], eta: 0d.0h.28m, loss: 9.32 (8.79), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0151
+2026-11-24 23:00:23.564 +00:00 | INFO     | __mp_main__:train:390 - epoch: [46/50], iter: [101/989], eta: 0d.0h.27m, loss: 9.32 (8.81), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0145
+2026-11-24 23:00:55.706 +00:00 | INFO     | __mp_main__:train:390 - epoch: [46/50], iter: [201/989], eta: 0d.0h.26m, loss: 9.32 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0139
+2026-11-24 23:01:27.594 +00:00 | INFO     | __mp_main__:train:390 - epoch: [46/50], iter: [301/989], eta: 0d.0h.26m, loss: 9.32 (8.78), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0133
+2026-11-24 23:01:59.408 +00:00 | INFO     | __mp_main__:train:390 - epoch: [46/50], iter: [401/989], eta: 0d.0h.25m, loss: 9.32 (8.68), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6131, lr: 0.0128
+2026-11-24 23:02:31.590 +00:00 | INFO     | __mp_main__:train:390 - epoch: [46/50], iter: [501/989], eta: 0d.0h.25m, loss: 9.32 (8.79), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0122
+2026-11-24 23:03:03.767 +00:00 | INFO     | __mp_main__:train:390 - epoch: [46/50], iter: [601/989], eta: 0d.0h.24m, loss: 9.32 (8.80), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0117
+2026-11-24 23:03:35.772 +00:00 | INFO     | __mp_main__:train:390 - epoch: [46/50], iter: [701/989], eta: 0d.0h.24m, loss: 9.32 (8.76), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0111
+2026-11-24 23:04:07.609 +00:00 | INFO     | __mp_main__:train:390 - epoch: [46/50], iter: [801/989], eta: 0d.0h.23m, loss: 9.31 (8.84), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0106
+2026-11-24 23:04:39.662 +00:00 | INFO     | __mp_main__:train:390 - epoch: [46/50], iter: [901/989], eta: 0d.0h.22m, loss: 9.31 (8.82), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6131, lr: 0.0101
+2026-11-24 23:05:28.814 +00:00 | INFO     | __mp_main__:train:390 - epoch: [47/50], iter: [1/989], eta: 0d.0h.22m, loss: 9.31 (8.70), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0097
+2026-11-24 23:06:01.161 +00:00 | INFO     | __mp_main__:train:390 - epoch: [47/50], iter: [101/989], eta: 0d.0h.21m, loss: 9.31 (8.82), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0092
+2026-11-24 23:06:32.991 +00:00 | INFO     | __mp_main__:train:390 - epoch: [47/50], iter: [201/989], eta: 0d.0h.21m, loss: 9.31 (8.95), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0087
+2026-11-24 23:07:04.980 +00:00 | INFO     | __mp_main__:train:390 - epoch: [47/50], iter: [301/989], eta: 0d.0h.20m, loss: 9.31 (8.81), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0083
+2026-11-24 23:07:36.871 +00:00 | INFO     | __mp_main__:train:390 - epoch: [47/50], iter: [401/989], eta: 0d.0h.20m, loss: 9.31 (8.81), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0078
+2026-11-24 23:08:08.988 +00:00 | INFO     | __mp_main__:train:390 - epoch: [47/50], iter: [501/989], eta: 0d.0h.19m, loss: 9.31 (8.78), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0074
+2026-11-24 23:08:40.815 +00:00 | INFO     | __mp_main__:train:390 - epoch: [47/50], iter: [601/989], eta: 0d.0h.19m, loss: 9.31 (8.95), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6131, lr: 0.0070
+2026-11-24 23:09:12.966 +00:00 | INFO     | __mp_main__:train:390 - epoch: [47/50], iter: [701/989], eta: 0d.0h.18m, loss: 9.31 (8.87), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0066
+2026-11-24 23:09:44.976 +00:00 | INFO     | __mp_main__:train:390 - epoch: [47/50], iter: [801/989], eta: 0d.0h.17m, loss: 9.30 (8.84), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0062
+2026-11-24 23:10:16.790 +00:00 | INFO     | __mp_main__:train:390 - epoch: [47/50], iter: [901/989], eta: 0d.0h.17m, loss: 9.30 (8.78), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0058
+2026-11-24 23:11:06.294 +00:00 | INFO     | __mp_main__:train:390 - epoch: [48/50], iter: [1/989], eta: 0d.0h.16m, loss: 9.30 (8.79), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0055
+2026-11-24 23:11:38.112 +00:00 | INFO     | __mp_main__:train:390 - epoch: [48/50], iter: [101/989], eta: 0d.0h.16m, loss: 9.30 (8.63), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0051
+2026-11-24 23:12:09.850 +00:00 | INFO     | __mp_main__:train:390 - epoch: [48/50], iter: [201/989], eta: 0d.0h.15m, loss: 9.30 (8.76), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6131, lr: 0.0048
+2026-11-24 23:12:41.722 +00:00 | INFO     | __mp_main__:train:390 - epoch: [48/50], iter: [301/989], eta: 0d.0h.15m, loss: 9.30 (8.79), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6131, lr: 0.0044
+2026-11-24 23:13:13.869 +00:00 | INFO     | __mp_main__:train:390 - epoch: [48/50], iter: [401/989], eta: 0d.0h.14m, loss: 9.30 (8.81), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6131, lr: 0.0041
+2026-11-24 23:13:45.580 +00:00 | INFO     | __mp_main__:train:390 - epoch: [48/50], iter: [501/989], eta: 0d.0h.14m, loss: 9.30 (8.86), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0038
+2026-11-24 23:14:17.451 +00:00 | INFO     | __mp_main__:train:390 - epoch: [48/50], iter: [601/989], eta: 0d.0h.13m, loss: 9.30 (8.82), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6132, lr: 0.0035
+2026-11-24 23:14:49.430 +00:00 | INFO     | __mp_main__:train:390 - epoch: [48/50], iter: [701/989], eta: 0d.0h.12m, loss: 9.30 (8.84), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0032
+2026-11-24 23:15:21.498 +00:00 | INFO     | __mp_main__:train:390 - epoch: [48/50], iter: [801/989], eta: 0d.0h.12m, loss: 9.29 (8.89), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0029
+2026-11-24 23:15:53.626 +00:00 | INFO     | __mp_main__:train:390 - epoch: [48/50], iter: [901/989], eta: 0d.0h.11m, loss: 9.29 (8.85), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0027
+2026-11-24 23:16:42.942 +00:00 | INFO     | __mp_main__:train:390 - epoch: [49/50], iter: [1/989], eta: 0d.0h.11m, loss: 9.29 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0024
+2026-11-24 23:17:14.878 +00:00 | INFO     | __mp_main__:train:390 - epoch: [49/50], iter: [101/989], eta: 0d.0h.10m, loss: 9.29 (8.81), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0022
+2026-11-24 23:17:46.687 +00:00 | INFO     | __mp_main__:train:390 - epoch: [49/50], iter: [201/989], eta: 0d.0h.10m, loss: 9.29 (8.74), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0020
+2026-11-24 23:18:18.610 +00:00 | INFO     | __mp_main__:train:390 - epoch: [49/50], iter: [301/989], eta: 0d.0h.9m, loss: 9.29 (8.62), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6136, lr: 0.0018
+2026-11-24 23:18:50.796 +00:00 | INFO     | __mp_main__:train:390 - epoch: [49/50], iter: [401/989], eta: 0d.0h.8m, loss: 9.29 (8.71), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0015
+2026-11-24 23:19:22.763 +00:00 | INFO     | __mp_main__:train:390 - epoch: [49/50], iter: [501/989], eta: 0d.0h.8m, loss: 9.29 (8.72), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0014
+2026-11-24 23:19:54.549 +00:00 | INFO     | __mp_main__:train:390 - epoch: [49/50], iter: [601/989], eta: 0d.0h.7m, loss: 9.29 (8.78), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0012
+2026-11-24 23:20:26.419 +00:00 | INFO     | __mp_main__:train:390 - epoch: [49/50], iter: [701/989], eta: 0d.0h.7m, loss: 9.29 (8.96), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0010
+2026-11-24 23:20:58.383 +00:00 | INFO     | __mp_main__:train:390 - epoch: [49/50], iter: [801/989], eta: 0d.0h.6m, loss: 9.28 (8.61), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0009
+2026-11-24 23:21:30.322 +00:00 | INFO     | __mp_main__:train:390 - epoch: [49/50], iter: [901/989], eta: 0d.0h.6m, loss: 9.28 (8.95), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0007
+2026-11-24 23:22:19.150 +00:00 | INFO     | __mp_main__:train:390 - epoch: [50/50], iter: [1/989], eta: 0d.0h.5m, loss: 9.28 (8.77), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0006
+2026-11-24 23:22:51.250 +00:00 | INFO     | __mp_main__:train:390 - epoch: [50/50], iter: [101/989], eta: 0d.0h.5m, loss: 9.28 (8.77), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0005
+2026-11-24 23:23:22.992 +00:00 | INFO     | __mp_main__:train:390 - epoch: [50/50], iter: [201/989], eta: 0d.0h.4m, loss: 9.28 (8.92), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0004
+2026-11-24 23:23:55.065 +00:00 | INFO     | __mp_main__:train:390 - epoch: [50/50], iter: [301/989], eta: 0d.0h.3m, loss: 9.28 (8.91), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0003
+2026-11-24 23:24:27.221 +00:00 | INFO     | __mp_main__:train:390 - epoch: [50/50], iter: [401/989], eta: 0d.0h.3m, loss: 9.28 (8.82), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6133, lr: 0.0002
+2026-11-24 23:24:59.155 +00:00 | INFO     | __mp_main__:train:390 - epoch: [50/50], iter: [501/989], eta: 0d.0h.2m, loss: 9.28 (8.79), fn_q_frac: 0.0099, tq_sim_p99: 0.3394, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0001
+2026-11-24 23:25:31.139 +00:00 | INFO     | __mp_main__:train:390 - epoch: [50/50], iter: [601/989], eta: 0d.0h.2m, loss: 9.28 (8.77), fn_q_frac: 0.0099, tq_sim_p99: 0.3395, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6134, lr: 0.0001
+2026-11-24 23:26:03.357 +00:00 | INFO     | __mp_main__:train:390 - epoch: [50/50], iter: [701/989], eta: 0d.0h.1m, loss: 9.28 (8.98), fn_q_frac: 0.0099, tq_sim_p99: 0.3395, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0001
+2026-11-24 23:26:35.516 +00:00 | INFO     | __mp_main__:train:390 - epoch: [50/50], iter: [801/989], eta: 0d.0h.1m, loss: 9.28 (8.83), fn_q_frac: 0.0099, tq_sim_p99: 0.3395, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0000
+2026-11-24 23:27:07.651 +00:00 | INFO     | __mp_main__:train:390 - epoch: [50/50], iter: [901/989], eta: 0d.0h.0m, loss: 9.27 (8.81), fn_q_frac: 0.0099, tq_sim_p99: 0.3395, fn_i_frac: 0.4328, tt_sim_mean: 0.0994, intra_kept: 23.6135, lr: 0.0000
+2026-11-24 23:27:38.571 +00:00 | INFO     | __mp_main__:main_worker:323 - Training is done.

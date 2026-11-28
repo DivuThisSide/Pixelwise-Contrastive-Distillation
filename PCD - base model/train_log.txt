@@ -1,0 +1,789 @@
+2026-11-24 at 14:19 | INFO | Data is ready.
+2026-11-24 at 14:19 | INFO | PCD(
+  (student): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(512, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (4): Conv2d(256, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (5): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (6): ReLU(inplace=True)
+      (7): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+    (2): MHSA2d(
+      heads=8, head_dim=64, residual=False, pos_enc=None
+      (qkv): Conv2d(256, 1536, kernel_size=(1, 1), stride=(1, 1))
+      (proj): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+  (teacher): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (4): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (5): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(2048, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): SpatialReLU()
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+  )
+)
+2026-11-24 at 14:19 | INFO | Model is ready.
+2026-11-24 at 14:19 | INFO | amp: True (bf16)
+2026-11-24 at 14:19 | INFO | Optimizer is ready.
+2026-11-24 at 14:19 | INFO | Start training.
+2026-11-24 at 14:19 | INFO | epoch: [1/50], iter: [1/989], eta: 12d.17h.56m, loss: 11.13 (11.13), lr: 0.0000
+2026-11-24 at 14:20 | INFO | epoch: [1/50], iter: [101/989], eta: 0d.6h.14m, loss: 10.84 (10.76), lr: 0.0101
+2026-11-24 at 14:20 | INFO | epoch: [1/50], iter: [201/989], eta: 0d.4h.45m, loss: 10.82 (10.80), lr: 0.0202
+2026-11-24 at 14:20 | INFO | epoch: [1/50], iter: [301/989], eta: 0d.4h.15m, loss: 10.82 (10.76), lr: 0.0303
+2026-11-24 at 14:21 | INFO | epoch: [1/50], iter: [401/989], eta: 0d.4h.0m, loss: 10.79 (10.66), lr: 0.0404
+2026-11-24 at 14:21 | INFO | epoch: [1/50], iter: [501/989], eta: 0d.3h.50m, loss: 10.75 (10.44), lr: 0.0506
+2026-11-24 at 14:22 | INFO | epoch: [1/50], iter: [601/989], eta: 0d.3h.44m, loss: 10.69 (10.40), lr: 0.0607
+2026-11-24 at 14:22 | INFO | epoch: [1/50], iter: [701/989], eta: 0d.3h.39m, loss: 10.64 (10.39), lr: 0.0708
+2026-11-24 at 14:22 | INFO | epoch: [1/50], iter: [801/989], eta: 0d.3h.36m, loss: 10.61 (10.36), lr: 0.0809
+2026-11-24 at 14:23 | INFO | epoch: [1/50], iter: [901/989], eta: 0d.3h.33m, loss: 10.59 (10.34), lr: 0.0910
+2026-11-24 at 14:24 | INFO | epoch: [2/50], iter: [1/989], eta: 0d.3h.47m, loss: 10.57 (10.35), lr: 0.1000
+2026-11-24 at 14:24 | INFO | epoch: [2/50], iter: [101/989], eta: 0d.3h.43m, loss: 10.55 (10.34), lr: 0.1101
+2026-11-24 at 14:24 | INFO | epoch: [2/50], iter: [201/989], eta: 0d.3h.40m, loss: 10.53 (10.32), lr: 0.1202
+2026-11-24 at 14:25 | INFO | epoch: [2/50], iter: [301/989], eta: 0d.3h.37m, loss: 10.51 (10.32), lr: 0.1303
+2026-11-24 at 14:25 | INFO | epoch: [2/50], iter: [401/989], eta: 0d.3h.35m, loss: 10.50 (10.32), lr: 0.1404
+2026-11-24 at 14:26 | INFO | epoch: [2/50], iter: [501/989], eta: 0d.3h.33m, loss: 10.48 (10.24), lr: 0.1506
+2026-11-24 at 14:26 | INFO | epoch: [2/50], iter: [601/989], eta: 0d.3h.31m, loss: 10.47 (10.30), lr: 0.1607
+2026-11-24 at 14:26 | INFO | epoch: [2/50], iter: [701/989], eta: 0d.3h.29m, loss: 10.46 (10.26), lr: 0.1708
+2026-11-24 at 14:27 | INFO | epoch: [2/50], iter: [801/989], eta: 0d.3h.28m, loss: 10.45 (10.24), lr: 0.1809
+2026-11-24 at 14:27 | INFO | epoch: [2/50], iter: [901/989], eta: 0d.3h.26m, loss: 10.44 (10.23), lr: 0.1910
+2026-11-24 at 14:28 | INFO | epoch: [3/50], iter: [1/989], eta: 0d.3h.33m, loss: 10.43 (10.25), lr: 0.2000
+2026-11-24 at 14:28 | INFO | epoch: [3/50], iter: [101/989], eta: 0d.3h.31m, loss: 10.42 (10.27), lr: 0.2101
+2026-11-24 at 14:29 | INFO | epoch: [3/50], iter: [201/989], eta: 0d.3h.30m, loss: 10.41 (10.20), lr: 0.2202
+2026-11-24 at 14:29 | INFO | epoch: [3/50], iter: [301/989], eta: 0d.3h.28m, loss: 10.40 (10.21), lr: 0.2303
+2026-11-24 at 14:29 | INFO | epoch: [3/50], iter: [401/989], eta: 0d.3h.27m, loss: 10.39 (10.18), lr: 0.2404
+2026-11-24 at 14:30 | INFO | epoch: [3/50], iter: [501/989], eta: 0d.3h.25m, loss: 10.38 (10.17), lr: 0.2506
+2026-11-24 at 14:30 | INFO | epoch: [3/50], iter: [601/989], eta: 0d.3h.24m, loss: 10.37 (10.18), lr: 0.2607
+2026-11-24 at 14:31 | INFO | epoch: [3/50], iter: [701/989], eta: 0d.3h.23m, loss: 10.36 (10.14), lr: 0.2708
+2026-11-24 at 14:31 | INFO | epoch: [3/50], iter: [801/989], eta: 0d.3h.22m, loss: 10.36 (10.10), lr: 0.2809
+2026-11-24 at 14:31 | INFO | epoch: [3/50], iter: [901/989], eta: 0d.3h.21m, loss: 10.35 (10.10), lr: 0.2910
+2026-11-24 at 14:32 | INFO | epoch: [4/50], iter: [1/989], eta: 0d.3h.25m, loss: 10.34 (10.10), lr: 0.3000
+2026-11-24 at 14:32 | INFO | epoch: [4/50], iter: [101/989], eta: 0d.3h.24m, loss: 10.33 (10.15), lr: 0.3101
+2026-11-24 at 14:33 | INFO | epoch: [4/50], iter: [201/989], eta: 0d.3h.23m, loss: 10.33 (10.07), lr: 0.3202
+2026-11-24 at 14:33 | INFO | epoch: [4/50], iter: [301/989], eta: 0d.3h.21m, loss: 10.32 (10.08), lr: 0.3303
+2026-11-24 at 14:34 | INFO | epoch: [4/50], iter: [401/989], eta: 0d.3h.20m, loss: 10.31 (9.99), lr: 0.3404
+2026-11-24 at 14:34 | INFO | epoch: [4/50], iter: [501/989], eta: 0d.3h.19m, loss: 10.30 (10.06), lr: 0.3506
+2026-11-24 at 14:34 | INFO | epoch: [4/50], iter: [601/989], eta: 0d.3h.18m, loss: 10.30 (10.10), lr: 0.3607
+2026-11-24 at 14:35 | INFO | epoch: [4/50], iter: [701/989], eta: 0d.3h.17m, loss: 10.29 (10.03), lr: 0.3708
+2026-11-24 at 14:35 | INFO | epoch: [4/50], iter: [801/989], eta: 0d.3h.16m, loss: 10.28 (10.04), lr: 0.3809
+2026-11-24 at 14:36 | INFO | epoch: [4/50], iter: [901/989], eta: 0d.3h.16m, loss: 10.28 (9.98), lr: 0.3910
+2026-11-24 at 14:36 | INFO | epoch: [5/50], iter: [1/989], eta: 0d.3h.19m, loss: 10.27 (9.97), lr: 0.4000
+2026-11-24 at 14:37 | INFO | epoch: [5/50], iter: [101/989], eta: 0d.3h.18m, loss: 10.26 (9.99), lr: 0.4101
+2026-11-24 at 14:37 | INFO | epoch: [5/50], iter: [201/989], eta: 0d.3h.17m, loss: 10.26 (9.93), lr: 0.4202
+2026-11-24 at 14:38 | INFO | epoch: [5/50], iter: [301/989], eta: 0d.3h.16m, loss: 10.25 (9.91), lr: 0.4303
+2026-11-24 at 14:38 | INFO | epoch: [5/50], iter: [401/989], eta: 0d.3h.15m, loss: 10.24 (9.94), lr: 0.4404
+2026-11-24 at 14:38 | INFO | epoch: [5/50], iter: [501/989], eta: 0d.3h.14m, loss: 10.24 (9.98), lr: 0.4506
+2026-11-24 at 14:39 | INFO | epoch: [5/50], iter: [601/989], eta: 0d.3h.13m, loss: 10.23 (9.93), lr: 0.4607
+2026-11-24 at 14:39 | INFO | epoch: [5/50], iter: [701/989], eta: 0d.3h.12m, loss: 10.22 (9.94), lr: 0.4708
+2026-11-24 at 14:39 | INFO | epoch: [5/50], iter: [801/989], eta: 0d.3h.12m, loss: 10.22 (9.87), lr: 0.4809
+2026-11-24 at 14:40 | INFO | epoch: [5/50], iter: [901/989], eta: 0d.3h.11m, loss: 10.21 (9.96), lr: 0.4910
+2026-11-24 at 14:41 | INFO | epoch: [6/50], iter: [1/989], eta: 0d.3h.13m, loss: 10.20 (9.81), lr: 0.5000
+2026-11-24 at 14:41 | INFO | epoch: [6/50], iter: [101/989], eta: 0d.3h.12m, loss: 10.20 (9.81), lr: 0.5000
+2026-11-24 at 14:41 | INFO | epoch: [6/50], iter: [201/989], eta: 0d.3h.12m, loss: 10.19 (9.83), lr: 0.5000
+2026-11-24 at 14:42 | INFO | epoch: [6/50], iter: [301/989], eta: 0d.3h.11m, loss: 10.18 (9.78), lr: 0.4999
+2026-11-24 at 14:42 | INFO | epoch: [6/50], iter: [401/989], eta: 0d.3h.10m, loss: 10.18 (9.97), lr: 0.4999
+2026-11-24 at 14:43 | INFO | epoch: [6/50], iter: [501/989], eta: 0d.3h.10m, loss: 10.17 (9.88), lr: 0.4998
+2026-11-24 at 14:43 | INFO | epoch: [6/50], iter: [601/989], eta: 0d.3h.9m, loss: 10.16 (9.82), lr: 0.4998
+2026-11-24 at 14:43 | INFO | epoch: [6/50], iter: [701/989], eta: 0d.3h.8m, loss: 10.16 (9.82), lr: 0.4997
+2026-11-24 at 14:44 | INFO | epoch: [6/50], iter: [801/989], eta: 0d.3h.8m, loss: 10.15 (9.72), lr: 0.4996
+2026-11-24 at 14:44 | INFO | epoch: [6/50], iter: [901/989], eta: 0d.3h.7m, loss: 10.14 (9.83), lr: 0.4995
+2026-11-24 at 14:45 | INFO | epoch: [7/50], iter: [1/989], eta: 0d.3h.9m, loss: 10.14 (9.85), lr: 0.4994
+2026-11-24 at 14:45 | INFO | epoch: [7/50], iter: [101/989], eta: 0d.3h.8m, loss: 10.13 (9.79), lr: 0.4993
+2026-11-24 at 14:46 | INFO | epoch: [7/50], iter: [201/989], eta: 0d.3h.7m, loss: 10.12 (9.74), lr: 0.4991
+2026-11-24 at 14:46 | INFO | epoch: [7/50], iter: [301/989], eta: 0d.3h.7m, loss: 10.12 (9.69), lr: 0.4990
+2026-11-24 at 14:46 | INFO | epoch: [7/50], iter: [401/989], eta: 0d.3h.6m, loss: 10.11 (9.63), lr: 0.4988
+2026-11-24 at 14:47 | INFO | epoch: [7/50], iter: [501/989], eta: 0d.3h.5m, loss: 10.10 (9.68), lr: 0.4986
+2026-11-24 at 14:47 | INFO | epoch: [7/50], iter: [601/989], eta: 0d.3h.5m, loss: 10.10 (9.61), lr: 0.4984
+2026-11-24 at 14:48 | INFO | epoch: [7/50], iter: [701/989], eta: 0d.3h.4m, loss: 10.09 (9.58), lr: 0.4982
+2026-11-24 at 14:48 | INFO | epoch: [7/50], iter: [801/989], eta: 0d.3h.3m, loss: 10.09 (9.60), lr: 0.4980
+2026-11-24 at 14:48 | INFO | epoch: [7/50], iter: [901/989], eta: 0d.3h.3m, loss: 10.08 (9.54), lr: 0.4978
+2026-11-24 at 14:49 | INFO | epoch: [8/50], iter: [1/989], eta: 0d.3h.4m, loss: 10.07 (9.64), lr: 0.4976
+2026-11-24 at 14:50 | INFO | epoch: [8/50], iter: [101/989], eta: 0d.3h.4m, loss: 10.07 (9.47), lr: 0.4973
+2026-11-24 at 14:50 | INFO | epoch: [8/50], iter: [201/989], eta: 0d.3h.3m, loss: 10.06 (9.58), lr: 0.4971
+2026-11-24 at 14:50 | INFO | epoch: [8/50], iter: [301/989], eta: 0d.3h.2m, loss: 10.05 (9.62), lr: 0.4968
+2026-11-24 at 14:51 | INFO | epoch: [8/50], iter: [401/989], eta: 0d.3h.2m, loss: 10.05 (9.54), lr: 0.4965
+2026-11-24 at 14:51 | INFO | epoch: [8/50], iter: [501/989], eta: 0d.3h.1m, loss: 10.04 (9.61), lr: 0.4962
+2026-11-24 at 14:52 | INFO | epoch: [8/50], iter: [601/989], eta: 0d.3h.0m, loss: 10.04 (9.49), lr: 0.4959
+2026-11-24 at 14:52 | INFO | epoch: [8/50], iter: [701/989], eta: 0d.3h.0m, loss: 10.03 (9.52), lr: 0.4955
+2026-11-24 at 14:52 | INFO | epoch: [8/50], iter: [801/989], eta: 0d.2h.59m, loss: 10.02 (9.59), lr: 0.4952
+2026-11-24 at 14:53 | INFO | epoch: [8/50], iter: [901/989], eta: 0d.2h.59m, loss: 10.02 (9.52), lr: 0.4949
+2026-11-24 at 14:54 | INFO | epoch: [9/50], iter: [1/989], eta: 0d.3h.0m, loss: 10.01 (9.50), lr: 0.4945
+2026-11-24 at 14:54 | INFO | epoch: [9/50], iter: [101/989], eta: 0d.2h.59m, loss: 10.01 (9.50), lr: 0.4942
+2026-11-24 at 14:54 | INFO | epoch: [9/50], iter: [201/989], eta: 0d.2h.59m, loss: 10.00 (9.49), lr: 0.4938
+2026-11-24 at 14:55 | INFO | epoch: [9/50], iter: [301/989], eta: 0d.2h.58m, loss: 10.00 (9.46), lr: 0.4934
+2026-11-24 at 14:55 | INFO | epoch: [9/50], iter: [401/989], eta: 0d.2h.57m, loss: 9.99 (9.55), lr: 0.4930
+2026-11-24 at 14:56 | INFO | epoch: [9/50], iter: [501/989], eta: 0d.2h.57m, loss: 9.98 (9.41), lr: 0.4926
+2026-11-24 at 14:56 | INFO | epoch: [9/50], iter: [601/989], eta: 0d.2h.56m, loss: 9.98 (9.52), lr: 0.4921
+2026-11-24 at 14:56 | INFO | epoch: [9/50], iter: [701/989], eta: 0d.2h.56m, loss: 9.97 (9.50), lr: 0.4917
+2026-11-24 at 14:57 | INFO | epoch: [9/50], iter: [801/989], eta: 0d.2h.55m, loss: 9.97 (9.43), lr: 0.4912
+2026-11-24 at 14:57 | INFO | epoch: [9/50], iter: [901/989], eta: 0d.2h.55m, loss: 9.96 (9.40), lr: 0.4907
+2026-11-24 at 14:58 | INFO | epoch: [10/50], iter: [1/989], eta: 0d.2h.56m, loss: 9.96 (9.55), lr: 0.4903
+2026-11-24 at 14:58 | INFO | epoch: [10/50], iter: [101/989], eta: 0d.2h.55m, loss: 9.95 (9.50), lr: 0.4898
+2026-11-24 at 14:59 | INFO | epoch: [10/50], iter: [201/989], eta: 0d.2h.54m, loss: 9.95 (9.51), lr: 0.4893
+2026-11-24 at 14:59 | INFO | epoch: [10/50], iter: [301/989], eta: 0d.2h.54m, loss: 9.94 (9.51), lr: 0.4888
+2026-11-24 at 14:59 | INFO | epoch: [10/50], iter: [401/989], eta: 0d.2h.53m, loss: 9.94 (9.51), lr: 0.4883
+2026-11-24 at 15:00 | INFO | epoch: [10/50], iter: [501/989], eta: 0d.2h.53m, loss: 9.93 (9.45), lr: 0.4877
+2026-11-24 at 15:00 | INFO | epoch: [10/50], iter: [601/989], eta: 0d.2h.52m, loss: 9.93 (9.35), lr: 0.4872
+2026-11-24 at 15:01 | INFO | epoch: [10/50], iter: [701/989], eta: 0d.2h.52m, loss: 9.92 (9.49), lr: 0.4866
+2026-11-24 at 15:01 | INFO | epoch: [10/50], iter: [801/989], eta: 0d.2h.51m, loss: 9.92 (9.39), lr: 0.4860
+2026-11-24 at 15:01 | INFO | epoch: [10/50], iter: [901/989], eta: 0d.2h.51m, loss: 9.91 (9.41), lr: 0.4855
+2026-11-24 at 15:02 | INFO | epoch: [11/50], iter: [1/989], eta: 0d.2h.51m, loss: 9.91 (9.44), lr: 0.4849
+2026-11-24 at 15:03 | INFO | epoch: [11/50], iter: [101/989], eta: 0d.2h.51m, loss: 9.90 (9.38), lr: 0.4843
+2026-11-24 at 15:03 | INFO | epoch: [11/50], iter: [201/989], eta: 0d.2h.50m, loss: 9.90 (9.42), lr: 0.4837
+2026-11-24 at 15:03 | INFO | epoch: [11/50], iter: [301/989], eta: 0d.2h.50m, loss: 9.89 (9.35), lr: 0.4831
+2026-11-24 at 15:04 | INFO | epoch: [11/50], iter: [401/989], eta: 0d.2h.49m, loss: 9.89 (9.38), lr: 0.4824
+2026-11-24 at 15:04 | INFO | epoch: [11/50], iter: [501/989], eta: 0d.2h.49m, loss: 9.88 (9.29), lr: 0.4818
+2026-11-24 at 15:05 | INFO | epoch: [11/50], iter: [601/989], eta: 0d.2h.48m, loss: 9.88 (9.46), lr: 0.4811
+2026-11-24 at 15:05 | INFO | epoch: [11/50], iter: [701/989], eta: 0d.2h.47m, loss: 9.87 (9.42), lr: 0.4804
+2026-11-24 at 15:05 | INFO | epoch: [11/50], iter: [801/989], eta: 0d.2h.47m, loss: 9.87 (9.39), lr: 0.4797
+2026-11-24 at 15:06 | INFO | epoch: [11/50], iter: [901/989], eta: 0d.2h.46m, loss: 9.86 (9.42), lr: 0.4790
+2026-11-24 at 15:07 | INFO | epoch: [12/50], iter: [1/989], eta: 0d.2h.47m, loss: 9.86 (9.47), lr: 0.4784
+2026-11-24 at 15:07 | INFO | epoch: [12/50], iter: [101/989], eta: 0d.2h.47m, loss: 9.85 (9.32), lr: 0.4777
+2026-11-24 at 15:07 | INFO | epoch: [12/50], iter: [201/989], eta: 0d.2h.46m, loss: 9.85 (9.41), lr: 0.4769
+2026-11-24 at 15:08 | INFO | epoch: [12/50], iter: [301/989], eta: 0d.2h.45m, loss: 9.84 (9.29), lr: 0.4762
+2026-11-24 at 15:08 | INFO | epoch: [12/50], iter: [401/989], eta: 0d.2h.45m, loss: 9.84 (9.48), lr: 0.4754
+2026-11-24 at 15:09 | INFO | epoch: [12/50], iter: [501/989], eta: 0d.2h.44m, loss: 9.84 (9.25), lr: 0.4747
+2026-11-24 at 15:09 | INFO | epoch: [12/50], iter: [601/989], eta: 0d.2h.44m, loss: 9.83 (9.37), lr: 0.4739
+2026-11-24 at 15:09 | INFO | epoch: [12/50], iter: [701/989], eta: 0d.2h.43m, loss: 9.83 (9.27), lr: 0.4731
+2026-11-24 at 15:10 | INFO | epoch: [12/50], iter: [801/989], eta: 0d.2h.43m, loss: 9.82 (9.33), lr: 0.4723
+2026-11-24 at 15:10 | INFO | epoch: [12/50], iter: [901/989], eta: 0d.2h.42m, loss: 9.82 (9.42), lr: 0.4715
+2026-11-24 at 15:11 | INFO | epoch: [13/50], iter: [1/989], eta: 0d.2h.43m, loss: 9.81 (9.30), lr: 0.4707
+2026-11-24 at 15:11 | INFO | epoch: [13/50], iter: [101/989], eta: 0d.2h.42m, loss: 9.81 (9.25), lr: 0.4699
+2026-11-24 at 15:12 | INFO | epoch: [13/50], iter: [201/989], eta: 0d.2h.42m, loss: 9.81 (9.29), lr: 0.4691
+2026-11-24 at 15:12 | INFO | epoch: [13/50], iter: [301/989], eta: 0d.2h.41m, loss: 9.80 (9.33), lr: 0.4682
+2026-11-24 at 15:13 | INFO | epoch: [13/50], iter: [401/989], eta: 0d.2h.41m, loss: 9.80 (9.19), lr: 0.4673
+2026-11-24 at 15:13 | INFO | epoch: [13/50], iter: [501/989], eta: 0d.2h.40m, loss: 9.79 (9.31), lr: 0.4665
+2026-11-24 at 15:13 | INFO | epoch: [13/50], iter: [601/989], eta: 0d.2h.40m, loss: 9.79 (9.33), lr: 0.4656
+2026-11-24 at 15:14 | INFO | epoch: [13/50], iter: [701/989], eta: 0d.2h.39m, loss: 9.79 (9.28), lr: 0.4647
+2026-11-24 at 15:14 | INFO | epoch: [13/50], iter: [801/989], eta: 0d.2h.39m, loss: 9.78 (9.19), lr: 0.4638
+2026-11-24 at 15:15 | INFO | epoch: [13/50], iter: [901/989], eta: 0d.2h.38m, loss: 9.78 (9.36), lr: 0.4628
+2026-11-24 at 15:15 | INFO | epoch: [14/50], iter: [1/989], eta: 0d.2h.38m, loss: 9.77 (9.21), lr: 0.4620
+2026-11-24 at 15:16 | INFO | epoch: [14/50], iter: [101/989], eta: 0d.2h.38m, loss: 9.77 (9.31), lr: 0.4611
+2026-11-24 at 15:16 | INFO | epoch: [14/50], iter: [201/989], eta: 0d.2h.37m, loss: 9.77 (9.23), lr: 0.4601
+2026-11-24 at 15:16 | INFO | epoch: [14/50], iter: [301/989], eta: 0d.2h.37m, loss: 9.76 (9.23), lr: 0.4592
+2026-11-24 at 15:17 | INFO | epoch: [14/50], iter: [401/989], eta: 0d.2h.36m, loss: 9.76 (9.33), lr: 0.4582
+2026-11-24 at 15:17 | INFO | epoch: [14/50], iter: [501/989], eta: 0d.2h.36m, loss: 9.75 (9.22), lr: 0.4572
+2026-11-24 at 15:18 | INFO | epoch: [14/50], iter: [601/989], eta: 0d.2h.35m, loss: 9.75 (9.28), lr: 0.4562
+2026-11-24 at 15:18 | INFO | epoch: [14/50], iter: [701/989], eta: 0d.2h.35m, loss: 9.75 (9.32), lr: 0.4552
+2026-11-24 at 15:18 | INFO | epoch: [14/50], iter: [801/989], eta: 0d.2h.34m, loss: 9.74 (9.23), lr: 0.4542
+2026-11-24 at 15:19 | INFO | epoch: [14/50], iter: [901/989], eta: 0d.2h.34m, loss: 9.74 (9.28), lr: 0.4532
+2026-11-24 at 15:20 | INFO | epoch: [15/50], iter: [1/989], eta: 0d.2h.34m, loss: 9.74 (9.18), lr: 0.4523
+2026-11-24 at 15:20 | INFO | epoch: [15/50], iter: [101/989], eta: 0d.2h.34m, loss: 9.73 (9.18), lr: 0.4512
+2026-11-24 at 15:20 | INFO | epoch: [15/50], iter: [201/989], eta: 0d.2h.33m, loss: 9.73 (9.18), lr: 0.4502
+2026-11-24 at 15:21 | INFO | epoch: [15/50], iter: [301/989], eta: 0d.2h.32m, loss: 9.73 (9.21), lr: 0.4491
+2026-11-24 at 15:21 | INFO | epoch: [15/50], iter: [401/989], eta: 0d.2h.32m, loss: 9.72 (9.08), lr: 0.4480
+2026-11-24 at 15:22 | INFO | epoch: [15/50], iter: [501/989], eta: 0d.2h.31m, loss: 9.72 (9.23), lr: 0.4469
+2026-11-24 at 15:22 | INFO | epoch: [15/50], iter: [601/989], eta: 0d.2h.31m, loss: 9.72 (9.23), lr: 0.4459
+2026-11-24 at 15:22 | INFO | epoch: [15/50], iter: [701/989], eta: 0d.2h.30m, loss: 9.71 (9.23), lr: 0.4447
+2026-11-24 at 15:23 | INFO | epoch: [15/50], iter: [801/989], eta: 0d.2h.30m, loss: 9.71 (9.22), lr: 0.4436
+2026-11-24 at 15:23 | INFO | epoch: [15/50], iter: [901/989], eta: 0d.2h.29m, loss: 9.71 (9.17), lr: 0.4425
+2026-11-24 at 15:24 | INFO | epoch: [16/50], iter: [1/989], eta: 0d.2h.30m, loss: 9.70 (9.21), lr: 0.4415
+2026-11-24 at 15:24 | INFO | epoch: [16/50], iter: [101/989], eta: 0d.2h.29m, loss: 9.70 (9.16), lr: 0.4404
+2026-11-24 at 15:25 | INFO | epoch: [16/50], iter: [201/989], eta: 0d.2h.28m, loss: 9.70 (9.18), lr: 0.4392
+2026-11-24 at 15:25 | INFO | epoch: [16/50], iter: [301/989], eta: 0d.2h.28m, loss: 9.69 (9.28), lr: 0.4381
+2026-11-24 at 15:25 | INFO | epoch: [16/50], iter: [401/989], eta: 0d.2h.27m, loss: 9.69 (9.25), lr: 0.4369
+2026-11-24 at 15:26 | INFO | epoch: [16/50], iter: [501/989], eta: 0d.2h.27m, loss: 9.69 (9.30), lr: 0.4357
+2026-11-24 at 15:26 | INFO | epoch: [16/50], iter: [601/989], eta: 0d.2h.26m, loss: 9.68 (9.18), lr: 0.4345
+2026-11-24 at 15:27 | INFO | epoch: [16/50], iter: [701/989], eta: 0d.2h.26m, loss: 9.68 (9.19), lr: 0.4333
+2026-11-24 at 15:27 | INFO | epoch: [16/50], iter: [801/989], eta: 0d.2h.25m, loss: 9.68 (9.25), lr: 0.4321
+2026-11-24 at 15:27 | INFO | epoch: [16/50], iter: [901/989], eta: 0d.2h.25m, loss: 9.67 (9.19), lr: 0.4309
+2026-11-24 at 15:28 | INFO | epoch: [17/50], iter: [1/989], eta: 0d.2h.25m, loss: 9.67 (9.22), lr: 0.4298
+2026-11-24 at 15:28 | INFO | epoch: [17/50], iter: [101/989], eta: 0d.2h.25m, loss: 9.67 (9.13), lr: 0.4286
+2026-11-24 at 15:29 | INFO | epoch: [17/50], iter: [201/989], eta: 0d.2h.24m, loss: 9.66 (9.10), lr: 0.4274
+2026-11-24 at 15:29 | INFO | epoch: [17/50], iter: [301/989], eta: 0d.2h.24m, loss: 9.66 (9.13), lr: 0.4261
+2026-11-24 at 15:30 | INFO | epoch: [17/50], iter: [401/989], eta: 0d.2h.23m, loss: 9.66 (9.11), lr: 0.4249
+2026-11-24 at 15:30 | INFO | epoch: [17/50], iter: [501/989], eta: 0d.2h.23m, loss: 9.65 (9.16), lr: 0.4236
+2026-11-24 at 15:30 | INFO | epoch: [17/50], iter: [601/989], eta: 0d.2h.22m, loss: 9.65 (9.29), lr: 0.4223
+2026-11-24 at 15:31 | INFO | epoch: [17/50], iter: [701/989], eta: 0d.2h.22m, loss: 9.65 (9.10), lr: 0.4210
+2026-11-24 at 15:31 | INFO | epoch: [17/50], iter: [801/989], eta: 0d.2h.21m, loss: 9.65 (9.08), lr: 0.4197
+2026-11-24 at 15:32 | INFO | epoch: [17/50], iter: [901/989], eta: 0d.2h.21m, loss: 9.64 (9.14), lr: 0.4184
+2026-11-24 at 15:32 | INFO | epoch: [18/50], iter: [1/989], eta: 0d.2h.21m, loss: 9.64 (9.07), lr: 0.4173
+2026-11-24 at 15:33 | INFO | epoch: [18/50], iter: [101/989], eta: 0d.2h.20m, loss: 9.64 (9.05), lr: 0.4160
+2026-11-24 at 15:33 | INFO | epoch: [18/50], iter: [201/989], eta: 0d.2h.20m, loss: 9.63 (9.19), lr: 0.4146
+2026-11-24 at 15:33 | INFO | epoch: [18/50], iter: [301/989], eta: 0d.2h.19m, loss: 9.63 (9.06), lr: 0.4133
+2026-11-24 at 15:34 | INFO | epoch: [18/50], iter: [401/989], eta: 0d.2h.19m, loss: 9.63 (9.15), lr: 0.4120
+2026-11-24 at 15:34 | INFO | epoch: [18/50], iter: [501/989], eta: 0d.2h.18m, loss: 9.62 (9.17), lr: 0.4106
+2026-11-24 at 15:35 | INFO | epoch: [18/50], iter: [601/989], eta: 0d.2h.18m, loss: 9.62 (9.21), lr: 0.4093
+2026-11-24 at 15:35 | INFO | epoch: [18/50], iter: [701/989], eta: 0d.2h.17m, loss: 9.62 (9.01), lr: 0.4079
+2026-11-24 at 15:35 | INFO | epoch: [18/50], iter: [801/989], eta: 0d.2h.17m, loss: 9.62 (9.08), lr: 0.4065
+2026-11-24 at 15:36 | INFO | epoch: [18/50], iter: [901/989], eta: 0d.2h.16m, loss: 9.61 (9.00), lr: 0.4051
+2026-11-24 at 15:37 | INFO | epoch: [19/50], iter: [1/989], eta: 0d.2h.16m, loss: 9.61 (9.00), lr: 0.4039
+2026-11-24 at 15:37 | INFO | epoch: [19/50], iter: [101/989], eta: 0d.2h.16m, loss: 9.61 (9.01), lr: 0.4025
+2026-11-24 at 15:37 | INFO | epoch: [19/50], iter: [201/989], eta: 0d.2h.15m, loss: 9.61 (9.08), lr: 0.4011
+2026-11-24 at 15:38 | INFO | epoch: [19/50], iter: [301/989], eta: 0d.2h.15m, loss: 9.60 (9.16), lr: 0.3997
+2026-11-24 at 15:38 | INFO | epoch: [19/50], iter: [401/989], eta: 0d.2h.14m, loss: 9.60 (9.17), lr: 0.3983
+2026-11-24 at 15:39 | INFO | epoch: [19/50], iter: [501/989], eta: 0d.2h.14m, loss: 9.60 (9.03), lr: 0.3969
+2026-11-24 at 15:39 | INFO | epoch: [19/50], iter: [601/989], eta: 0d.2h.13m, loss: 9.59 (9.17), lr: 0.3954
+2026-11-24 at 15:39 | INFO | epoch: [19/50], iter: [701/989], eta: 0d.2h.13m, loss: 9.59 (9.17), lr: 0.3940
+2026-11-24 at 15:40 | INFO | epoch: [19/50], iter: [801/989], eta: 0d.2h.12m, loss: 9.59 (9.19), lr: 0.3926
+2026-11-24 at 15:40 | INFO | epoch: [19/50], iter: [901/989], eta: 0d.2h.12m, loss: 9.59 (9.02), lr: 0.3911
+2026-11-24 at 15:41 | INFO | epoch: [20/50], iter: [1/989], eta: 0d.2h.12m, loss: 9.58 (9.16), lr: 0.3898
+2026-11-24 at 15:41 | INFO | epoch: [20/50], iter: [101/989], eta: 0d.2h.11m, loss: 9.58 (9.12), lr: 0.3883
+2026-11-24 at 15:42 | INFO | epoch: [20/50], iter: [201/989], eta: 0d.2h.11m, loss: 9.58 (9.07), lr: 0.3869
+2026-11-24 at 15:42 | INFO | epoch: [20/50], iter: [301/989], eta: 0d.2h.10m, loss: 9.58 (9.12), lr: 0.3854
+2026-11-24 at 15:42 | INFO | epoch: [20/50], iter: [401/989], eta: 0d.2h.10m, loss: 9.57 (9.04), lr: 0.3839
+2026-11-24 at 15:43 | INFO | epoch: [20/50], iter: [501/989], eta: 0d.2h.10m, loss: 9.57 (9.13), lr: 0.3824
+2026-11-24 at 15:43 | INFO | epoch: [20/50], iter: [601/989], eta: 0d.2h.9m, loss: 9.57 (9.19), lr: 0.3809
+2026-11-24 at 15:44 | INFO | epoch: [20/50], iter: [701/989], eta: 0d.2h.9m, loss: 9.57 (9.18), lr: 0.3794
+2026-11-24 at 15:44 | INFO | epoch: [20/50], iter: [801/989], eta: 0d.2h.8m, loss: 9.56 (9.20), lr: 0.3779
+2026-11-24 at 15:44 | INFO | epoch: [20/50], iter: [901/989], eta: 0d.2h.8m, loss: 9.56 (9.08), lr: 0.3764
+2026-11-24 at 15:45 | INFO | epoch: [21/50], iter: [1/989], eta: 0d.2h.8m, loss: 9.56 (9.07), lr: 0.3750
+2026-11-24 at 15:45 | INFO | epoch: [21/50], iter: [101/989], eta: 0d.2h.7m, loss: 9.56 (9.05), lr: 0.3735
+2026-11-24 at 15:46 | INFO | epoch: [21/50], iter: [201/989], eta: 0d.2h.7m, loss: 9.55 (9.13), lr: 0.3719
+2026-11-24 at 15:46 | INFO | epoch: [21/50], iter: [301/989], eta: 0d.2h.6m, loss: 9.55 (9.05), lr: 0.3704
+2026-11-24 at 15:47 | INFO | epoch: [21/50], iter: [401/989], eta: 0d.2h.6m, loss: 9.55 (9.00), lr: 0.3688
+2026-11-24 at 15:47 | INFO | epoch: [21/50], iter: [501/989], eta: 0d.2h.5m, loss: 9.55 (9.14), lr: 0.3673
+2026-11-24 at 15:47 | INFO | epoch: [21/50], iter: [601/989], eta: 0d.2h.5m, loss: 9.54 (9.03), lr: 0.3657
+2026-11-24 at 15:48 | INFO | epoch: [21/50], iter: [701/989], eta: 0d.2h.4m, loss: 9.54 (9.04), lr: 0.3642
+2026-11-24 at 15:48 | INFO | epoch: [21/50], iter: [801/989], eta: 0d.2h.4m, loss: 9.54 (9.10), lr: 0.3626
+2026-11-24 at 15:49 | INFO | epoch: [21/50], iter: [901/989], eta: 0d.2h.3m, loss: 9.54 (9.01), lr: 0.3610
+2026-11-24 at 15:49 | INFO | epoch: [22/50], iter: [1/989], eta: 0d.2h.3m, loss: 9.53 (9.15), lr: 0.3596
+2026-11-24 at 15:50 | INFO | epoch: [22/50], iter: [101/989], eta: 0d.2h.3m, loss: 9.53 (9.07), lr: 0.3580
+2026-11-24 at 15:50 | INFO | epoch: [22/50], iter: [201/989], eta: 0d.2h.2m, loss: 9.53 (9.05), lr: 0.3564
+2026-11-24 at 15:51 | INFO | epoch: [22/50], iter: [301/989], eta: 0d.2h.2m, loss: 9.53 (8.97), lr: 0.3548
+2026-11-24 at 15:51 | INFO | epoch: [22/50], iter: [401/989], eta: 0d.2h.1m, loss: 9.53 (8.90), lr: 0.3532
+2026-11-24 at 15:51 | INFO | epoch: [22/50], iter: [501/989], eta: 0d.2h.1m, loss: 9.52 (9.02), lr: 0.3516
+2026-11-24 at 15:52 | INFO | epoch: [22/50], iter: [601/989], eta: 0d.2h.0m, loss: 9.52 (9.06), lr: 0.3500
+2026-11-24 at 15:52 | INFO | epoch: [22/50], iter: [701/989], eta: 0d.2h.0m, loss: 9.52 (9.03), lr: 0.3484
+2026-11-24 at 15:53 | INFO | epoch: [22/50], iter: [801/989], eta: 0d.1h.59m, loss: 9.52 (8.96), lr: 0.3467
+2026-11-24 at 15:53 | INFO | epoch: [22/50], iter: [901/989], eta: 0d.1h.59m, loss: 9.51 (8.98), lr: 0.3451
+2026-11-24 at 15:54 | INFO | epoch: [23/50], iter: [1/989], eta: 0d.1h.59m, loss: 9.51 (8.99), lr: 0.3437
+2026-11-24 at 15:54 | INFO | epoch: [23/50], iter: [101/989], eta: 0d.1h.58m, loss: 9.51 (9.12), lr: 0.3420
+2026-11-24 at 15:54 | INFO | epoch: [23/50], iter: [201/989], eta: 0d.1h.58m, loss: 9.51 (9.03), lr: 0.3404
+2026-11-24 at 15:55 | INFO | epoch: [23/50], iter: [301/989], eta: 0d.1h.58m, loss: 9.51 (8.98), lr: 0.3387
+2026-11-24 at 15:55 | INFO | epoch: [23/50], iter: [401/989], eta: 0d.1h.57m, loss: 9.50 (9.04), lr: 0.3371
+2026-11-24 at 15:56 | INFO | epoch: [23/50], iter: [501/989], eta: 0d.1h.57m, loss: 9.50 (9.13), lr: 0.3354
+2026-11-24 at 15:56 | INFO | epoch: [23/50], iter: [601/989], eta: 0d.1h.56m, loss: 9.50 (9.12), lr: 0.3338
+2026-11-24 at 15:56 | INFO | epoch: [23/50], iter: [701/989], eta: 0d.1h.56m, loss: 9.50 (9.00), lr: 0.3321
+2026-11-24 at 15:57 | INFO | epoch: [23/50], iter: [801/989], eta: 0d.1h.55m, loss: 9.49 (9.02), lr: 0.3304
+2026-11-24 at 15:57 | INFO | epoch: [23/50], iter: [901/989], eta: 0d.1h.55m, loss: 9.49 (8.97), lr: 0.3287
+2026-11-24 at 15:58 | INFO | epoch: [24/50], iter: [1/989], eta: 0d.1h.55m, loss: 9.49 (8.96), lr: 0.3273
+2026-11-24 at 15:58 | INFO | epoch: [24/50], iter: [101/989], eta: 0d.1h.54m, loss: 9.49 (9.04), lr: 0.3256
+2026-11-24 at 15:59 | INFO | epoch: [24/50], iter: [201/989], eta: 0d.1h.54m, loss: 9.49 (8.97), lr: 0.3239
+2026-11-24 at 15:59 | INFO | epoch: [24/50], iter: [301/989], eta: 0d.1h.53m, loss: 9.48 (9.04), lr: 0.3222
+2026-11-24 at 16:00 | INFO | epoch: [24/50], iter: [401/989], eta: 0d.1h.53m, loss: 9.48 (8.95), lr: 0.3205
+2026-11-24 at 16:00 | INFO | epoch: [24/50], iter: [501/989], eta: 0d.1h.52m, loss: 9.48 (8.92), lr: 0.3188
+2026-11-24 at 16:00 | INFO | epoch: [24/50], iter: [601/989], eta: 0d.1h.52m, loss: 9.48 (9.06), lr: 0.3171
+2026-11-24 at 16:01 | INFO | epoch: [24/50], iter: [701/989], eta: 0d.1h.52m, loss: 9.48 (8.94), lr: 0.3154
+2026-11-24 at 16:01 | INFO | epoch: [24/50], iter: [801/989], eta: 0d.1h.51m, loss: 9.47 (8.96), lr: 0.3137
+2026-11-24 at 16:02 | INFO | epoch: [24/50], iter: [901/989], eta: 0d.1h.51m, loss: 9.47 (8.89), lr: 0.3120
+2026-11-24 at 16:02 | INFO | epoch: [25/50], iter: [1/989], eta: 0d.1h.51m, loss: 9.47 (9.02), lr: 0.3105
+2026-11-24 at 16:03 | INFO | epoch: [25/50], iter: [101/989], eta: 0d.1h.50m, loss: 9.47 (8.92), lr: 0.3088
+2026-11-24 at 16:03 | INFO | epoch: [25/50], iter: [201/989], eta: 0d.1h.50m, loss: 9.47 (9.02), lr: 0.3070
+2026-11-24 at 16:04 | INFO | epoch: [25/50], iter: [301/989], eta: 0d.1h.49m, loss: 9.46 (9.02), lr: 0.3053
+2026-11-24 at 16:04 | INFO | epoch: [25/50], iter: [401/989], eta: 0d.1h.49m, loss: 9.46 (8.98), lr: 0.3036
+2026-11-24 at 16:04 | INFO | epoch: [25/50], iter: [501/989], eta: 0d.1h.48m, loss: 9.46 (8.93), lr: 0.3019
+2026-11-24 at 16:05 | INFO | epoch: [25/50], iter: [601/989], eta: 0d.1h.48m, loss: 9.46 (8.92), lr: 0.3002
+2026-11-24 at 16:05 | INFO | epoch: [25/50], iter: [701/989], eta: 0d.1h.47m, loss: 9.46 (8.95), lr: 0.2984
+2026-11-24 at 16:06 | INFO | epoch: [25/50], iter: [801/989], eta: 0d.1h.47m, loss: 9.45 (8.94), lr: 0.2967
+2026-11-24 at 16:06 | INFO | epoch: [25/50], iter: [901/989], eta: 0d.1h.46m, loss: 9.45 (8.96), lr: 0.2950
+2026-11-24 at 16:07 | INFO | epoch: [26/50], iter: [1/989], eta: 0d.1h.46m, loss: 9.45 (8.93), lr: 0.2934
+2026-11-24 at 16:07 | INFO | epoch: [26/50], iter: [101/989], eta: 0d.1h.46m, loss: 9.45 (8.92), lr: 0.2917
+2026-11-24 at 16:07 | INFO | epoch: [26/50], iter: [201/989], eta: 0d.1h.45m, loss: 9.45 (8.98), lr: 0.2899
+2026-11-24 at 16:08 | INFO | epoch: [26/50], iter: [301/989], eta: 0d.1h.45m, loss: 9.44 (8.94), lr: 0.2882
+2026-11-24 at 16:08 | INFO | epoch: [26/50], iter: [401/989], eta: 0d.1h.44m, loss: 9.44 (9.01), lr: 0.2864
+2026-11-24 at 16:09 | INFO | epoch: [26/50], iter: [501/989], eta: 0d.1h.44m, loss: 9.44 (9.00), lr: 0.2847
+2026-11-24 at 16:09 | INFO | epoch: [26/50], iter: [601/989], eta: 0d.1h.43m, loss: 9.44 (8.97), lr: 0.2829
+2026-11-24 at 16:09 | INFO | epoch: [26/50], iter: [701/989], eta: 0d.1h.43m, loss: 9.44 (9.01), lr: 0.2812
+2026-11-24 at 16:10 | INFO | epoch: [26/50], iter: [801/989], eta: 0d.1h.43m, loss: 9.43 (8.95), lr: 0.2794
+2026-11-24 at 16:10 | INFO | epoch: [26/50], iter: [901/989], eta: 0d.1h.42m, loss: 9.43 (8.98), lr: 0.2777
+2026-11-24 at 16:11 | INFO | epoch: [27/50], iter: [1/989], eta: 0d.1h.42m, loss: 9.43 (8.87), lr: 0.2761
+2026-11-24 at 16:11 | INFO | epoch: [27/50], iter: [101/989], eta: 0d.1h.42m, loss: 9.43 (8.86), lr: 0.2744
+2026-11-24 at 16:12 | INFO | epoch: [27/50], iter: [201/989], eta: 0d.1h.41m, loss: 9.43 (8.99), lr: 0.2726
+2026-11-24 at 16:12 | INFO | epoch: [27/50], iter: [301/989], eta: 0d.1h.41m, loss: 9.42 (9.08), lr: 0.2709
+2026-11-24 at 16:13 | INFO | epoch: [27/50], iter: [401/989], eta: 0d.1h.40m, loss: 9.42 (8.83), lr: 0.2691
+2026-11-24 at 16:13 | INFO | epoch: [27/50], iter: [501/989], eta: 0d.1h.40m, loss: 9.42 (8.93), lr: 0.2673
+2026-11-24 at 16:13 | INFO | epoch: [27/50], iter: [601/989], eta: 0d.1h.39m, loss: 9.42 (8.83), lr: 0.2656
+2026-11-24 at 16:14 | INFO | epoch: [27/50], iter: [701/989], eta: 0d.1h.39m, loss: 9.42 (8.90), lr: 0.2638
+2026-11-24 at 16:14 | INFO | epoch: [27/50], iter: [801/989], eta: 0d.1h.38m, loss: 9.42 (8.89), lr: 0.2621
+2026-11-24 at 16:15 | INFO | epoch: [27/50], iter: [901/989], eta: 0d.1h.38m, loss: 9.41 (8.93), lr: 0.2603
+2026-11-24 at 16:15 | INFO | epoch: [28/50], iter: [1/989], eta: 0d.1h.38m, loss: 9.41 (9.09), lr: 0.2587
+2026-11-24 at 16:16 | INFO | epoch: [28/50], iter: [101/989], eta: 0d.1h.37m, loss: 9.41 (8.91), lr: 0.2570
+2026-11-24 at 16:16 | INFO | epoch: [28/50], iter: [201/989], eta: 0d.1h.37m, loss: 9.41 (8.89), lr: 0.2552
+2026-11-24 at 16:16 | INFO | epoch: [28/50], iter: [301/989], eta: 0d.1h.36m, loss: 9.41 (8.90), lr: 0.2534
+2026-11-24 at 16:17 | INFO | epoch: [28/50], iter: [401/989], eta: 0d.1h.36m, loss: 9.41 (8.84), lr: 0.2517
+2026-11-24 at 16:17 | INFO | epoch: [28/50], iter: [501/989], eta: 0d.1h.35m, loss: 9.40 (9.13), lr: 0.2499
+2026-11-24 at 16:18 | INFO | epoch: [28/50], iter: [601/989], eta: 0d.1h.35m, loss: 9.40 (8.92), lr: 0.2481
+2026-11-24 at 16:18 | INFO | epoch: [28/50], iter: [701/989], eta: 0d.1h.34m, loss: 9.40 (8.96), lr: 0.2464
+2026-11-24 at 16:18 | INFO | epoch: [28/50], iter: [801/989], eta: 0d.1h.34m, loss: 9.40 (8.86), lr: 0.2446
+2026-11-24 at 16:19 | INFO | epoch: [28/50], iter: [901/989], eta: 0d.1h.34m, loss: 9.40 (8.95), lr: 0.2428
+2026-11-24 at 16:20 | INFO | epoch: [29/50], iter: [1/989], eta: 0d.1h.33m, loss: 9.40 (8.96), lr: 0.2413
+2026-11-24 at 16:20 | INFO | epoch: [29/50], iter: [101/989], eta: 0d.1h.33m, loss: 9.39 (8.88), lr: 0.2395
+2026-11-24 at 16:20 | INFO | epoch: [29/50], iter: [201/989], eta: 0d.1h.32m, loss: 9.39 (8.82), lr: 0.2377
+2026-11-24 at 16:21 | INFO | epoch: [29/50], iter: [301/989], eta: 0d.1h.32m, loss: 9.39 (8.89), lr: 0.2360
+2026-11-24 at 16:21 | INFO | epoch: [29/50], iter: [401/989], eta: 0d.1h.32m, loss: 9.39 (9.03), lr: 0.2342
+2026-11-24 at 16:22 | INFO | epoch: [29/50], iter: [501/989], eta: 0d.1h.31m, loss: 9.39 (8.91), lr: 0.2325
+2026-11-24 at 16:22 | INFO | epoch: [29/50], iter: [601/989], eta: 0d.1h.31m, loss: 9.38 (8.96), lr: 0.2307
+2026-11-24 at 16:22 | INFO | epoch: [29/50], iter: [701/989], eta: 0d.1h.30m, loss: 9.38 (8.90), lr: 0.2289
+2026-11-24 at 16:23 | INFO | epoch: [29/50], iter: [801/989], eta: 0d.1h.30m, loss: 9.38 (8.96), lr: 0.2272
+2026-11-24 at 16:23 | INFO | epoch: [29/50], iter: [901/989], eta: 0d.1h.29m, loss: 9.38 (8.90), lr: 0.2254
+2026-11-24 at 16:24 | INFO | epoch: [30/50], iter: [1/989], eta: 0d.1h.29m, loss: 9.38 (8.84), lr: 0.2239
+2026-11-24 at 16:24 | INFO | epoch: [30/50], iter: [101/989], eta: 0d.1h.29m, loss: 9.38 (8.83), lr: 0.2221
+2026-11-24 at 16:25 | INFO | epoch: [30/50], iter: [201/989], eta: 0d.1h.28m, loss: 9.37 (9.02), lr: 0.2204
+2026-11-24 at 16:25 | INFO | epoch: [30/50], iter: [301/989], eta: 0d.1h.28m, loss: 9.37 (9.01), lr: 0.2186
+2026-11-24 at 16:25 | INFO | epoch: [30/50], iter: [401/989], eta: 0d.1h.27m, loss: 9.37 (8.79), lr: 0.2169
+2026-11-24 at 16:26 | INFO | epoch: [30/50], iter: [501/989], eta: 0d.1h.27m, loss: 9.37 (8.87), lr: 0.2151
+2026-11-24 at 16:26 | INFO | epoch: [30/50], iter: [601/989], eta: 0d.1h.26m, loss: 9.37 (8.82), lr: 0.2134
+2026-11-24 at 16:27 | INFO | epoch: [30/50], iter: [701/989], eta: 0d.1h.26m, loss: 9.37 (9.01), lr: 0.2116
+2026-11-24 at 16:27 | INFO | epoch: [30/50], iter: [801/989], eta: 0d.1h.25m, loss: 9.37 (8.97), lr: 0.2099
+2026-11-24 at 16:27 | INFO | epoch: [30/50], iter: [901/989], eta: 0d.1h.25m, loss: 9.36 (8.92), lr: 0.2081
+2026-11-24 at 16:28 | INFO | epoch: [31/50], iter: [1/989], eta: 0d.1h.25m, loss: 9.36 (8.68), lr: 0.2066
+2026-11-24 at 16:28 | INFO | epoch: [31/50], iter: [101/989], eta: 0d.1h.24m, loss: 9.36 (8.87), lr: 0.2049
+2026-11-24 at 16:29 | INFO | epoch: [31/50], iter: [201/989], eta: 0d.1h.24m, loss: 9.36 (8.88), lr: 0.2031
+2026-11-24 at 16:29 | INFO | epoch: [31/50], iter: [301/989], eta: 0d.1h.23m, loss: 9.36 (8.88), lr: 0.2014
+2026-11-24 at 16:30 | INFO | epoch: [31/50], iter: [401/989], eta: 0d.1h.23m, loss: 9.36 (8.93), lr: 0.1997
+2026-11-24 at 16:30 | INFO | epoch: [31/50], iter: [501/989], eta: 0d.1h.23m, loss: 9.35 (8.78), lr: 0.1979
+2026-11-24 at 16:30 | INFO | epoch: [31/50], iter: [601/989], eta: 0d.1h.22m, loss: 9.35 (8.80), lr: 0.1962
+2026-11-24 at 16:31 | INFO | epoch: [31/50], iter: [701/989], eta: 0d.1h.22m, loss: 9.35 (8.97), lr: 0.1945
+2026-11-24 at 16:31 | INFO | epoch: [31/50], iter: [801/989], eta: 0d.1h.21m, loss: 9.35 (8.94), lr: 0.1928
+2026-11-24 at 16:32 | INFO | epoch: [31/50], iter: [901/989], eta: 0d.1h.21m, loss: 9.35 (8.95), lr: 0.1910
+2026-11-24 at 16:32 | INFO | epoch: [32/50], iter: [1/989], eta: 0d.1h.20m, loss: 9.35 (8.89), lr: 0.1895
+2026-11-24 at 16:33 | INFO | epoch: [32/50], iter: [101/989], eta: 0d.1h.20m, loss: 9.34 (8.87), lr: 0.1878
+2026-11-24 at 16:33 | INFO | epoch: [32/50], iter: [201/989], eta: 0d.1h.20m, loss: 9.34 (8.82), lr: 0.1861
+2026-11-24 at 16:34 | INFO | epoch: [32/50], iter: [301/989], eta: 0d.1h.19m, loss: 9.34 (8.82), lr: 0.1844
+2026-11-24 at 16:34 | INFO | epoch: [32/50], iter: [401/989], eta: 0d.1h.19m, loss: 9.34 (8.80), lr: 0.1827
+2026-11-24 at 16:34 | INFO | epoch: [32/50], iter: [501/989], eta: 0d.1h.18m, loss: 9.34 (8.91), lr: 0.1810
+2026-11-24 at 16:35 | INFO | epoch: [32/50], iter: [601/989], eta: 0d.1h.18m, loss: 9.34 (8.83), lr: 0.1793
+2026-11-24 at 16:35 | INFO | epoch: [32/50], iter: [701/989], eta: 0d.1h.17m, loss: 9.34 (8.97), lr: 0.1776
+2026-11-24 at 16:36 | INFO | epoch: [32/50], iter: [801/989], eta: 0d.1h.17m, loss: 9.33 (8.89), lr: 0.1759
+2026-11-24 at 16:36 | INFO | epoch: [32/50], iter: [901/989], eta: 0d.1h.16m, loss: 9.33 (8.88), lr: 0.1742
+2026-11-24 at 16:37 | INFO | epoch: [33/50], iter: [1/989], eta: 0d.1h.16m, loss: 9.33 (8.79), lr: 0.1727
+2026-11-24 at 16:37 | INFO | epoch: [33/50], iter: [101/989], eta: 0d.1h.16m, loss: 9.33 (8.94), lr: 0.1711
+2026-11-24 at 16:37 | INFO | epoch: [33/50], iter: [201/989], eta: 0d.1h.15m, loss: 9.33 (8.84), lr: 0.1694
+2026-11-24 at 16:38 | INFO | epoch: [33/50], iter: [301/989], eta: 0d.1h.15m, loss: 9.33 (8.74), lr: 0.1677
+2026-11-24 at 16:38 | INFO | epoch: [33/50], iter: [401/989], eta: 0d.1h.14m, loss: 9.33 (8.88), lr: 0.1661
+2026-11-24 at 16:39 | INFO | epoch: [33/50], iter: [501/989], eta: 0d.1h.14m, loss: 9.32 (8.80), lr: 0.1644
+2026-11-24 at 16:39 | INFO | epoch: [33/50], iter: [601/989], eta: 0d.1h.14m, loss: 9.32 (8.89), lr: 0.1627
+2026-11-24 at 16:39 | INFO | epoch: [33/50], iter: [701/989], eta: 0d.1h.13m, loss: 9.32 (8.89), lr: 0.1611
+2026-11-24 at 16:40 | INFO | epoch: [33/50], iter: [801/989], eta: 0d.1h.13m, loss: 9.32 (8.87), lr: 0.1594
+2026-11-24 at 16:40 | INFO | epoch: [33/50], iter: [901/989], eta: 0d.1h.12m, loss: 9.32 (8.86), lr: 0.1578
+2026-11-24 at 16:41 | INFO | epoch: [34/50], iter: [1/989], eta: 0d.1h.12m, loss: 9.32 (8.77), lr: 0.1563
+2026-11-24 at 16:41 | INFO | epoch: [34/50], iter: [101/989], eta: 0d.1h.11m, loss: 9.32 (8.84), lr: 0.1547
+2026-11-24 at 16:42 | INFO | epoch: [34/50], iter: [201/989], eta: 0d.1h.11m, loss: 9.31 (8.83), lr: 0.1531
+2026-11-24 at 16:42 | INFO | epoch: [34/50], iter: [301/989], eta: 0d.1h.11m, loss: 9.31 (8.98), lr: 0.1515
+2026-11-24 at 16:42 | INFO | epoch: [34/50], iter: [401/989], eta: 0d.1h.10m, loss: 9.31 (8.90), lr: 0.1498
+2026-11-24 at 16:43 | INFO | epoch: [34/50], iter: [501/989], eta: 0d.1h.10m, loss: 9.31 (8.97), lr: 0.1482
+2026-11-24 at 16:43 | INFO | epoch: [34/50], iter: [601/989], eta: 0d.1h.9m, loss: 9.31 (8.86), lr: 0.1466
+2026-11-24 at 16:44 | INFO | epoch: [34/50], iter: [701/989], eta: 0d.1h.9m, loss: 9.31 (8.90), lr: 0.1450
+2026-11-24 at 16:44 | INFO | epoch: [34/50], iter: [801/989], eta: 0d.1h.8m, loss: 9.31 (8.85), lr: 0.1434
+2026-11-24 at 16:44 | INFO | epoch: [34/50], iter: [901/989], eta: 0d.1h.8m, loss: 9.30 (8.83), lr: 0.1418
+2026-11-24 at 16:45 | INFO | epoch: [35/50], iter: [1/989], eta: 0d.1h.8m, loss: 9.30 (8.87), lr: 0.1404
+2026-11-24 at 16:46 | INFO | epoch: [35/50], iter: [101/989], eta: 0d.1h.7m, loss: 9.30 (8.70), lr: 0.1388
+2026-11-24 at 16:46 | INFO | epoch: [35/50], iter: [201/989], eta: 0d.1h.7m, loss: 9.30 (8.80), lr: 0.1372
+2026-11-24 at 16:46 | INFO | epoch: [35/50], iter: [301/989], eta: 0d.1h.6m, loss: 9.30 (8.85), lr: 0.1357
+2026-11-24 at 16:47 | INFO | epoch: [35/50], iter: [401/989], eta: 0d.1h.6m, loss: 9.30 (8.76), lr: 0.1341
+2026-11-24 at 16:47 | INFO | epoch: [35/50], iter: [501/989], eta: 0d.1h.5m, loss: 9.30 (8.87), lr: 0.1325
+2026-11-24 at 16:48 | INFO | epoch: [35/50], iter: [601/989], eta: 0d.1h.5m, loss: 9.29 (8.91), lr: 0.1310
+2026-11-24 at 16:48 | INFO | epoch: [35/50], iter: [701/989], eta: 0d.1h.5m, loss: 9.29 (8.80), lr: 0.1294
+2026-11-24 at 16:48 | INFO | epoch: [35/50], iter: [801/989], eta: 0d.1h.4m, loss: 9.29 (8.88), lr: 0.1279
+2026-11-24 at 16:49 | INFO | epoch: [35/50], iter: [901/989], eta: 0d.1h.4m, loss: 9.29 (8.80), lr: 0.1264
+2026-11-24 at 16:49 | INFO | epoch: [36/50], iter: [1/989], eta: 0d.1h.3m, loss: 9.29 (8.92), lr: 0.1250
+2026-11-24 at 16:50 | INFO | epoch: [36/50], iter: [101/989], eta: 0d.1h.3m, loss: 9.29 (8.73), lr: 0.1235
+2026-11-24 at 16:50 | INFO | epoch: [36/50], iter: [201/989], eta: 0d.1h.3m, loss: 9.29 (8.79), lr: 0.1220
+2026-11-24 at 16:51 | INFO | epoch: [36/50], iter: [301/989], eta: 0d.1h.2m, loss: 9.29 (8.79), lr: 0.1204
+2026-11-24 at 16:51 | INFO | epoch: [36/50], iter: [401/989], eta: 0d.1h.2m, loss: 9.28 (8.73), lr: 0.1189
+2026-11-24 at 16:51 | INFO | epoch: [36/50], iter: [501/989], eta: 0d.1h.1m, loss: 9.28 (8.72), lr: 0.1174
+2026-11-24 at 16:52 | INFO | epoch: [36/50], iter: [601/989], eta: 0d.1h.1m, loss: 9.28 (8.87), lr: 0.1159
+2026-11-24 at 16:52 | INFO | epoch: [36/50], iter: [701/989], eta: 0d.1h.0m, loss: 9.28 (8.81), lr: 0.1145
+2026-11-24 at 16:53 | INFO | epoch: [36/50], iter: [801/989], eta: 0d.1h.0m, loss: 9.28 (8.92), lr: 0.1130
+2026-11-24 at 16:53 | INFO | epoch: [36/50], iter: [901/989], eta: 0d.0h.59m, loss: 9.28 (8.76), lr: 0.1115
+2026-11-24 at 16:54 | INFO | epoch: [37/50], iter: [1/989], eta: 0d.0h.59m, loss: 9.28 (8.80), lr: 0.1102
+2026-11-24 at 16:54 | INFO | epoch: [37/50], iter: [101/989], eta: 0d.0h.59m, loss: 9.28 (8.71), lr: 0.1087
+2026-11-24 at 16:55 | INFO | epoch: [37/50], iter: [201/989], eta: 0d.0h.58m, loss: 9.27 (8.96), lr: 0.1073
+2026-11-24 at 16:55 | INFO | epoch: [37/50], iter: [301/989], eta: 0d.0h.58m, loss: 9.27 (8.82), lr: 0.1058
+2026-11-24 at 16:55 | INFO | epoch: [37/50], iter: [401/989], eta: 0d.0h.57m, loss: 9.27 (8.85), lr: 0.1044
+2026-11-24 at 16:56 | INFO | epoch: [37/50], iter: [501/989], eta: 0d.0h.57m, loss: 9.27 (8.86), lr: 0.1030
+2026-11-24 at 16:56 | INFO | epoch: [37/50], iter: [601/989], eta: 0d.0h.56m, loss: 9.27 (8.77), lr: 0.1016
+2026-11-24 at 16:57 | INFO | epoch: [37/50], iter: [701/989], eta: 0d.0h.56m, loss: 9.27 (8.80), lr: 0.1001
+2026-11-24 at 16:57 | INFO | epoch: [37/50], iter: [801/989], eta: 0d.0h.56m, loss: 9.27 (8.85), lr: 0.0987
+2026-11-24 at 16:57 | INFO | epoch: [37/50], iter: [901/989], eta: 0d.0h.55m, loss: 9.26 (8.70), lr: 0.0973
+2026-11-24 at 16:58 | INFO | epoch: [38/50], iter: [1/989], eta: 0d.0h.55m, loss: 9.26 (8.64), lr: 0.0961
+2026-11-24 at 16:58 | INFO | epoch: [38/50], iter: [101/989], eta: 0d.0h.54m, loss: 9.26 (8.78), lr: 0.0947
+2026-11-24 at 16:59 | INFO | epoch: [38/50], iter: [201/989], eta: 0d.0h.54m, loss: 9.26 (8.77), lr: 0.0933
+2026-11-24 at 16:59 | INFO | epoch: [38/50], iter: [301/989], eta: 0d.0h.54m, loss: 9.26 (8.79), lr: 0.0919
+2026-11-24 at 17:00 | INFO | epoch: [38/50], iter: [401/989], eta: 0d.0h.53m, loss: 9.26 (8.78), lr: 0.0906
+2026-11-24 at 17:00 | INFO | epoch: [38/50], iter: [501/989], eta: 0d.0h.53m, loss: 9.26 (8.76), lr: 0.0892
+2026-11-24 at 17:00 | INFO | epoch: [38/50], iter: [601/989], eta: 0d.0h.52m, loss: 9.26 (8.83), lr: 0.0879
+2026-11-24 at 17:01 | INFO | epoch: [38/50], iter: [701/989], eta: 0d.0h.52m, loss: 9.26 (8.84), lr: 0.0865
+2026-11-24 at 17:01 | INFO | epoch: [38/50], iter: [801/989], eta: 0d.0h.51m, loss: 9.25 (8.78), lr: 0.0852
+2026-11-24 at 17:02 | INFO | epoch: [38/50], iter: [901/989], eta: 0d.0h.51m, loss: 9.25 (8.75), lr: 0.0839
+2026-11-24 at 17:02 | INFO | epoch: [39/50], iter: [1/989], eta: 0d.0h.51m, loss: 9.25 (8.84), lr: 0.0827
+2026-11-24 at 17:03 | INFO | epoch: [39/50], iter: [101/989], eta: 0d.0h.50m, loss: 9.25 (8.77), lr: 0.0814
+2026-11-24 at 17:03 | INFO | epoch: [39/50], iter: [201/989], eta: 0d.0h.50m, loss: 9.25 (8.84), lr: 0.0801
+2026-11-24 at 17:04 | INFO | epoch: [39/50], iter: [301/989], eta: 0d.0h.49m, loss: 9.25 (8.74), lr: 0.0788
+2026-11-24 at 17:04 | INFO | epoch: [39/50], iter: [401/989], eta: 0d.0h.49m, loss: 9.25 (8.79), lr: 0.0775
+2026-11-24 at 17:04 | INFO | epoch: [39/50], iter: [501/989], eta: 0d.0h.48m, loss: 9.25 (8.80), lr: 0.0763
+2026-11-24 at 17:05 | INFO | epoch: [39/50], iter: [601/989], eta: 0d.0h.48m, loss: 9.24 (8.96), lr: 0.0750
+2026-11-24 at 17:05 | INFO | epoch: [39/50], iter: [701/989], eta: 0d.0h.48m, loss: 9.24 (8.80), lr: 0.0737
+2026-11-24 at 17:06 | INFO | epoch: [39/50], iter: [801/989], eta: 0d.0h.47m, loss: 9.24 (8.77), lr: 0.0725
+2026-11-24 at 17:06 | INFO | epoch: [39/50], iter: [901/989], eta: 0d.0h.47m, loss: 9.24 (8.61), lr: 0.0713
+2026-11-24 at 17:07 | INFO | epoch: [40/50], iter: [1/989], eta: 0d.0h.46m, loss: 9.24 (8.84), lr: 0.0702
+2026-11-24 at 17:07 | INFO | epoch: [40/50], iter: [101/989], eta: 0d.0h.46m, loss: 9.24 (8.73), lr: 0.0689
+2026-11-24 at 17:07 | INFO | epoch: [40/50], iter: [201/989], eta: 0d.0h.45m, loss: 9.24 (8.80), lr: 0.0677
+2026-11-24 at 17:08 | INFO | epoch: [40/50], iter: [301/989], eta: 0d.0h.45m, loss: 9.24 (8.89), lr: 0.0665
+2026-11-24 at 17:08 | INFO | epoch: [40/50], iter: [401/989], eta: 0d.0h.45m, loss: 9.24 (8.73), lr: 0.0653
+2026-11-24 at 17:09 | INFO | epoch: [40/50], iter: [501/989], eta: 0d.0h.44m, loss: 9.23 (8.77), lr: 0.0641
+2026-11-24 at 17:09 | INFO | epoch: [40/50], iter: [601/989], eta: 0d.0h.44m, loss: 9.23 (8.73), lr: 0.0630
+2026-11-24 at 17:09 | INFO | epoch: [40/50], iter: [701/989], eta: 0d.0h.43m, loss: 9.23 (8.68), lr: 0.0618
+2026-11-24 at 17:10 | INFO | epoch: [40/50], iter: [801/989], eta: 0d.0h.43m, loss: 9.23 (8.85), lr: 0.0606
+2026-11-24 at 17:10 | INFO | epoch: [40/50], iter: [901/989], eta: 0d.0h.42m, loss: 9.23 (8.79), lr: 0.0595
+2026-11-24 at 17:11 | INFO | epoch: [41/50], iter: [1/989], eta: 0d.0h.42m, loss: 9.23 (8.86), lr: 0.0585
+2026-11-24 at 17:11 | INFO | epoch: [41/50], iter: [101/989], eta: 0d.0h.42m, loss: 9.23 (8.85), lr: 0.0574
+2026-11-24 at 17:12 | INFO | epoch: [41/50], iter: [201/989], eta: 0d.0h.41m, loss: 9.23 (8.91), lr: 0.0562
+2026-11-24 at 17:12 | INFO | epoch: [41/50], iter: [301/989], eta: 0d.0h.41m, loss: 9.23 (8.84), lr: 0.0551
+2026-11-24 at 17:13 | INFO | epoch: [41/50], iter: [401/989], eta: 0d.0h.40m, loss: 9.22 (8.77), lr: 0.0540
+2026-11-24 at 17:13 | INFO | epoch: [41/50], iter: [501/989], eta: 0d.0h.40m, loss: 9.22 (8.79), lr: 0.0529
+2026-11-24 at 17:13 | INFO | epoch: [41/50], iter: [601/989], eta: 0d.0h.39m, loss: 9.22 (8.59), lr: 0.0519
+2026-11-24 at 17:14 | INFO | epoch: [41/50], iter: [701/989], eta: 0d.0h.39m, loss: 9.22 (8.77), lr: 0.0508
+2026-11-24 at 17:14 | INFO | epoch: [41/50], iter: [801/989], eta: 0d.0h.39m, loss: 9.22 (8.87), lr: 0.0497
+2026-11-24 at 17:15 | INFO | epoch: [41/50], iter: [901/989], eta: 0d.0h.38m, loss: 9.22 (8.80), lr: 0.0487
+2026-11-24 at 17:15 | INFO | epoch: [42/50], iter: [1/989], eta: 0d.0h.38m, loss: 9.22 (8.83), lr: 0.0477
+2026-11-24 at 17:16 | INFO | epoch: [42/50], iter: [101/989], eta: 0d.0h.37m, loss: 9.22 (8.80), lr: 0.0467
+2026-11-24 at 17:16 | INFO | epoch: [42/50], iter: [201/989], eta: 0d.0h.37m, loss: 9.22 (8.70), lr: 0.0457
+2026-11-24 at 17:16 | INFO | epoch: [42/50], iter: [301/989], eta: 0d.0h.37m, loss: 9.21 (8.65), lr: 0.0447
+2026-11-24 at 17:17 | INFO | epoch: [42/50], iter: [401/989], eta: 0d.0h.36m, loss: 9.21 (8.92), lr: 0.0437
+2026-11-24 at 17:17 | INFO | epoch: [42/50], iter: [501/989], eta: 0d.0h.36m, loss: 9.21 (8.73), lr: 0.0427
+2026-11-24 at 17:18 | INFO | epoch: [42/50], iter: [601/989], eta: 0d.0h.35m, loss: 9.21 (8.73), lr: 0.0417
+2026-11-24 at 17:18 | INFO | epoch: [42/50], iter: [701/989], eta: 0d.0h.35m, loss: 9.21 (8.71), lr: 0.0407
+2026-11-24 at 17:18 | INFO | epoch: [42/50], iter: [801/989], eta: 0d.0h.34m, loss: 9.21 (8.82), lr: 0.0398
+2026-11-24 at 17:19 | INFO | epoch: [42/50], iter: [901/989], eta: 0d.0h.34m, loss: 9.21 (8.67), lr: 0.0388
+2026-11-24 at 17:20 | INFO | epoch: [43/50], iter: [1/989], eta: 0d.0h.34m, loss: 9.21 (8.76), lr: 0.0380
+2026-11-24 at 17:20 | INFO | epoch: [43/50], iter: [101/989], eta: 0d.0h.33m, loss: 9.21 (8.68), lr: 0.0371
+2026-11-24 at 17:20 | INFO | epoch: [43/50], iter: [201/989], eta: 0d.0h.33m, loss: 9.21 (8.81), lr: 0.0361
+2026-11-24 at 17:21 | INFO | epoch: [43/50], iter: [301/989], eta: 0d.0h.32m, loss: 9.20 (8.74), lr: 0.0352
+2026-11-24 at 17:21 | INFO | epoch: [43/50], iter: [401/989], eta: 0d.0h.32m, loss: 9.20 (8.70), lr: 0.0343
+2026-11-24 at 17:22 | INFO | epoch: [43/50], iter: [501/989], eta: 0d.0h.31m, loss: 9.20 (8.77), lr: 0.0334
+2026-11-24 at 17:22 | INFO | epoch: [43/50], iter: [601/989], eta: 0d.0h.31m, loss: 9.20 (8.69), lr: 0.0326
+2026-11-24 at 17:22 | INFO | epoch: [43/50], iter: [701/989], eta: 0d.0h.31m, loss: 9.20 (8.92), lr: 0.0317
+2026-11-24 at 17:23 | INFO | epoch: [43/50], iter: [801/989], eta: 0d.0h.30m, loss: 9.20 (8.83), lr: 0.0308
+2026-11-24 at 17:23 | INFO | epoch: [43/50], iter: [901/989], eta: 0d.0h.30m, loss: 9.20 (8.76), lr: 0.0300
+2026-11-24 at 17:24 | INFO | epoch: [44/50], iter: [1/989], eta: 0d.0h.29m, loss: 9.20 (8.65), lr: 0.0293
+2026-11-24 at 17:24 | INFO | epoch: [44/50], iter: [101/989], eta: 0d.0h.29m, loss: 9.20 (8.87), lr: 0.0284
+2026-11-24 at 17:25 | INFO | epoch: [44/50], iter: [201/989], eta: 0d.0h.28m, loss: 9.20 (8.79), lr: 0.0276
+2026-11-24 at 17:25 | INFO | epoch: [44/50], iter: [301/989], eta: 0d.0h.28m, loss: 9.19 (8.89), lr: 0.0268
+2026-11-24 at 17:25 | INFO | epoch: [44/50], iter: [401/989], eta: 0d.0h.28m, loss: 9.19 (8.83), lr: 0.0260
+2026-11-24 at 17:26 | INFO | epoch: [44/50], iter: [501/989], eta: 0d.0h.27m, loss: 9.19 (8.82), lr: 0.0253
+2026-11-24 at 17:26 | INFO | epoch: [44/50], iter: [601/989], eta: 0d.0h.27m, loss: 9.19 (8.76), lr: 0.0245
+2026-11-24 at 17:27 | INFO | epoch: [44/50], iter: [701/989], eta: 0d.0h.26m, loss: 9.19 (8.77), lr: 0.0237
+2026-11-24 at 17:27 | INFO | epoch: [44/50], iter: [801/989], eta: 0d.0h.26m, loss: 9.19 (8.75), lr: 0.0230
+2026-11-24 at 17:27 | INFO | epoch: [44/50], iter: [901/989], eta: 0d.0h.25m, loss: 9.19 (8.93), lr: 0.0223
+2026-11-24 at 17:28 | INFO | epoch: [45/50], iter: [1/989], eta: 0d.0h.25m, loss: 9.19 (8.66), lr: 0.0216
+2026-11-24 at 17:29 | INFO | epoch: [45/50], iter: [101/989], eta: 0d.0h.25m, loss: 9.19 (8.75), lr: 0.0209
+2026-11-24 at 17:29 | INFO | epoch: [45/50], iter: [201/989], eta: 0d.0h.24m, loss: 9.19 (8.72), lr: 0.0202
+2026-11-24 at 17:29 | INFO | epoch: [45/50], iter: [301/989], eta: 0d.0h.24m, loss: 9.18 (8.73), lr: 0.0195
+2026-11-24 at 17:30 | INFO | epoch: [45/50], iter: [401/989], eta: 0d.0h.23m, loss: 9.18 (8.64), lr: 0.0188
+2026-11-24 at 17:30 | INFO | epoch: [45/50], iter: [501/989], eta: 0d.0h.23m, loss: 9.18 (8.81), lr: 0.0182
+2026-11-24 at 17:30 | INFO | epoch: [45/50], iter: [601/989], eta: 0d.0h.22m, loss: 9.18 (8.81), lr: 0.0175
+2026-11-24 at 17:31 | INFO | epoch: [45/50], iter: [701/989], eta: 0d.0h.22m, loss: 9.18 (8.58), lr: 0.0169
+2026-11-24 at 17:31 | INFO | epoch: [45/50], iter: [801/989], eta: 0d.0h.22m, loss: 9.18 (8.77), lr: 0.0162
+2026-11-24 at 17:32 | INFO | epoch: [45/50], iter: [901/989], eta: 0d.0h.21m, loss: 9.18 (8.84), lr: 0.0156
+2026-11-24 at 17:32 | INFO | epoch: [46/50], iter: [1/989], eta: 0d.0h.21m, loss: 9.18 (8.84), lr: 0.0151
+2026-11-24 at 17:33 | INFO | epoch: [46/50], iter: [101/989], eta: 0d.0h.20m, loss: 9.18 (8.85), lr: 0.0145
+2026-11-24 at 17:33 | INFO | epoch: [46/50], iter: [201/989], eta: 0d.0h.20m, loss: 9.18 (8.77), lr: 0.0139
+2026-11-24 at 17:34 | INFO | epoch: [46/50], iter: [301/989], eta: 0d.0h.19m, loss: 9.18 (8.81), lr: 0.0133
+2026-11-24 at 17:34 | INFO | epoch: [46/50], iter: [401/989], eta: 0d.0h.19m, loss: 9.17 (8.68), lr: 0.0128
+2026-11-24 at 17:34 | INFO | epoch: [46/50], iter: [501/989], eta: 0d.0h.19m, loss: 9.17 (8.72), lr: 0.0122
+2026-11-24 at 17:35 | INFO | epoch: [46/50], iter: [601/989], eta: 0d.0h.18m, loss: 9.17 (8.73), lr: 0.0117
+2026-11-24 at 17:35 | INFO | epoch: [46/50], iter: [701/989], eta: 0d.0h.18m, loss: 9.17 (8.62), lr: 0.0111
+2026-11-24 at 17:36 | INFO | epoch: [46/50], iter: [801/989], eta: 0d.0h.17m, loss: 9.17 (8.75), lr: 0.0106
+2026-11-24 at 17:36 | INFO | epoch: [46/50], iter: [901/989], eta: 0d.0h.17m, loss: 9.17 (8.71), lr: 0.0101
+2026-11-24 at 17:37 | INFO | epoch: [47/50], iter: [1/989], eta: 0d.0h.17m, loss: 9.17 (8.62), lr: 0.0097
+2026-11-24 at 17:37 | INFO | epoch: [47/50], iter: [101/989], eta: 0d.0h.16m, loss: 9.17 (8.74), lr: 0.0092
+2026-11-24 at 17:37 | INFO | epoch: [47/50], iter: [201/989], eta: 0d.0h.16m, loss: 9.17 (8.83), lr: 0.0087
+2026-11-24 at 17:38 | INFO | epoch: [47/50], iter: [301/989], eta: 0d.0h.15m, loss: 9.17 (8.75), lr: 0.0083
+2026-11-24 at 17:38 | INFO | epoch: [47/50], iter: [401/989], eta: 0d.0h.15m, loss: 9.17 (8.73), lr: 0.0078
+2026-11-24 at 17:39 | INFO | epoch: [47/50], iter: [501/989], eta: 0d.0h.14m, loss: 9.16 (8.74), lr: 0.0074
+2026-11-24 at 17:39 | INFO | epoch: [47/50], iter: [601/989], eta: 0d.0h.14m, loss: 9.16 (8.81), lr: 0.0070
+2026-11-24 at 17:39 | INFO | epoch: [47/50], iter: [701/989], eta: 0d.0h.13m, loss: 9.16 (8.80), lr: 0.0066
+2026-11-24 at 17:40 | INFO | epoch: [47/50], iter: [801/989], eta: 0d.0h.13m, loss: 9.16 (8.70), lr: 0.0062
+2026-11-24 at 17:40 | INFO | epoch: [47/50], iter: [901/989], eta: 0d.0h.13m, loss: 9.16 (8.72), lr: 0.0058
+2026-11-24 at 17:41 | INFO | epoch: [48/50], iter: [1/989], eta: 0d.0h.12m, loss: 9.16 (8.60), lr: 0.0055
+2026-11-24 at 17:41 | INFO | epoch: [48/50], iter: [101/989], eta: 0d.0h.12m, loss: 9.16 (8.67), lr: 0.0051
+2026-11-24 at 17:42 | INFO | epoch: [48/50], iter: [201/989], eta: 0d.0h.11m, loss: 9.16 (8.69), lr: 0.0048
+2026-11-24 at 17:42 | INFO | epoch: [48/50], iter: [301/989], eta: 0d.0h.11m, loss: 9.16 (8.69), lr: 0.0044
+2026-11-24 at 17:43 | INFO | epoch: [48/50], iter: [401/989], eta: 0d.0h.11m, loss: 9.16 (8.71), lr: 0.0041
+2026-11-24 at 17:43 | INFO | epoch: [48/50], iter: [501/989], eta: 0d.0h.10m, loss: 9.16 (8.68), lr: 0.0038
+2026-11-24 at 17:43 | INFO | epoch: [48/50], iter: [601/989], eta: 0d.0h.10m, loss: 9.15 (8.78), lr: 0.0035
+2026-11-24 at 17:44 | INFO | epoch: [48/50], iter: [701/989], eta: 0d.0h.9m, loss: 9.15 (8.81), lr: 0.0032
+2026-11-24 at 17:44 | INFO | epoch: [48/50], iter: [801/989], eta: 0d.0h.9m, loss: 9.15 (8.81), lr: 0.0029
+2026-11-24 at 17:44 | INFO | epoch: [48/50], iter: [901/989], eta: 0d.0h.8m, loss: 9.15 (8.73), lr: 0.0027
+2026-11-24 at 17:45 | INFO | epoch: [49/50], iter: [1/989], eta: 0d.0h.8m, loss: 9.15 (8.92), lr: 0.0024
+2026-11-24 at 17:46 | INFO | epoch: [49/50], iter: [101/989], eta: 0d.0h.8m, loss: 9.15 (8.81), lr: 0.0022
+2026-11-24 at 17:46 | INFO | epoch: [49/50], iter: [201/989], eta: 0d.0h.7m, loss: 9.15 (8.80), lr: 0.0020
+2026-11-24 at 17:46 | INFO | epoch: [49/50], iter: [301/989], eta: 0d.0h.7m, loss: 9.15 (8.65), lr: 0.0018
+2026-11-24 at 17:47 | INFO | epoch: [49/50], iter: [401/989], eta: 0d.0h.6m, loss: 9.15 (8.70), lr: 0.0015
+2026-11-24 at 17:47 | INFO | epoch: [49/50], iter: [501/989], eta: 0d.0h.6m, loss: 9.15 (8.71), lr: 0.0014
+2026-11-24 at 17:48 | INFO | epoch: [49/50], iter: [601/989], eta: 0d.0h.5m, loss: 9.15 (8.80), lr: 0.0012
+2026-11-24 at 17:48 | INFO | epoch: [49/50], iter: [701/989], eta: 0d.0h.5m, loss: 9.15 (8.76), lr: 0.0010
+2026-11-24 at 17:48 | INFO | epoch: [49/50], iter: [801/989], eta: 0d.0h.5m, loss: 9.15 (8.62), lr: 0.0009
+2026-11-24 at 17:49 | INFO | epoch: [49/50], iter: [901/989], eta: 0d.0h.4m, loss: 9.14 (8.78), lr: 0.0007
+2026-11-24 at 17:49 | INFO | epoch: [50/50], iter: [1/989], eta: 0d.0h.4m, loss: 9.14 (8.74), lr: 0.0006
+2026-11-24 at 17:50 | INFO | epoch: [50/50], iter: [101/989], eta: 0d.0h.3m, loss: 9.14 (8.74), lr: 0.0005
+2026-11-24 at 17:50 | INFO | epoch: [50/50], iter: [201/989], eta: 0d.0h.3m, loss: 9.14 (8.78), lr: 0.0004
+2026-11-24 at 17:51 | INFO | epoch: [50/50], iter: [301/989], eta: 0d.0h.2m, loss: 9.14 (8.89), lr: 0.0003
+2026-11-24 at 17:51 | INFO | epoch: [50/50], iter: [401/989], eta: 0d.0h.2m, loss: 9.14 (8.74), lr: 0.0002
+2026-11-24 at 17:51 | INFO | epoch: [50/50], iter: [501/989], eta: 0d.0h.2m, loss: 9.14 (8.69), lr: 0.0001
+2026-11-24 at 17:52 | INFO | epoch: [50/50], iter: [601/989], eta: 0d.0h.1m, loss: 9.14 (8.66), lr: 0.0001
+2026-11-24 at 17:52 | INFO | epoch: [50/50], iter: [701/989], eta: 0d.0h.1m, loss: 9.14 (8.84), lr: 0.0001
+2026-11-24 at 17:53 | INFO | epoch: [50/50], iter: [801/989], eta: 0d.0h.0m, loss: 9.14 (8.78), lr: 0.0000
+2026-11-24 at 17:53 | INFO | epoch: [50/50], iter: [901/989], eta: 0d.0h.0m, loss: 9.14 (8.75), lr: 0.0000
+2026-11-24 at 17:53 | INFO | Training is done.

@@ -1,0 +1,792 @@
+[32m2026-11-24 14:19:19.695 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m181[0m - [1mData is ready.[0m
+[32m2026-11-24 14:19:20.627 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m196[0m - [1mPCD(
+  (student): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(512, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (4): Conv2d(256, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (5): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (6): ReLU(inplace=True)
+      (7): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+    (2): MHSA2d(
+      heads=8, head_dim=64, residual=False, pos_enc=None
+      (qkv): Conv2d(256, 1536, kernel_size=(1, 1), stride=(1, 1))
+      (proj): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+  (teacher): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+      (layer1): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (3): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (4): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (5): Bottleneck(
+          (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): Bottleneck(
+          (conv1): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (downsample): Sequential(
+            (0): Conv2d(1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+        (2): Bottleneck(
+          (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+        )
+      )
+    )
+    (1): Sequential(
+      (0): Conv2d(2048, 4096, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(4096, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): SpatialReLU()
+      (3): Conv2d(4096, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    )
+  )
+)[0m
+[32m2026-11-24 14:19:20.630 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m197[0m - [1mModel is ready.[0m
+[32m2026-11-24 14:19:20.670 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m236[0m - [1mamp: True (bf16)[0m
+[32m2026-11-24 14:19:20.671 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m252[0m - [1mOptimizer is ready.[0m
+[32m2026-11-24 14:19:20.671 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m279[0m - [1mStart training.[0m
+Use GPU: 0 for training
+<All keys matched successfully>
+<All keys matched successfully>
+[32m2026-11-24 14:19:42.945 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [1/50], iter: [1/989], eta: 12d.17h.56m, loss: 11.13 (11.13), lr: 0.0000[0m
+[32m2026-11-24 14:20:06.604 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [1/50], iter: [101/989], eta: 0d.6h.14m, loss: 10.84 (10.76), lr: 0.0101[0m
+[32m2026-11-24 14:20:30.700 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [1/50], iter: [201/989], eta: 0d.4h.45m, loss: 10.82 (10.80), lr: 0.0202[0m
+[32m2026-11-24 14:20:54.675 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [1/50], iter: [301/989], eta: 0d.4h.15m, loss: 10.82 (10.76), lr: 0.0303[0m
+[32m2026-11-24 14:21:18.459 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [1/50], iter: [401/989], eta: 0d.4h.0m, loss: 10.79 (10.66), lr: 0.0404[0m
+[32m2026-11-24 14:21:42.373 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [1/50], iter: [501/989], eta: 0d.3h.50m, loss: 10.75 (10.44), lr: 0.0506[0m
+[32m2026-11-24 14:22:06.482 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [1/50], iter: [601/989], eta: 0d.3h.44m, loss: 10.69 (10.40), lr: 0.0607[0m
+[32m2026-11-24 14:22:30.435 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [1/50], iter: [701/989], eta: 0d.3h.39m, loss: 10.64 (10.39), lr: 0.0708[0m
+[32m2026-11-24 14:22:54.373 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [1/50], iter: [801/989], eta: 0d.3h.36m, loss: 10.61 (10.36), lr: 0.0809[0m
+[32m2026-11-24 14:23:18.450 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [1/50], iter: [901/989], eta: 0d.3h.33m, loss: 10.59 (10.34), lr: 0.0910[0m
+[32m2026-11-24 14:24:01.093 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [2/50], iter: [1/989], eta: 0d.3h.47m, loss: 10.57 (10.35), lr: 0.1000[0m
+[32m2026-11-24 14:24:25.286 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [2/50], iter: [101/989], eta: 0d.3h.43m, loss: 10.55 (10.34), lr: 0.1101[0m
+[32m2026-11-24 14:24:48.969 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [2/50], iter: [201/989], eta: 0d.3h.40m, loss: 10.53 (10.32), lr: 0.1202[0m
+[32m2026-11-24 14:25:12.660 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [2/50], iter: [301/989], eta: 0d.3h.37m, loss: 10.51 (10.32), lr: 0.1303[0m
+[32m2026-11-24 14:25:36.611 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [2/50], iter: [401/989], eta: 0d.3h.35m, loss: 10.50 (10.32), lr: 0.1404[0m
+[32m2026-11-24 14:26:00.207 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [2/50], iter: [501/989], eta: 0d.3h.33m, loss: 10.48 (10.24), lr: 0.1506[0m
+[32m2026-11-24 14:26:23.928 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [2/50], iter: [601/989], eta: 0d.3h.31m, loss: 10.47 (10.30), lr: 0.1607[0m
+[32m2026-11-24 14:26:47.696 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [2/50], iter: [701/989], eta: 0d.3h.29m, loss: 10.46 (10.26), lr: 0.1708[0m
+[32m2026-11-24 14:27:11.307 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [2/50], iter: [801/989], eta: 0d.3h.28m, loss: 10.45 (10.24), lr: 0.1809[0m
+[32m2026-11-24 14:27:35.069 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [2/50], iter: [901/989], eta: 0d.3h.26m, loss: 10.44 (10.23), lr: 0.1910[0m
+[32m2026-11-24 14:28:18.091 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [3/50], iter: [1/989], eta: 0d.3h.33m, loss: 10.43 (10.25), lr: 0.2000[0m
+[32m2026-11-24 14:28:42.567 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [3/50], iter: [101/989], eta: 0d.3h.31m, loss: 10.42 (10.27), lr: 0.2101[0m
+[32m2026-11-24 14:29:06.329 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [3/50], iter: [201/989], eta: 0d.3h.30m, loss: 10.41 (10.20), lr: 0.2202[0m
+[32m2026-11-24 14:29:30.073 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [3/50], iter: [301/989], eta: 0d.3h.28m, loss: 10.40 (10.21), lr: 0.2303[0m
+[32m2026-11-24 14:29:53.514 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [3/50], iter: [401/989], eta: 0d.3h.27m, loss: 10.39 (10.18), lr: 0.2404[0m
+[32m2026-11-24 14:30:17.172 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [3/50], iter: [501/989], eta: 0d.3h.25m, loss: 10.38 (10.17), lr: 0.2506[0m
+[32m2026-11-24 14:30:40.697 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [3/50], iter: [601/989], eta: 0d.3h.24m, loss: 10.37 (10.18), lr: 0.2607[0m
+[32m2026-11-24 14:31:04.282 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [3/50], iter: [701/989], eta: 0d.3h.23m, loss: 10.36 (10.14), lr: 0.2708[0m
+[32m2026-11-24 14:31:27.890 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [3/50], iter: [801/989], eta: 0d.3h.22m, loss: 10.36 (10.10), lr: 0.2809[0m
+[32m2026-11-24 14:31:51.390 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [3/50], iter: [901/989], eta: 0d.3h.21m, loss: 10.35 (10.10), lr: 0.2910[0m
+[32m2026-11-24 14:32:34.250 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [4/50], iter: [1/989], eta: 0d.3h.25m, loss: 10.34 (10.10), lr: 0.3000[0m
+[32m2026-11-24 14:32:58.155 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [4/50], iter: [101/989], eta: 0d.3h.24m, loss: 10.33 (10.15), lr: 0.3101[0m
+[32m2026-11-24 14:33:21.725 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [4/50], iter: [201/989], eta: 0d.3h.23m, loss: 10.33 (10.07), lr: 0.3202[0m
+[32m2026-11-24 14:33:45.305 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [4/50], iter: [301/989], eta: 0d.3h.21m, loss: 10.32 (10.08), lr: 0.3303[0m
+[32m2026-11-24 14:34:08.844 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [4/50], iter: [401/989], eta: 0d.3h.20m, loss: 10.31 (9.99), lr: 0.3404[0m
+[32m2026-11-24 14:34:32.371 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [4/50], iter: [501/989], eta: 0d.3h.19m, loss: 10.30 (10.06), lr: 0.3506[0m
+[32m2026-11-24 14:34:55.517 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [4/50], iter: [601/989], eta: 0d.3h.18m, loss: 10.30 (10.10), lr: 0.3607[0m
+[32m2026-11-24 14:35:19.201 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [4/50], iter: [701/989], eta: 0d.3h.17m, loss: 10.29 (10.03), lr: 0.3708[0m
+[32m2026-11-24 14:35:42.762 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [4/50], iter: [801/989], eta: 0d.3h.16m, loss: 10.28 (10.04), lr: 0.3809[0m
+[32m2026-11-24 14:36:06.281 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [4/50], iter: [901/989], eta: 0d.3h.16m, loss: 10.28 (9.98), lr: 0.3910[0m
+[32m2026-11-24 14:36:49.757 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [5/50], iter: [1/989], eta: 0d.3h.19m, loss: 10.27 (9.97), lr: 0.4000[0m
+[32m2026-11-24 14:37:13.430 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [5/50], iter: [101/989], eta: 0d.3h.18m, loss: 10.26 (9.99), lr: 0.4101[0m
+[32m2026-11-24 14:37:37.076 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [5/50], iter: [201/989], eta: 0d.3h.17m, loss: 10.26 (9.93), lr: 0.4202[0m
+[32m2026-11-24 14:38:00.710 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [5/50], iter: [301/989], eta: 0d.3h.16m, loss: 10.25 (9.91), lr: 0.4303[0m
+[32m2026-11-24 14:38:24.210 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [5/50], iter: [401/989], eta: 0d.3h.15m, loss: 10.24 (9.94), lr: 0.4404[0m
+[32m2026-11-24 14:38:47.749 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [5/50], iter: [501/989], eta: 0d.3h.14m, loss: 10.24 (9.98), lr: 0.4506[0m
+[32m2026-11-24 14:39:11.103 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [5/50], iter: [601/989], eta: 0d.3h.13m, loss: 10.23 (9.93), lr: 0.4607[0m
+[32m2026-11-24 14:39:34.411 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [5/50], iter: [701/989], eta: 0d.3h.12m, loss: 10.22 (9.94), lr: 0.4708[0m
+[32m2026-11-24 14:39:58.106 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [5/50], iter: [801/989], eta: 0d.3h.12m, loss: 10.22 (9.87), lr: 0.4809[0m
+[32m2026-11-24 14:40:21.499 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [5/50], iter: [901/989], eta: 0d.3h.11m, loss: 10.21 (9.96), lr: 0.4910[0m
+[32m2026-11-24 14:41:04.130 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [6/50], iter: [1/989], eta: 0d.3h.13m, loss: 10.20 (9.81), lr: 0.5000[0m
+[32m2026-11-24 14:41:28.475 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [6/50], iter: [101/989], eta: 0d.3h.12m, loss: 10.20 (9.81), lr: 0.5000[0m
+[32m2026-11-24 14:41:52.163 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [6/50], iter: [201/989], eta: 0d.3h.12m, loss: 10.19 (9.83), lr: 0.5000[0m
+[32m2026-11-24 14:42:16.122 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [6/50], iter: [301/989], eta: 0d.3h.11m, loss: 10.18 (9.78), lr: 0.4999[0m
+[32m2026-11-24 14:42:40.384 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [6/50], iter: [401/989], eta: 0d.3h.10m, loss: 10.18 (9.97), lr: 0.4999[0m
+[32m2026-11-24 14:43:04.737 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [6/50], iter: [501/989], eta: 0d.3h.10m, loss: 10.17 (9.88), lr: 0.4998[0m
+[32m2026-11-24 14:43:28.625 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [6/50], iter: [601/989], eta: 0d.3h.9m, loss: 10.16 (9.82), lr: 0.4998[0m
+[32m2026-11-24 14:43:52.738 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [6/50], iter: [701/989], eta: 0d.3h.8m, loss: 10.16 (9.82), lr: 0.4997[0m
+[32m2026-11-24 14:44:16.735 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [6/50], iter: [801/989], eta: 0d.3h.8m, loss: 10.15 (9.72), lr: 0.4996[0m
+[32m2026-11-24 14:44:40.527 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [6/50], iter: [901/989], eta: 0d.3h.7m, loss: 10.14 (9.83), lr: 0.4995[0m
+[32m2026-11-24 14:45:23.230 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [7/50], iter: [1/989], eta: 0d.3h.9m, loss: 10.14 (9.85), lr: 0.4994[0m
+[32m2026-11-24 14:45:47.502 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [7/50], iter: [101/989], eta: 0d.3h.8m, loss: 10.13 (9.79), lr: 0.4993[0m
+[32m2026-11-24 14:46:11.230 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [7/50], iter: [201/989], eta: 0d.3h.7m, loss: 10.12 (9.74), lr: 0.4991[0m
+[32m2026-11-24 14:46:35.536 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [7/50], iter: [301/989], eta: 0d.3h.7m, loss: 10.12 (9.69), lr: 0.4990[0m
+[32m2026-11-24 14:46:59.437 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [7/50], iter: [401/989], eta: 0d.3h.6m, loss: 10.11 (9.63), lr: 0.4988[0m
+[32m2026-11-24 14:47:23.017 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [7/50], iter: [501/989], eta: 0d.3h.5m, loss: 10.10 (9.68), lr: 0.4986[0m
+[32m2026-11-24 14:47:46.935 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [7/50], iter: [601/989], eta: 0d.3h.5m, loss: 10.10 (9.61), lr: 0.4984[0m
+[32m2026-11-24 14:48:10.706 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [7/50], iter: [701/989], eta: 0d.3h.4m, loss: 10.09 (9.58), lr: 0.4982[0m
+[32m2026-11-24 14:48:34.483 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [7/50], iter: [801/989], eta: 0d.3h.3m, loss: 10.09 (9.60), lr: 0.4980[0m
+[32m2026-11-24 14:48:58.533 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [7/50], iter: [901/989], eta: 0d.3h.3m, loss: 10.08 (9.54), lr: 0.4978[0m
+[32m2026-11-24 14:49:41.697 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [8/50], iter: [1/989], eta: 0d.3h.4m, loss: 10.07 (9.64), lr: 0.4976[0m
+[32m2026-11-24 14:50:06.451 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [8/50], iter: [101/989], eta: 0d.3h.4m, loss: 10.07 (9.47), lr: 0.4973[0m
+[32m2026-11-24 14:50:30.605 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [8/50], iter: [201/989], eta: 0d.3h.3m, loss: 10.06 (9.58), lr: 0.4971[0m
+[32m2026-11-24 14:50:54.409 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [8/50], iter: [301/989], eta: 0d.3h.2m, loss: 10.05 (9.62), lr: 0.4968[0m
+[32m2026-11-24 14:51:18.234 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [8/50], iter: [401/989], eta: 0d.3h.2m, loss: 10.05 (9.54), lr: 0.4965[0m
+[32m2026-11-24 14:51:42.191 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [8/50], iter: [501/989], eta: 0d.3h.1m, loss: 10.04 (9.61), lr: 0.4962[0m
+[32m2026-11-24 14:52:06.367 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [8/50], iter: [601/989], eta: 0d.3h.0m, loss: 10.04 (9.49), lr: 0.4959[0m
+[32m2026-11-24 14:52:30.438 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [8/50], iter: [701/989], eta: 0d.3h.0m, loss: 10.03 (9.52), lr: 0.4955[0m
+[32m2026-11-24 14:52:54.411 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [8/50], iter: [801/989], eta: 0d.2h.59m, loss: 10.02 (9.59), lr: 0.4952[0m
+[32m2026-11-24 14:53:18.519 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [8/50], iter: [901/989], eta: 0d.2h.59m, loss: 10.02 (9.52), lr: 0.4949[0m
+[32m2026-11-24 14:54:00.745 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [9/50], iter: [1/989], eta: 0d.3h.0m, loss: 10.01 (9.50), lr: 0.4945[0m
+[32m2026-11-24 14:54:25.402 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [9/50], iter: [101/989], eta: 0d.2h.59m, loss: 10.01 (9.50), lr: 0.4942[0m
+[32m2026-11-24 14:54:49.474 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [9/50], iter: [201/989], eta: 0d.2h.59m, loss: 10.00 (9.49), lr: 0.4938[0m
+[32m2026-11-24 14:55:13.539 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [9/50], iter: [301/989], eta: 0d.2h.58m, loss: 10.00 (9.46), lr: 0.4934[0m
+[32m2026-11-24 14:55:37.939 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [9/50], iter: [401/989], eta: 0d.2h.57m, loss: 9.99 (9.55), lr: 0.4930[0m
+[32m2026-11-24 14:56:01.977 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [9/50], iter: [501/989], eta: 0d.2h.57m, loss: 9.98 (9.41), lr: 0.4926[0m
+[32m2026-11-24 14:56:26.539 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [9/50], iter: [601/989], eta: 0d.2h.56m, loss: 9.98 (9.52), lr: 0.4921[0m
+[32m2026-11-24 14:56:50.793 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [9/50], iter: [701/989], eta: 0d.2h.56m, loss: 9.97 (9.50), lr: 0.4917[0m
+[32m2026-11-24 14:57:14.964 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [9/50], iter: [801/989], eta: 0d.2h.55m, loss: 9.97 (9.43), lr: 0.4912[0m
+[32m2026-11-24 14:57:39.047 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [9/50], iter: [901/989], eta: 0d.2h.55m, loss: 9.96 (9.40), lr: 0.4907[0m
+[32m2026-11-24 14:58:22.576 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [10/50], iter: [1/989], eta: 0d.2h.56m, loss: 9.96 (9.55), lr: 0.4903[0m
+[32m2026-11-24 14:58:47.574 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [10/50], iter: [101/989], eta: 0d.2h.55m, loss: 9.95 (9.50), lr: 0.4898[0m
+[32m2026-11-24 14:59:11.715 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [10/50], iter: [201/989], eta: 0d.2h.54m, loss: 9.95 (9.51), lr: 0.4893[0m
+[32m2026-11-24 14:59:35.787 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [10/50], iter: [301/989], eta: 0d.2h.54m, loss: 9.94 (9.51), lr: 0.4888[0m
+[32m2026-11-24 14:59:59.856 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [10/50], iter: [401/989], eta: 0d.2h.53m, loss: 9.94 (9.51), lr: 0.4883[0m
+[32m2026-11-24 15:00:23.624 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [10/50], iter: [501/989], eta: 0d.2h.53m, loss: 9.93 (9.45), lr: 0.4877[0m
+[32m2026-11-24 15:00:47.534 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [10/50], iter: [601/989], eta: 0d.2h.52m, loss: 9.93 (9.35), lr: 0.4872[0m
+[32m2026-11-24 15:01:11.510 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [10/50], iter: [701/989], eta: 0d.2h.52m, loss: 9.92 (9.49), lr: 0.4866[0m
+[32m2026-11-24 15:01:35.516 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [10/50], iter: [801/989], eta: 0d.2h.51m, loss: 9.92 (9.39), lr: 0.4860[0m
+[32m2026-11-24 15:01:59.945 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [10/50], iter: [901/989], eta: 0d.2h.51m, loss: 9.91 (9.41), lr: 0.4855[0m
+[32m2026-11-24 15:02:43.056 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [11/50], iter: [1/989], eta: 0d.2h.51m, loss: 9.91 (9.44), lr: 0.4849[0m
+[32m2026-11-24 15:03:07.855 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [11/50], iter: [101/989], eta: 0d.2h.51m, loss: 9.90 (9.38), lr: 0.4843[0m
+[32m2026-11-24 15:03:31.492 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [11/50], iter: [201/989], eta: 0d.2h.50m, loss: 9.90 (9.42), lr: 0.4837[0m
+[32m2026-11-24 15:03:55.404 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [11/50], iter: [301/989], eta: 0d.2h.50m, loss: 9.89 (9.35), lr: 0.4831[0m
+[32m2026-11-24 15:04:19.492 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [11/50], iter: [401/989], eta: 0d.2h.49m, loss: 9.89 (9.38), lr: 0.4824[0m
+[32m2026-11-24 15:04:43.379 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [11/50], iter: [501/989], eta: 0d.2h.49m, loss: 9.88 (9.29), lr: 0.4818[0m
+[32m2026-11-24 15:05:08.134 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [11/50], iter: [601/989], eta: 0d.2h.48m, loss: 9.88 (9.46), lr: 0.4811[0m
+[32m2026-11-24 15:05:32.689 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [11/50], iter: [701/989], eta: 0d.2h.47m, loss: 9.87 (9.42), lr: 0.4804[0m
+[32m2026-11-24 15:05:56.704 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [11/50], iter: [801/989], eta: 0d.2h.47m, loss: 9.87 (9.39), lr: 0.4797[0m
+[32m2026-11-24 15:06:20.564 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [11/50], iter: [901/989], eta: 0d.2h.46m, loss: 9.86 (9.42), lr: 0.4790[0m
+[32m2026-11-24 15:07:04.075 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [12/50], iter: [1/989], eta: 0d.2h.47m, loss: 9.86 (9.47), lr: 0.4784[0m
+[32m2026-11-24 15:07:28.620 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [12/50], iter: [101/989], eta: 0d.2h.47m, loss: 9.85 (9.32), lr: 0.4777[0m
+[32m2026-11-24 15:07:52.487 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [12/50], iter: [201/989], eta: 0d.2h.46m, loss: 9.85 (9.41), lr: 0.4769[0m
+[32m2026-11-24 15:08:16.225 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [12/50], iter: [301/989], eta: 0d.2h.45m, loss: 9.84 (9.29), lr: 0.4762[0m
+[32m2026-11-24 15:08:40.437 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [12/50], iter: [401/989], eta: 0d.2h.45m, loss: 9.84 (9.48), lr: 0.4754[0m
+[32m2026-11-24 15:09:04.889 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [12/50], iter: [501/989], eta: 0d.2h.44m, loss: 9.84 (9.25), lr: 0.4747[0m
+[32m2026-11-24 15:09:28.806 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [12/50], iter: [601/989], eta: 0d.2h.44m, loss: 9.83 (9.37), lr: 0.4739[0m
+[32m2026-11-24 15:09:52.865 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [12/50], iter: [701/989], eta: 0d.2h.43m, loss: 9.83 (9.27), lr: 0.4731[0m
+[32m2026-11-24 15:10:17.085 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [12/50], iter: [801/989], eta: 0d.2h.43m, loss: 9.82 (9.33), lr: 0.4723[0m
+[32m2026-11-24 15:10:41.192 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [12/50], iter: [901/989], eta: 0d.2h.42m, loss: 9.82 (9.42), lr: 0.4715[0m
+[32m2026-11-24 15:11:23.981 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [13/50], iter: [1/989], eta: 0d.2h.43m, loss: 9.81 (9.30), lr: 0.4707[0m
+[32m2026-11-24 15:11:48.626 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [13/50], iter: [101/989], eta: 0d.2h.42m, loss: 9.81 (9.25), lr: 0.4699[0m
+[32m2026-11-24 15:12:12.818 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [13/50], iter: [201/989], eta: 0d.2h.42m, loss: 9.81 (9.29), lr: 0.4691[0m
+[32m2026-11-24 15:12:36.917 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [13/50], iter: [301/989], eta: 0d.2h.41m, loss: 9.80 (9.33), lr: 0.4682[0m
+[32m2026-11-24 15:13:00.708 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [13/50], iter: [401/989], eta: 0d.2h.41m, loss: 9.80 (9.19), lr: 0.4673[0m
+[32m2026-11-24 15:13:24.979 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [13/50], iter: [501/989], eta: 0d.2h.40m, loss: 9.79 (9.31), lr: 0.4665[0m
+[32m2026-11-24 15:13:49.039 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [13/50], iter: [601/989], eta: 0d.2h.40m, loss: 9.79 (9.33), lr: 0.4656[0m
+[32m2026-11-24 15:14:13.034 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [13/50], iter: [701/989], eta: 0d.2h.39m, loss: 9.79 (9.28), lr: 0.4647[0m
+[32m2026-11-24 15:14:37.185 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [13/50], iter: [801/989], eta: 0d.2h.39m, loss: 9.78 (9.19), lr: 0.4638[0m
+[32m2026-11-24 15:15:01.264 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [13/50], iter: [901/989], eta: 0d.2h.38m, loss: 9.78 (9.36), lr: 0.4628[0m
+[32m2026-11-24 15:15:43.975 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [14/50], iter: [1/989], eta: 0d.2h.38m, loss: 9.77 (9.21), lr: 0.4620[0m
+[32m2026-11-24 15:16:08.316 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [14/50], iter: [101/989], eta: 0d.2h.38m, loss: 9.77 (9.31), lr: 0.4611[0m
+[32m2026-11-24 15:16:32.613 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [14/50], iter: [201/989], eta: 0d.2h.37m, loss: 9.77 (9.23), lr: 0.4601[0m
+[32m2026-11-24 15:16:58.296 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [14/50], iter: [301/989], eta: 0d.2h.37m, loss: 9.76 (9.23), lr: 0.4592[0m
+[32m2026-11-24 15:17:22.281 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [14/50], iter: [401/989], eta: 0d.2h.36m, loss: 9.76 (9.33), lr: 0.4582[0m
+[32m2026-11-24 15:17:45.863 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [14/50], iter: [501/989], eta: 0d.2h.36m, loss: 9.75 (9.22), lr: 0.4572[0m
+[32m2026-11-24 15:18:09.731 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [14/50], iter: [601/989], eta: 0d.2h.35m, loss: 9.75 (9.28), lr: 0.4562[0m
+[32m2026-11-24 15:18:33.661 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [14/50], iter: [701/989], eta: 0d.2h.35m, loss: 9.75 (9.32), lr: 0.4552[0m
+[32m2026-11-24 15:18:57.404 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [14/50], iter: [801/989], eta: 0d.2h.34m, loss: 9.74 (9.23), lr: 0.4542[0m
+[32m2026-11-24 15:19:20.957 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [14/50], iter: [901/989], eta: 0d.2h.34m, loss: 9.74 (9.28), lr: 0.4532[0m
+[32m2026-11-24 15:20:02.911 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [15/50], iter: [1/989], eta: 0d.2h.34m, loss: 9.74 (9.18), lr: 0.4523[0m
+[32m2026-11-24 15:20:27.097 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [15/50], iter: [101/989], eta: 0d.2h.34m, loss: 9.73 (9.18), lr: 0.4512[0m
+[32m2026-11-24 15:20:50.643 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [15/50], iter: [201/989], eta: 0d.2h.33m, loss: 9.73 (9.18), lr: 0.4502[0m
+[32m2026-11-24 15:21:14.218 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [15/50], iter: [301/989], eta: 0d.2h.32m, loss: 9.73 (9.21), lr: 0.4491[0m
+[32m2026-11-24 15:21:37.832 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [15/50], iter: [401/989], eta: 0d.2h.32m, loss: 9.72 (9.08), lr: 0.4480[0m
+[32m2026-11-24 15:22:01.287 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [15/50], iter: [501/989], eta: 0d.2h.31m, loss: 9.72 (9.23), lr: 0.4469[0m
+[32m2026-11-24 15:22:24.610 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [15/50], iter: [601/989], eta: 0d.2h.31m, loss: 9.72 (9.23), lr: 0.4459[0m
+[32m2026-11-24 15:22:48.138 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [15/50], iter: [701/989], eta: 0d.2h.30m, loss: 9.71 (9.23), lr: 0.4447[0m
+[32m2026-11-24 15:23:11.824 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [15/50], iter: [801/989], eta: 0d.2h.30m, loss: 9.71 (9.22), lr: 0.4436[0m
+[32m2026-11-24 15:23:35.259 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [15/50], iter: [901/989], eta: 0d.2h.29m, loss: 9.71 (9.17), lr: 0.4425[0m
+[32m2026-11-24 15:24:16.734 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [16/50], iter: [1/989], eta: 0d.2h.30m, loss: 9.70 (9.21), lr: 0.4415[0m
+[32m2026-11-24 15:24:40.384 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [16/50], iter: [101/989], eta: 0d.2h.29m, loss: 9.70 (9.16), lr: 0.4404[0m
+[32m2026-11-24 15:25:03.701 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [16/50], iter: [201/989], eta: 0d.2h.28m, loss: 9.70 (9.18), lr: 0.4392[0m
+[32m2026-11-24 15:25:27.366 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [16/50], iter: [301/989], eta: 0d.2h.28m, loss: 9.69 (9.28), lr: 0.4381[0m
+[32m2026-11-24 15:25:51.107 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [16/50], iter: [401/989], eta: 0d.2h.27m, loss: 9.69 (9.25), lr: 0.4369[0m
+[32m2026-11-24 15:26:14.807 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [16/50], iter: [501/989], eta: 0d.2h.27m, loss: 9.69 (9.30), lr: 0.4357[0m
+[32m2026-11-24 15:26:38.583 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [16/50], iter: [601/989], eta: 0d.2h.26m, loss: 9.68 (9.18), lr: 0.4345[0m
+[32m2026-11-24 15:27:02.410 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [16/50], iter: [701/989], eta: 0d.2h.26m, loss: 9.68 (9.19), lr: 0.4333[0m
+[32m2026-11-24 15:27:26.325 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [16/50], iter: [801/989], eta: 0d.2h.25m, loss: 9.68 (9.25), lr: 0.4321[0m
+[32m2026-11-24 15:27:50.263 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [16/50], iter: [901/989], eta: 0d.2h.25m, loss: 9.67 (9.19), lr: 0.4309[0m
+[32m2026-11-24 15:28:33.129 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [17/50], iter: [1/989], eta: 0d.2h.25m, loss: 9.67 (9.22), lr: 0.4298[0m
+[32m2026-11-24 15:28:56.937 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [17/50], iter: [101/989], eta: 0d.2h.25m, loss: 9.67 (9.13), lr: 0.4286[0m
+[32m2026-11-24 15:29:20.585 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [17/50], iter: [201/989], eta: 0d.2h.24m, loss: 9.66 (9.10), lr: 0.4274[0m
+[32m2026-11-24 15:29:44.257 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [17/50], iter: [301/989], eta: 0d.2h.24m, loss: 9.66 (9.13), lr: 0.4261[0m
+[32m2026-11-24 15:30:08.086 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [17/50], iter: [401/989], eta: 0d.2h.23m, loss: 9.66 (9.11), lr: 0.4249[0m
+[32m2026-11-24 15:30:31.895 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [17/50], iter: [501/989], eta: 0d.2h.23m, loss: 9.65 (9.16), lr: 0.4236[0m
+[32m2026-11-24 15:30:55.708 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [17/50], iter: [601/989], eta: 0d.2h.22m, loss: 9.65 (9.29), lr: 0.4223[0m
+[32m2026-11-24 15:31:19.400 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [17/50], iter: [701/989], eta: 0d.2h.22m, loss: 9.65 (9.10), lr: 0.4210[0m
+[32m2026-11-24 15:31:42.859 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [17/50], iter: [801/989], eta: 0d.2h.21m, loss: 9.65 (9.08), lr: 0.4197[0m
+[32m2026-11-24 15:32:06.820 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [17/50], iter: [901/989], eta: 0d.2h.21m, loss: 9.64 (9.14), lr: 0.4184[0m
+[32m2026-11-24 15:32:48.376 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [18/50], iter: [1/989], eta: 0d.2h.21m, loss: 9.64 (9.07), lr: 0.4173[0m
+[32m2026-11-24 15:33:12.363 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [18/50], iter: [101/989], eta: 0d.2h.20m, loss: 9.64 (9.05), lr: 0.4160[0m
+[32m2026-11-24 15:33:35.705 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [18/50], iter: [201/989], eta: 0d.2h.20m, loss: 9.63 (9.19), lr: 0.4146[0m
+[32m2026-11-24 15:33:59.180 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [18/50], iter: [301/989], eta: 0d.2h.19m, loss: 9.63 (9.06), lr: 0.4133[0m
+[32m2026-11-24 15:34:22.528 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [18/50], iter: [401/989], eta: 0d.2h.19m, loss: 9.63 (9.15), lr: 0.4120[0m
+[32m2026-11-24 15:34:46.074 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [18/50], iter: [501/989], eta: 0d.2h.18m, loss: 9.62 (9.17), lr: 0.4106[0m
+[32m2026-11-24 15:35:09.928 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [18/50], iter: [601/989], eta: 0d.2h.18m, loss: 9.62 (9.21), lr: 0.4093[0m
+[32m2026-11-24 15:35:33.571 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [18/50], iter: [701/989], eta: 0d.2h.17m, loss: 9.62 (9.01), lr: 0.4079[0m
+[32m2026-11-24 15:35:57.331 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [18/50], iter: [801/989], eta: 0d.2h.17m, loss: 9.62 (9.08), lr: 0.4065[0m
+[32m2026-11-24 15:36:20.915 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [18/50], iter: [901/989], eta: 0d.2h.16m, loss: 9.61 (9.00), lr: 0.4051[0m
+[32m2026-11-24 15:37:02.118 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [19/50], iter: [1/989], eta: 0d.2h.16m, loss: 9.61 (9.00), lr: 0.4039[0m
+[32m2026-11-24 15:37:26.339 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [19/50], iter: [101/989], eta: 0d.2h.16m, loss: 9.61 (9.01), lr: 0.4025[0m
+[32m2026-11-24 15:37:49.998 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [19/50], iter: [201/989], eta: 0d.2h.15m, loss: 9.61 (9.08), lr: 0.4011[0m
+[32m2026-11-24 15:38:13.764 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [19/50], iter: [301/989], eta: 0d.2h.15m, loss: 9.60 (9.16), lr: 0.3997[0m
+[32m2026-11-24 15:38:37.856 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [19/50], iter: [401/989], eta: 0d.2h.14m, loss: 9.60 (9.17), lr: 0.3983[0m
+[32m2026-11-24 15:39:01.912 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [19/50], iter: [501/989], eta: 0d.2h.14m, loss: 9.60 (9.03), lr: 0.3969[0m
+[32m2026-11-24 15:39:25.825 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [19/50], iter: [601/989], eta: 0d.2h.13m, loss: 9.59 (9.17), lr: 0.3954[0m
+[32m2026-11-24 15:39:49.361 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [19/50], iter: [701/989], eta: 0d.2h.13m, loss: 9.59 (9.17), lr: 0.3940[0m
+[32m2026-11-24 15:40:13.183 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [19/50], iter: [801/989], eta: 0d.2h.12m, loss: 9.59 (9.19), lr: 0.3926[0m
+[32m2026-11-24 15:40:37.194 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [19/50], iter: [901/989], eta: 0d.2h.12m, loss: 9.59 (9.02), lr: 0.3911[0m
+[32m2026-11-24 15:41:20.296 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [20/50], iter: [1/989], eta: 0d.2h.12m, loss: 9.58 (9.16), lr: 0.3898[0m
+[32m2026-11-24 15:41:44.206 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [20/50], iter: [101/989], eta: 0d.2h.11m, loss: 9.58 (9.12), lr: 0.3883[0m
+[32m2026-11-24 15:42:07.760 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [20/50], iter: [201/989], eta: 0d.2h.11m, loss: 9.58 (9.07), lr: 0.3869[0m
+[32m2026-11-24 15:42:31.372 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [20/50], iter: [301/989], eta: 0d.2h.10m, loss: 9.58 (9.12), lr: 0.3854[0m
+[32m2026-11-24 15:42:55.076 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [20/50], iter: [401/989], eta: 0d.2h.10m, loss: 9.57 (9.04), lr: 0.3839[0m
+[32m2026-11-24 15:43:18.505 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [20/50], iter: [501/989], eta: 0d.2h.10m, loss: 9.57 (9.13), lr: 0.3824[0m
+[32m2026-11-24 15:43:41.912 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [20/50], iter: [601/989], eta: 0d.2h.9m, loss: 9.57 (9.19), lr: 0.3809[0m
+[32m2026-11-24 15:44:05.236 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [20/50], iter: [701/989], eta: 0d.2h.9m, loss: 9.57 (9.18), lr: 0.3794[0m
+[32m2026-11-24 15:44:28.611 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [20/50], iter: [801/989], eta: 0d.2h.8m, loss: 9.56 (9.20), lr: 0.3779[0m
+[32m2026-11-24 15:44:52.268 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [20/50], iter: [901/989], eta: 0d.2h.8m, loss: 9.56 (9.08), lr: 0.3764[0m
+[32m2026-11-24 15:45:35.172 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [21/50], iter: [1/989], eta: 0d.2h.8m, loss: 9.56 (9.07), lr: 0.3750[0m
+[32m2026-11-24 15:45:59.451 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [21/50], iter: [101/989], eta: 0d.2h.7m, loss: 9.56 (9.05), lr: 0.3735[0m
+[32m2026-11-24 15:46:23.119 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [21/50], iter: [201/989], eta: 0d.2h.7m, loss: 9.55 (9.13), lr: 0.3719[0m
+[32m2026-11-24 15:46:46.744 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [21/50], iter: [301/989], eta: 0d.2h.6m, loss: 9.55 (9.05), lr: 0.3704[0m
+[32m2026-11-24 15:47:10.469 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [21/50], iter: [401/989], eta: 0d.2h.6m, loss: 9.55 (9.00), lr: 0.3688[0m
+[32m2026-11-24 15:47:34.149 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [21/50], iter: [501/989], eta: 0d.2h.5m, loss: 9.55 (9.14), lr: 0.3673[0m
+[32m2026-11-24 15:47:57.933 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [21/50], iter: [601/989], eta: 0d.2h.5m, loss: 9.54 (9.03), lr: 0.3657[0m
+[32m2026-11-24 15:48:21.442 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [21/50], iter: [701/989], eta: 0d.2h.4m, loss: 9.54 (9.04), lr: 0.3642[0m
+[32m2026-11-24 15:48:44.952 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [21/50], iter: [801/989], eta: 0d.2h.4m, loss: 9.54 (9.10), lr: 0.3626[0m
+[32m2026-11-24 15:49:08.698 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [21/50], iter: [901/989], eta: 0d.2h.3m, loss: 9.54 (9.01), lr: 0.3610[0m
+[32m2026-11-24 15:49:51.326 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [22/50], iter: [1/989], eta: 0d.2h.3m, loss: 9.53 (9.15), lr: 0.3596[0m
+[32m2026-11-24 15:50:15.741 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [22/50], iter: [101/989], eta: 0d.2h.3m, loss: 9.53 (9.07), lr: 0.3580[0m
+[32m2026-11-24 15:50:39.525 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [22/50], iter: [201/989], eta: 0d.2h.2m, loss: 9.53 (9.05), lr: 0.3564[0m
+[32m2026-11-24 15:51:03.222 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [22/50], iter: [301/989], eta: 0d.2h.2m, loss: 9.53 (8.97), lr: 0.3548[0m
+[32m2026-11-24 15:51:26.888 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [22/50], iter: [401/989], eta: 0d.2h.1m, loss: 9.53 (8.90), lr: 0.3532[0m
+[32m2026-11-24 15:51:50.818 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [22/50], iter: [501/989], eta: 0d.2h.1m, loss: 9.52 (9.02), lr: 0.3516[0m
+[32m2026-11-24 15:52:14.679 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [22/50], iter: [601/989], eta: 0d.2h.0m, loss: 9.52 (9.06), lr: 0.3500[0m
+[32m2026-11-24 15:52:38.546 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [22/50], iter: [701/989], eta: 0d.2h.0m, loss: 9.52 (9.03), lr: 0.3484[0m
+[32m2026-11-24 15:53:02.213 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [22/50], iter: [801/989], eta: 0d.1h.59m, loss: 9.52 (8.96), lr: 0.3467[0m
+[32m2026-11-24 15:53:26.060 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [22/50], iter: [901/989], eta: 0d.1h.59m, loss: 9.51 (8.98), lr: 0.3451[0m
+[32m2026-11-24 15:54:09.337 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [23/50], iter: [1/989], eta: 0d.1h.59m, loss: 9.51 (8.99), lr: 0.3437[0m
+[32m2026-11-24 15:54:33.273 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [23/50], iter: [101/989], eta: 0d.1h.58m, loss: 9.51 (9.12), lr: 0.3420[0m
+[32m2026-11-24 15:54:56.884 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [23/50], iter: [201/989], eta: 0d.1h.58m, loss: 9.51 (9.03), lr: 0.3404[0m
+[32m2026-11-24 15:55:20.859 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [23/50], iter: [301/989], eta: 0d.1h.58m, loss: 9.51 (8.98), lr: 0.3387[0m
+[32m2026-11-24 15:55:44.768 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [23/50], iter: [401/989], eta: 0d.1h.57m, loss: 9.50 (9.04), lr: 0.3371[0m
+[32m2026-11-24 15:56:09.086 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [23/50], iter: [501/989], eta: 0d.1h.57m, loss: 9.50 (9.13), lr: 0.3354[0m
+[32m2026-11-24 15:56:33.508 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [23/50], iter: [601/989], eta: 0d.1h.56m, loss: 9.50 (9.12), lr: 0.3338[0m
+[32m2026-11-24 15:56:58.177 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [23/50], iter: [701/989], eta: 0d.1h.56m, loss: 9.50 (9.00), lr: 0.3321[0m
+[32m2026-11-24 15:57:22.843 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [23/50], iter: [801/989], eta: 0d.1h.55m, loss: 9.49 (9.02), lr: 0.3304[0m
+[32m2026-11-24 15:57:46.989 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [23/50], iter: [901/989], eta: 0d.1h.55m, loss: 9.49 (8.97), lr: 0.3287[0m
+[32m2026-11-24 15:58:30.805 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [24/50], iter: [1/989], eta: 0d.1h.55m, loss: 9.49 (8.96), lr: 0.3273[0m
+[32m2026-11-24 15:58:55.914 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [24/50], iter: [101/989], eta: 0d.1h.54m, loss: 9.49 (9.04), lr: 0.3256[0m
+[32m2026-11-24 15:59:19.724 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [24/50], iter: [201/989], eta: 0d.1h.54m, loss: 9.49 (8.97), lr: 0.3239[0m
+[32m2026-11-24 15:59:44.561 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [24/50], iter: [301/989], eta: 0d.1h.53m, loss: 9.48 (9.04), lr: 0.3222[0m
+[32m2026-11-24 16:00:10.065 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [24/50], iter: [401/989], eta: 0d.1h.53m, loss: 9.48 (8.95), lr: 0.3205[0m
+[32m2026-11-24 16:00:33.866 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [24/50], iter: [501/989], eta: 0d.1h.52m, loss: 9.48 (8.92), lr: 0.3188[0m
+[32m2026-11-24 16:00:57.799 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [24/50], iter: [601/989], eta: 0d.1h.52m, loss: 9.48 (9.06), lr: 0.3171[0m
+[32m2026-11-24 16:01:21.418 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [24/50], iter: [701/989], eta: 0d.1h.52m, loss: 9.48 (8.94), lr: 0.3154[0m
+[32m2026-11-24 16:01:45.386 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [24/50], iter: [801/989], eta: 0d.1h.51m, loss: 9.47 (8.96), lr: 0.3137[0m
+[32m2026-11-24 16:02:09.983 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [24/50], iter: [901/989], eta: 0d.1h.51m, loss: 9.47 (8.89), lr: 0.3120[0m
+[32m2026-11-24 16:02:53.094 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [25/50], iter: [1/989], eta: 0d.1h.51m, loss: 9.47 (9.02), lr: 0.3105[0m
+[32m2026-11-24 16:03:17.960 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [25/50], iter: [101/989], eta: 0d.1h.50m, loss: 9.47 (8.92), lr: 0.3088[0m
+[32m2026-11-24 16:03:42.171 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [25/50], iter: [201/989], eta: 0d.1h.50m, loss: 9.47 (9.02), lr: 0.3070[0m
+[32m2026-11-24 16:04:06.494 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [25/50], iter: [301/989], eta: 0d.1h.49m, loss: 9.46 (9.02), lr: 0.3053[0m
+[32m2026-11-24 16:04:30.477 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [25/50], iter: [401/989], eta: 0d.1h.49m, loss: 9.46 (8.98), lr: 0.3036[0m
+[32m2026-11-24 16:04:54.429 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [25/50], iter: [501/989], eta: 0d.1h.48m, loss: 9.46 (8.93), lr: 0.3019[0m
+[32m2026-11-24 16:05:18.016 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [25/50], iter: [601/989], eta: 0d.1h.48m, loss: 9.46 (8.92), lr: 0.3002[0m
+[32m2026-11-24 16:05:41.709 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [25/50], iter: [701/989], eta: 0d.1h.47m, loss: 9.46 (8.95), lr: 0.2984[0m
+[32m2026-11-24 16:06:05.655 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [25/50], iter: [801/989], eta: 0d.1h.47m, loss: 9.45 (8.94), lr: 0.2967[0m
+[32m2026-11-24 16:06:29.634 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [25/50], iter: [901/989], eta: 0d.1h.46m, loss: 9.45 (8.96), lr: 0.2950[0m
+[32m2026-11-24 16:07:11.785 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [26/50], iter: [1/989], eta: 0d.1h.46m, loss: 9.45 (8.93), lr: 0.2934[0m
+[32m2026-11-24 16:07:35.905 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [26/50], iter: [101/989], eta: 0d.1h.46m, loss: 9.45 (8.92), lr: 0.2917[0m
+[32m2026-11-24 16:07:59.868 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [26/50], iter: [201/989], eta: 0d.1h.45m, loss: 9.45 (8.98), lr: 0.2899[0m
+[32m2026-11-24 16:08:23.725 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [26/50], iter: [301/989], eta: 0d.1h.45m, loss: 9.44 (8.94), lr: 0.2882[0m
+[32m2026-11-24 16:08:47.338 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [26/50], iter: [401/989], eta: 0d.1h.44m, loss: 9.44 (9.01), lr: 0.2864[0m
+[32m2026-11-24 16:09:11.093 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [26/50], iter: [501/989], eta: 0d.1h.44m, loss: 9.44 (9.00), lr: 0.2847[0m
+[32m2026-11-24 16:09:34.895 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [26/50], iter: [601/989], eta: 0d.1h.43m, loss: 9.44 (8.97), lr: 0.2829[0m
+[32m2026-11-24 16:09:58.820 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [26/50], iter: [701/989], eta: 0d.1h.43m, loss: 9.44 (9.01), lr: 0.2812[0m
+[32m2026-11-24 16:10:22.738 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [26/50], iter: [801/989], eta: 0d.1h.43m, loss: 9.43 (8.95), lr: 0.2794[0m
+[32m2026-11-24 16:10:46.579 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [26/50], iter: [901/989], eta: 0d.1h.42m, loss: 9.43 (8.98), lr: 0.2777[0m
+[32m2026-11-24 16:11:28.043 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [27/50], iter: [1/989], eta: 0d.1h.42m, loss: 9.43 (8.87), lr: 0.2761[0m
+[32m2026-11-24 16:11:52.478 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [27/50], iter: [101/989], eta: 0d.1h.42m, loss: 9.43 (8.86), lr: 0.2744[0m
+[32m2026-11-24 16:12:16.349 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [27/50], iter: [201/989], eta: 0d.1h.41m, loss: 9.43 (8.99), lr: 0.2726[0m
+[32m2026-11-24 16:12:40.253 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [27/50], iter: [301/989], eta: 0d.1h.41m, loss: 9.42 (9.08), lr: 0.2709[0m
+[32m2026-11-24 16:13:04.179 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [27/50], iter: [401/989], eta: 0d.1h.40m, loss: 9.42 (8.83), lr: 0.2691[0m
+[32m2026-11-24 16:13:27.965 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [27/50], iter: [501/989], eta: 0d.1h.40m, loss: 9.42 (8.93), lr: 0.2673[0m
+[32m2026-11-24 16:13:51.776 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [27/50], iter: [601/989], eta: 0d.1h.39m, loss: 9.42 (8.83), lr: 0.2656[0m
+[32m2026-11-24 16:14:15.706 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [27/50], iter: [701/989], eta: 0d.1h.39m, loss: 9.42 (8.90), lr: 0.2638[0m
+[32m2026-11-24 16:14:39.486 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [27/50], iter: [801/989], eta: 0d.1h.38m, loss: 9.42 (8.89), lr: 0.2621[0m
+[32m2026-11-24 16:15:03.261 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [27/50], iter: [901/989], eta: 0d.1h.38m, loss: 9.41 (8.93), lr: 0.2603[0m
+[32m2026-11-24 16:15:45.077 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [28/50], iter: [1/989], eta: 0d.1h.38m, loss: 9.41 (9.09), lr: 0.2587[0m
+[32m2026-11-24 16:16:09.002 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [28/50], iter: [101/989], eta: 0d.1h.37m, loss: 9.41 (8.91), lr: 0.2570[0m
+[32m2026-11-24 16:16:32.800 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [28/50], iter: [201/989], eta: 0d.1h.37m, loss: 9.41 (8.89), lr: 0.2552[0m
+[32m2026-11-24 16:16:56.474 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [28/50], iter: [301/989], eta: 0d.1h.36m, loss: 9.41 (8.90), lr: 0.2534[0m
+[32m2026-11-24 16:17:20.208 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [28/50], iter: [401/989], eta: 0d.1h.36m, loss: 9.41 (8.84), lr: 0.2517[0m
+[32m2026-11-24 16:17:44.039 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [28/50], iter: [501/989], eta: 0d.1h.35m, loss: 9.40 (9.13), lr: 0.2499[0m
+[32m2026-11-24 16:18:07.811 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [28/50], iter: [601/989], eta: 0d.1h.35m, loss: 9.40 (8.92), lr: 0.2481[0m
+[32m2026-11-24 16:18:31.511 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [28/50], iter: [701/989], eta: 0d.1h.34m, loss: 9.40 (8.96), lr: 0.2464[0m
+[32m2026-11-24 16:18:55.357 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [28/50], iter: [801/989], eta: 0d.1h.34m, loss: 9.40 (8.86), lr: 0.2446[0m
+[32m2026-11-24 16:19:19.217 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [28/50], iter: [901/989], eta: 0d.1h.34m, loss: 9.40 (8.95), lr: 0.2428[0m
+[32m2026-11-24 16:20:00.818 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [29/50], iter: [1/989], eta: 0d.1h.33m, loss: 9.40 (8.96), lr: 0.2413[0m
+[32m2026-11-24 16:20:25.139 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [29/50], iter: [101/989], eta: 0d.1h.33m, loss: 9.39 (8.88), lr: 0.2395[0m
+[32m2026-11-24 16:20:48.777 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [29/50], iter: [201/989], eta: 0d.1h.32m, loss: 9.39 (8.82), lr: 0.2377[0m
+[32m2026-11-24 16:21:12.395 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [29/50], iter: [301/989], eta: 0d.1h.32m, loss: 9.39 (8.89), lr: 0.2360[0m
+[32m2026-11-24 16:21:36.254 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [29/50], iter: [401/989], eta: 0d.1h.32m, loss: 9.39 (9.03), lr: 0.2342[0m
+[32m2026-11-24 16:22:00.042 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [29/50], iter: [501/989], eta: 0d.1h.31m, loss: 9.39 (8.91), lr: 0.2325[0m
+[32m2026-11-24 16:22:24.083 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [29/50], iter: [601/989], eta: 0d.1h.31m, loss: 9.38 (8.96), lr: 0.2307[0m
+[32m2026-11-24 16:22:47.879 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [29/50], iter: [701/989], eta: 0d.1h.30m, loss: 9.38 (8.90), lr: 0.2289[0m
+[32m2026-11-24 16:23:11.644 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [29/50], iter: [801/989], eta: 0d.1h.30m, loss: 9.38 (8.96), lr: 0.2272[0m
+[32m2026-11-24 16:23:35.673 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [29/50], iter: [901/989], eta: 0d.1h.29m, loss: 9.38 (8.90), lr: 0.2254[0m
+[32m2026-11-24 16:24:17.341 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [30/50], iter: [1/989], eta: 0d.1h.29m, loss: 9.38 (8.84), lr: 0.2239[0m
+[32m2026-11-24 16:24:41.681 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [30/50], iter: [101/989], eta: 0d.1h.29m, loss: 9.38 (8.83), lr: 0.2221[0m
+[32m2026-11-24 16:25:05.390 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [30/50], iter: [201/989], eta: 0d.1h.28m, loss: 9.37 (9.02), lr: 0.2204[0m
+[32m2026-11-24 16:25:29.142 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [30/50], iter: [301/989], eta: 0d.1h.28m, loss: 9.37 (9.01), lr: 0.2186[0m
+[32m2026-11-24 16:25:52.967 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [30/50], iter: [401/989], eta: 0d.1h.27m, loss: 9.37 (8.79), lr: 0.2169[0m
+[32m2026-11-24 16:26:16.704 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [30/50], iter: [501/989], eta: 0d.1h.27m, loss: 9.37 (8.87), lr: 0.2151[0m
+[32m2026-11-24 16:26:40.360 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [30/50], iter: [601/989], eta: 0d.1h.26m, loss: 9.37 (8.82), lr: 0.2134[0m
+[32m2026-11-24 16:27:04.150 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [30/50], iter: [701/989], eta: 0d.1h.26m, loss: 9.37 (9.01), lr: 0.2116[0m
+[32m2026-11-24 16:27:28.041 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [30/50], iter: [801/989], eta: 0d.1h.25m, loss: 9.37 (8.97), lr: 0.2099[0m
+[32m2026-11-24 16:27:51.658 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [30/50], iter: [901/989], eta: 0d.1h.25m, loss: 9.36 (8.92), lr: 0.2081[0m
+[32m2026-11-24 16:28:33.058 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [31/50], iter: [1/989], eta: 0d.1h.25m, loss: 9.36 (8.68), lr: 0.2066[0m
+[32m2026-11-24 16:28:57.492 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [31/50], iter: [101/989], eta: 0d.1h.24m, loss: 9.36 (8.87), lr: 0.2049[0m
+[32m2026-11-24 16:29:21.323 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [31/50], iter: [201/989], eta: 0d.1h.24m, loss: 9.36 (8.88), lr: 0.2031[0m
+[32m2026-11-24 16:29:45.091 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [31/50], iter: [301/989], eta: 0d.1h.23m, loss: 9.36 (8.88), lr: 0.2014[0m
+[32m2026-11-24 16:30:08.806 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [31/50], iter: [401/989], eta: 0d.1h.23m, loss: 9.36 (8.93), lr: 0.1997[0m
+[32m2026-11-24 16:30:32.512 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [31/50], iter: [501/989], eta: 0d.1h.23m, loss: 9.35 (8.78), lr: 0.1979[0m
+[32m2026-11-24 16:30:56.612 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [31/50], iter: [601/989], eta: 0d.1h.22m, loss: 9.35 (8.80), lr: 0.1962[0m
+[32m2026-11-24 16:31:20.553 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [31/50], iter: [701/989], eta: 0d.1h.22m, loss: 9.35 (8.97), lr: 0.1945[0m
+[32m2026-11-24 16:31:44.546 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [31/50], iter: [801/989], eta: 0d.1h.21m, loss: 9.35 (8.94), lr: 0.1928[0m
+[32m2026-11-24 16:32:08.453 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [31/50], iter: [901/989], eta: 0d.1h.21m, loss: 9.35 (8.95), lr: 0.1910[0m
+[32m2026-11-24 16:32:50.010 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [32/50], iter: [1/989], eta: 0d.1h.20m, loss: 9.35 (8.89), lr: 0.1895[0m
+[32m2026-11-24 16:33:14.389 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [32/50], iter: [101/989], eta: 0d.1h.20m, loss: 9.34 (8.87), lr: 0.1878[0m
+[32m2026-11-24 16:33:37.949 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [32/50], iter: [201/989], eta: 0d.1h.20m, loss: 9.34 (8.82), lr: 0.1861[0m
+[32m2026-11-24 16:34:01.730 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [32/50], iter: [301/989], eta: 0d.1h.19m, loss: 9.34 (8.82), lr: 0.1844[0m
+[32m2026-11-24 16:34:25.457 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [32/50], iter: [401/989], eta: 0d.1h.19m, loss: 9.34 (8.80), lr: 0.1827[0m
+[32m2026-11-24 16:34:49.270 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [32/50], iter: [501/989], eta: 0d.1h.18m, loss: 9.34 (8.91), lr: 0.1810[0m
+[32m2026-11-24 16:35:13.185 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [32/50], iter: [601/989], eta: 0d.1h.18m, loss: 9.34 (8.83), lr: 0.1793[0m
+[32m2026-11-24 16:35:37.001 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [32/50], iter: [701/989], eta: 0d.1h.17m, loss: 9.34 (8.97), lr: 0.1776[0m
+[32m2026-11-24 16:36:01.131 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [32/50], iter: [801/989], eta: 0d.1h.17m, loss: 9.33 (8.89), lr: 0.1759[0m
+[32m2026-11-24 16:36:24.846 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [32/50], iter: [901/989], eta: 0d.1h.16m, loss: 9.33 (8.88), lr: 0.1742[0m
+[32m2026-11-24 16:37:06.617 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [33/50], iter: [1/989], eta: 0d.1h.16m, loss: 9.33 (8.79), lr: 0.1727[0m
+[32m2026-11-24 16:37:30.944 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [33/50], iter: [101/989], eta: 0d.1h.16m, loss: 9.33 (8.94), lr: 0.1711[0m
+[32m2026-11-24 16:37:54.725 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [33/50], iter: [201/989], eta: 0d.1h.15m, loss: 9.33 (8.84), lr: 0.1694[0m
+[32m2026-11-24 16:38:18.234 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [33/50], iter: [301/989], eta: 0d.1h.15m, loss: 9.33 (8.74), lr: 0.1677[0m
+[32m2026-11-24 16:38:41.929 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [33/50], iter: [401/989], eta: 0d.1h.14m, loss: 9.33 (8.88), lr: 0.1661[0m
+[32m2026-11-24 16:39:05.864 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [33/50], iter: [501/989], eta: 0d.1h.14m, loss: 9.32 (8.80), lr: 0.1644[0m
+[32m2026-11-24 16:39:29.634 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [33/50], iter: [601/989], eta: 0d.1h.14m, loss: 9.32 (8.89), lr: 0.1627[0m
+[32m2026-11-24 16:39:53.479 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [33/50], iter: [701/989], eta: 0d.1h.13m, loss: 9.32 (8.89), lr: 0.1611[0m
+[32m2026-11-24 16:40:17.298 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [33/50], iter: [801/989], eta: 0d.1h.13m, loss: 9.32 (8.87), lr: 0.1594[0m
+[32m2026-11-24 16:40:41.177 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [33/50], iter: [901/989], eta: 0d.1h.12m, loss: 9.32 (8.86), lr: 0.1578[0m
+[32m2026-11-24 16:41:22.957 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [34/50], iter: [1/989], eta: 0d.1h.12m, loss: 9.32 (8.77), lr: 0.1563[0m
+[32m2026-11-24 16:41:47.054 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [34/50], iter: [101/989], eta: 0d.1h.11m, loss: 9.32 (8.84), lr: 0.1547[0m
+[32m2026-11-24 16:42:10.696 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [34/50], iter: [201/989], eta: 0d.1h.11m, loss: 9.31 (8.83), lr: 0.1531[0m
+[32m2026-11-24 16:42:34.436 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [34/50], iter: [301/989], eta: 0d.1h.11m, loss: 9.31 (8.98), lr: 0.1515[0m
+[32m2026-11-24 16:42:58.435 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [34/50], iter: [401/989], eta: 0d.1h.10m, loss: 9.31 (8.90), lr: 0.1498[0m
+[32m2026-11-24 16:43:22.147 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [34/50], iter: [501/989], eta: 0d.1h.10m, loss: 9.31 (8.97), lr: 0.1482[0m
+[32m2026-11-24 16:43:45.866 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [34/50], iter: [601/989], eta: 0d.1h.9m, loss: 9.31 (8.86), lr: 0.1466[0m
+[32m2026-11-24 16:44:09.753 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [34/50], iter: [701/989], eta: 0d.1h.9m, loss: 9.31 (8.90), lr: 0.1450[0m
+[32m2026-11-24 16:44:33.920 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [34/50], iter: [801/989], eta: 0d.1h.8m, loss: 9.31 (8.85), lr: 0.1434[0m
+[32m2026-11-24 16:44:57.861 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [34/50], iter: [901/989], eta: 0d.1h.8m, loss: 9.30 (8.83), lr: 0.1418[0m
+[32m2026-11-24 16:45:40.113 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [35/50], iter: [1/989], eta: 0d.1h.8m, loss: 9.30 (8.87), lr: 0.1404[0m
+[32m2026-11-24 16:46:04.249 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [35/50], iter: [101/989], eta: 0d.1h.7m, loss: 9.30 (8.70), lr: 0.1388[0m
+[32m2026-11-24 16:46:28.041 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [35/50], iter: [201/989], eta: 0d.1h.7m, loss: 9.30 (8.80), lr: 0.1372[0m
+[32m2026-11-24 16:46:51.542 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [35/50], iter: [301/989], eta: 0d.1h.6m, loss: 9.30 (8.85), lr: 0.1357[0m
+[32m2026-11-24 16:47:15.395 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [35/50], iter: [401/989], eta: 0d.1h.6m, loss: 9.30 (8.76), lr: 0.1341[0m
+[32m2026-11-24 16:47:39.215 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [35/50], iter: [501/989], eta: 0d.1h.5m, loss: 9.30 (8.87), lr: 0.1325[0m
+[32m2026-11-24 16:48:02.760 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [35/50], iter: [601/989], eta: 0d.1h.5m, loss: 9.29 (8.91), lr: 0.1310[0m
+[32m2026-11-24 16:48:26.726 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [35/50], iter: [701/989], eta: 0d.1h.5m, loss: 9.29 (8.80), lr: 0.1294[0m
+[32m2026-11-24 16:48:50.396 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [35/50], iter: [801/989], eta: 0d.1h.4m, loss: 9.29 (8.88), lr: 0.1279[0m
+[32m2026-11-24 16:49:14.112 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [35/50], iter: [901/989], eta: 0d.1h.4m, loss: 9.29 (8.80), lr: 0.1264[0m
+[32m2026-11-24 16:49:55.561 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [36/50], iter: [1/989], eta: 0d.1h.3m, loss: 9.29 (8.92), lr: 0.1250[0m
+[32m2026-11-24 16:50:19.998 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [36/50], iter: [101/989], eta: 0d.1h.3m, loss: 9.29 (8.73), lr: 0.1235[0m
+[32m2026-11-24 16:50:43.617 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [36/50], iter: [201/989], eta: 0d.1h.3m, loss: 9.29 (8.79), lr: 0.1220[0m
+[32m2026-11-24 16:51:07.460 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [36/50], iter: [301/989], eta: 0d.1h.2m, loss: 9.29 (8.79), lr: 0.1204[0m
+[32m2026-11-24 16:51:31.529 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [36/50], iter: [401/989], eta: 0d.1h.2m, loss: 9.28 (8.73), lr: 0.1189[0m
+[32m2026-11-24 16:51:55.250 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [36/50], iter: [501/989], eta: 0d.1h.1m, loss: 9.28 (8.72), lr: 0.1174[0m
+[32m2026-11-24 16:52:19.094 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [36/50], iter: [601/989], eta: 0d.1h.1m, loss: 9.28 (8.87), lr: 0.1159[0m
+[32m2026-11-24 16:52:43.052 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [36/50], iter: [701/989], eta: 0d.1h.0m, loss: 9.28 (8.81), lr: 0.1145[0m
+[32m2026-11-24 16:53:06.945 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [36/50], iter: [801/989], eta: 0d.1h.0m, loss: 9.28 (8.92), lr: 0.1130[0m
+[32m2026-11-24 16:53:30.735 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [36/50], iter: [901/989], eta: 0d.0h.59m, loss: 9.28 (8.76), lr: 0.1115[0m
+[32m2026-11-24 16:54:14.233 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [37/50], iter: [1/989], eta: 0d.0h.59m, loss: 9.28 (8.80), lr: 0.1102[0m
+[32m2026-11-24 16:54:38.651 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [37/50], iter: [101/989], eta: 0d.0h.59m, loss: 9.28 (8.71), lr: 0.1087[0m
+[32m2026-11-24 16:55:02.727 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [37/50], iter: [201/989], eta: 0d.0h.58m, loss: 9.27 (8.96), lr: 0.1073[0m
+[32m2026-11-24 16:55:26.858 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [37/50], iter: [301/989], eta: 0d.0h.58m, loss: 9.27 (8.82), lr: 0.1058[0m
+[32m2026-11-24 16:55:50.947 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [37/50], iter: [401/989], eta: 0d.0h.57m, loss: 9.27 (8.85), lr: 0.1044[0m
+[32m2026-11-24 16:56:14.660 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [37/50], iter: [501/989], eta: 0d.0h.57m, loss: 9.27 (8.86), lr: 0.1030[0m
+[32m2026-11-24 16:56:38.702 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [37/50], iter: [601/989], eta: 0d.0h.56m, loss: 9.27 (8.77), lr: 0.1016[0m
+[32m2026-11-24 16:57:02.547 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [37/50], iter: [701/989], eta: 0d.0h.56m, loss: 9.27 (8.80), lr: 0.1001[0m
+[32m2026-11-24 16:57:26.557 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [37/50], iter: [801/989], eta: 0d.0h.56m, loss: 9.27 (8.85), lr: 0.0987[0m
+[32m2026-11-24 16:57:50.557 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [37/50], iter: [901/989], eta: 0d.0h.55m, loss: 9.26 (8.70), lr: 0.0973[0m
+[32m2026-11-24 16:58:32.416 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [38/50], iter: [1/989], eta: 0d.0h.55m, loss: 9.26 (8.64), lr: 0.0961[0m
+[32m2026-11-24 16:58:56.749 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [38/50], iter: [101/989], eta: 0d.0h.54m, loss: 9.26 (8.78), lr: 0.0947[0m
+[32m2026-11-24 16:59:20.561 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [38/50], iter: [201/989], eta: 0d.0h.54m, loss: 9.26 (8.77), lr: 0.0933[0m
+[32m2026-11-24 16:59:44.272 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [38/50], iter: [301/989], eta: 0d.0h.54m, loss: 9.26 (8.79), lr: 0.0919[0m
+[32m2026-11-24 17:00:08.202 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [38/50], iter: [401/989], eta: 0d.0h.53m, loss: 9.26 (8.78), lr: 0.0906[0m
+[32m2026-11-24 17:00:32.289 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [38/50], iter: [501/989], eta: 0d.0h.53m, loss: 9.26 (8.76), lr: 0.0892[0m
+[32m2026-11-24 17:00:56.010 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [38/50], iter: [601/989], eta: 0d.0h.52m, loss: 9.26 (8.83), lr: 0.0879[0m
+[32m2026-11-24 17:01:20.039 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [38/50], iter: [701/989], eta: 0d.0h.52m, loss: 9.26 (8.84), lr: 0.0865[0m
+[32m2026-11-24 17:01:43.841 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [38/50], iter: [801/989], eta: 0d.0h.51m, loss: 9.25 (8.78), lr: 0.0852[0m
+[32m2026-11-24 17:02:08.028 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [38/50], iter: [901/989], eta: 0d.0h.51m, loss: 9.25 (8.75), lr: 0.0839[0m
+[32m2026-11-24 17:02:52.415 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [39/50], iter: [1/989], eta: 0d.0h.51m, loss: 9.25 (8.84), lr: 0.0827[0m
+[32m2026-11-24 17:03:16.495 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [39/50], iter: [101/989], eta: 0d.0h.50m, loss: 9.25 (8.77), lr: 0.0814[0m
+[32m2026-11-24 17:03:40.433 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [39/50], iter: [201/989], eta: 0d.0h.50m, loss: 9.25 (8.84), lr: 0.0801[0m
+[32m2026-11-24 17:04:04.395 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [39/50], iter: [301/989], eta: 0d.0h.49m, loss: 9.25 (8.74), lr: 0.0788[0m
+[32m2026-11-24 17:04:28.545 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [39/50], iter: [401/989], eta: 0d.0h.49m, loss: 9.25 (8.79), lr: 0.0775[0m
+[32m2026-11-24 17:04:52.346 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [39/50], iter: [501/989], eta: 0d.0h.48m, loss: 9.25 (8.80), lr: 0.0763[0m
+[32m2026-11-24 17:05:16.329 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [39/50], iter: [601/989], eta: 0d.0h.48m, loss: 9.24 (8.96), lr: 0.0750[0m
+[32m2026-11-24 17:05:40.180 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [39/50], iter: [701/989], eta: 0d.0h.48m, loss: 9.24 (8.80), lr: 0.0737[0m
+[32m2026-11-24 17:06:03.894 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [39/50], iter: [801/989], eta: 0d.0h.47m, loss: 9.24 (8.77), lr: 0.0725[0m
+[32m2026-11-24 17:06:27.869 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [39/50], iter: [901/989], eta: 0d.0h.47m, loss: 9.24 (8.61), lr: 0.0713[0m
+[32m2026-11-24 17:07:10.593 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [40/50], iter: [1/989], eta: 0d.0h.46m, loss: 9.24 (8.84), lr: 0.0702[0m
+[32m2026-11-24 17:07:34.861 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [40/50], iter: [101/989], eta: 0d.0h.46m, loss: 9.24 (8.73), lr: 0.0689[0m
+[32m2026-11-24 17:07:58.525 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [40/50], iter: [201/989], eta: 0d.0h.45m, loss: 9.24 (8.80), lr: 0.0677[0m
+[32m2026-11-24 17:08:22.460 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [40/50], iter: [301/989], eta: 0d.0h.45m, loss: 9.24 (8.89), lr: 0.0665[0m
+[32m2026-11-24 17:08:46.553 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [40/50], iter: [401/989], eta: 0d.0h.45m, loss: 9.24 (8.73), lr: 0.0653[0m
+[32m2026-11-24 17:09:10.640 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [40/50], iter: [501/989], eta: 0d.0h.44m, loss: 9.23 (8.77), lr: 0.0641[0m
+[32m2026-11-24 17:09:34.485 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [40/50], iter: [601/989], eta: 0d.0h.44m, loss: 9.23 (8.73), lr: 0.0630[0m
+[32m2026-11-24 17:09:58.381 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [40/50], iter: [701/989], eta: 0d.0h.43m, loss: 9.23 (8.68), lr: 0.0618[0m
+[32m2026-11-24 17:10:22.265 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [40/50], iter: [801/989], eta: 0d.0h.43m, loss: 9.23 (8.85), lr: 0.0606[0m
+[32m2026-11-24 17:10:46.304 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [40/50], iter: [901/989], eta: 0d.0h.42m, loss: 9.23 (8.79), lr: 0.0595[0m
+[32m2026-11-24 17:11:28.184 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [41/50], iter: [1/989], eta: 0d.0h.42m, loss: 9.23 (8.86), lr: 0.0585[0m
+[32m2026-11-24 17:11:52.794 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [41/50], iter: [101/989], eta: 0d.0h.42m, loss: 9.23 (8.85), lr: 0.0574[0m
+[32m2026-11-24 17:12:16.681 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [41/50], iter: [201/989], eta: 0d.0h.41m, loss: 9.23 (8.91), lr: 0.0562[0m
+[32m2026-11-24 17:12:40.503 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [41/50], iter: [301/989], eta: 0d.0h.41m, loss: 9.23 (8.84), lr: 0.0551[0m
+[32m2026-11-24 17:13:04.467 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [41/50], iter: [401/989], eta: 0d.0h.40m, loss: 9.22 (8.77), lr: 0.0540[0m
+[32m2026-11-24 17:13:28.337 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [41/50], iter: [501/989], eta: 0d.0h.40m, loss: 9.22 (8.79), lr: 0.0529[0m
+[32m2026-11-24 17:13:52.164 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [41/50], iter: [601/989], eta: 0d.0h.39m, loss: 9.22 (8.59), lr: 0.0519[0m
+[32m2026-11-24 17:14:16.215 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [41/50], iter: [701/989], eta: 0d.0h.39m, loss: 9.22 (8.77), lr: 0.0508[0m
+[32m2026-11-24 17:14:39.944 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [41/50], iter: [801/989], eta: 0d.0h.39m, loss: 9.22 (8.87), lr: 0.0497[0m
+[32m2026-11-24 17:15:03.875 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [41/50], iter: [901/989], eta: 0d.0h.38m, loss: 9.22 (8.80), lr: 0.0487[0m
+[32m2026-11-24 17:15:45.991 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [42/50], iter: [1/989], eta: 0d.0h.38m, loss: 9.22 (8.83), lr: 0.0477[0m
+[32m2026-11-24 17:16:10.153 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [42/50], iter: [101/989], eta: 0d.0h.37m, loss: 9.22 (8.80), lr: 0.0467[0m
+[32m2026-11-24 17:16:34.075 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [42/50], iter: [201/989], eta: 0d.0h.37m, loss: 9.22 (8.70), lr: 0.0457[0m
+[32m2026-11-24 17:16:57.783 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [42/50], iter: [301/989], eta: 0d.0h.37m, loss: 9.21 (8.65), lr: 0.0447[0m
+[32m2026-11-24 17:17:21.536 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [42/50], iter: [401/989], eta: 0d.0h.36m, loss: 9.21 (8.92), lr: 0.0437[0m
+[32m2026-11-24 17:17:45.303 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [42/50], iter: [501/989], eta: 0d.0h.36m, loss: 9.21 (8.73), lr: 0.0427[0m
+[32m2026-11-24 17:18:08.941 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [42/50], iter: [601/989], eta: 0d.0h.35m, loss: 9.21 (8.73), lr: 0.0417[0m
+[32m2026-11-24 17:18:32.819 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [42/50], iter: [701/989], eta: 0d.0h.35m, loss: 9.21 (8.71), lr: 0.0407[0m
+[32m2026-11-24 17:18:56.692 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [42/50], iter: [801/989], eta: 0d.0h.34m, loss: 9.21 (8.82), lr: 0.0398[0m
+[32m2026-11-24 17:19:20.648 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [42/50], iter: [901/989], eta: 0d.0h.34m, loss: 9.21 (8.67), lr: 0.0388[0m
+[32m2026-11-24 17:20:02.814 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [43/50], iter: [1/989], eta: 0d.0h.34m, loss: 9.21 (8.76), lr: 0.0380[0m
+[32m2026-11-24 17:20:26.812 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [43/50], iter: [101/989], eta: 0d.0h.33m, loss: 9.21 (8.68), lr: 0.0371[0m
+[32m2026-11-24 17:20:50.663 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [43/50], iter: [201/989], eta: 0d.0h.33m, loss: 9.21 (8.81), lr: 0.0361[0m
+[32m2026-11-24 17:21:14.490 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [43/50], iter: [301/989], eta: 0d.0h.32m, loss: 9.20 (8.74), lr: 0.0352[0m
+[32m2026-11-24 17:21:38.414 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [43/50], iter: [401/989], eta: 0d.0h.32m, loss: 9.20 (8.70), lr: 0.0343[0m
+[32m2026-11-24 17:22:02.359 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [43/50], iter: [501/989], eta: 0d.0h.31m, loss: 9.20 (8.77), lr: 0.0334[0m
+[32m2026-11-24 17:22:26.083 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [43/50], iter: [601/989], eta: 0d.0h.31m, loss: 9.20 (8.69), lr: 0.0326[0m
+[32m2026-11-24 17:22:50.092 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [43/50], iter: [701/989], eta: 0d.0h.31m, loss: 9.20 (8.92), lr: 0.0317[0m
+[32m2026-11-24 17:23:13.936 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [43/50], iter: [801/989], eta: 0d.0h.30m, loss: 9.20 (8.83), lr: 0.0308[0m
+[32m2026-11-24 17:23:37.735 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [43/50], iter: [901/989], eta: 0d.0h.30m, loss: 9.20 (8.76), lr: 0.0300[0m
+[32m2026-11-24 17:24:19.742 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [44/50], iter: [1/989], eta: 0d.0h.29m, loss: 9.20 (8.65), lr: 0.0293[0m
+[32m2026-11-24 17:24:43.860 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [44/50], iter: [101/989], eta: 0d.0h.29m, loss: 9.20 (8.87), lr: 0.0284[0m
+[32m2026-11-24 17:25:07.809 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [44/50], iter: [201/989], eta: 0d.0h.28m, loss: 9.20 (8.79), lr: 0.0276[0m
+[32m2026-11-24 17:25:31.567 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [44/50], iter: [301/989], eta: 0d.0h.28m, loss: 9.19 (8.89), lr: 0.0268[0m
+[32m2026-11-24 17:25:55.568 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [44/50], iter: [401/989], eta: 0d.0h.28m, loss: 9.19 (8.83), lr: 0.0260[0m
+[32m2026-11-24 17:26:19.170 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [44/50], iter: [501/989], eta: 0d.0h.27m, loss: 9.19 (8.82), lr: 0.0253[0m
+[32m2026-11-24 17:26:43.119 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [44/50], iter: [601/989], eta: 0d.0h.27m, loss: 9.19 (8.76), lr: 0.0245[0m
+[32m2026-11-24 17:27:06.730 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [44/50], iter: [701/989], eta: 0d.0h.26m, loss: 9.19 (8.77), lr: 0.0237[0m
+[32m2026-11-24 17:27:30.647 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [44/50], iter: [801/989], eta: 0d.0h.26m, loss: 9.19 (8.75), lr: 0.0230[0m
+[32m2026-11-24 17:27:54.365 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [44/50], iter: [901/989], eta: 0d.0h.25m, loss: 9.19 (8.93), lr: 0.0223[0m
+[32m2026-11-24 17:28:36.494 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [45/50], iter: [1/989], eta: 0d.0h.25m, loss: 9.19 (8.66), lr: 0.0216[0m
+[32m2026-11-24 17:29:00.474 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [45/50], iter: [101/989], eta: 0d.0h.25m, loss: 9.19 (8.75), lr: 0.0209[0m
+[32m2026-11-24 17:29:24.348 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [45/50], iter: [201/989], eta: 0d.0h.24m, loss: 9.19 (8.72), lr: 0.0202[0m
+[32m2026-11-24 17:29:47.848 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [45/50], iter: [301/989], eta: 0d.0h.24m, loss: 9.18 (8.73), lr: 0.0195[0m
+[32m2026-11-24 17:30:11.769 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [45/50], iter: [401/989], eta: 0d.0h.23m, loss: 9.18 (8.64), lr: 0.0188[0m
+[32m2026-11-24 17:30:35.672 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [45/50], iter: [501/989], eta: 0d.0h.23m, loss: 9.18 (8.81), lr: 0.0182[0m
+[32m2026-11-24 17:30:59.535 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [45/50], iter: [601/989], eta: 0d.0h.22m, loss: 9.18 (8.81), lr: 0.0175[0m
+[32m2026-11-24 17:31:23.364 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [45/50], iter: [701/989], eta: 0d.0h.22m, loss: 9.18 (8.58), lr: 0.0169[0m
+[32m2026-11-24 17:31:47.121 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [45/50], iter: [801/989], eta: 0d.0h.22m, loss: 9.18 (8.77), lr: 0.0162[0m
+[32m2026-11-24 17:32:10.745 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [45/50], iter: [901/989], eta: 0d.0h.21m, loss: 9.18 (8.84), lr: 0.0156[0m
+[32m2026-11-24 17:32:52.446 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [46/50], iter: [1/989], eta: 0d.0h.21m, loss: 9.18 (8.84), lr: 0.0151[0m
+[32m2026-11-24 17:33:16.740 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [46/50], iter: [101/989], eta: 0d.0h.20m, loss: 9.18 (8.85), lr: 0.0145[0m
+[32m2026-11-24 17:33:40.453 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [46/50], iter: [201/989], eta: 0d.0h.20m, loss: 9.18 (8.77), lr: 0.0139[0m
+[32m2026-11-24 17:34:04.228 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [46/50], iter: [301/989], eta: 0d.0h.19m, loss: 9.18 (8.81), lr: 0.0133[0m
+[32m2026-11-24 17:34:28.078 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [46/50], iter: [401/989], eta: 0d.0h.19m, loss: 9.17 (8.68), lr: 0.0128[0m
+[32m2026-11-24 17:34:51.915 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [46/50], iter: [501/989], eta: 0d.0h.19m, loss: 9.17 (8.72), lr: 0.0122[0m
+[32m2026-11-24 17:35:15.688 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [46/50], iter: [601/989], eta: 0d.0h.18m, loss: 9.17 (8.73), lr: 0.0117[0m
+[32m2026-11-24 17:35:39.463 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [46/50], iter: [701/989], eta: 0d.0h.18m, loss: 9.17 (8.62), lr: 0.0111[0m
+[32m2026-11-24 17:36:03.142 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [46/50], iter: [801/989], eta: 0d.0h.17m, loss: 9.17 (8.75), lr: 0.0106[0m
+[32m2026-11-24 17:36:26.912 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [46/50], iter: [901/989], eta: 0d.0h.17m, loss: 9.17 (8.71), lr: 0.0101[0m
+[32m2026-11-24 17:37:08.948 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [47/50], iter: [1/989], eta: 0d.0h.17m, loss: 9.17 (8.62), lr: 0.0097[0m
+[32m2026-11-24 17:37:32.952 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [47/50], iter: [101/989], eta: 0d.0h.16m, loss: 9.17 (8.74), lr: 0.0092[0m
+[32m2026-11-24 17:37:56.686 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [47/50], iter: [201/989], eta: 0d.0h.16m, loss: 9.17 (8.83), lr: 0.0087[0m
+[32m2026-11-24 17:38:20.339 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [47/50], iter: [301/989], eta: 0d.0h.15m, loss: 9.17 (8.75), lr: 0.0083[0m
+[32m2026-11-24 17:38:44.081 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [47/50], iter: [401/989], eta: 0d.0h.15m, loss: 9.17 (8.73), lr: 0.0078[0m
+[32m2026-11-24 17:39:07.683 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [47/50], iter: [501/989], eta: 0d.0h.14m, loss: 9.16 (8.74), lr: 0.0074[0m
+[32m2026-11-24 17:39:31.504 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [47/50], iter: [601/989], eta: 0d.0h.14m, loss: 9.16 (8.81), lr: 0.0070[0m
+[32m2026-11-24 17:39:55.357 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [47/50], iter: [701/989], eta: 0d.0h.13m, loss: 9.16 (8.80), lr: 0.0066[0m
+[32m2026-11-24 17:40:19.141 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [47/50], iter: [801/989], eta: 0d.0h.13m, loss: 9.16 (8.70), lr: 0.0062[0m
+[32m2026-11-24 17:40:42.874 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [47/50], iter: [901/989], eta: 0d.0h.13m, loss: 9.16 (8.72), lr: 0.0058[0m
+[32m2026-11-24 17:41:24.413 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [48/50], iter: [1/989], eta: 0d.0h.12m, loss: 9.16 (8.60), lr: 0.0055[0m
+[32m2026-11-24 17:41:48.875 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [48/50], iter: [101/989], eta: 0d.0h.12m, loss: 9.16 (8.67), lr: 0.0051[0m
+[32m2026-11-24 17:42:12.869 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [48/50], iter: [201/989], eta: 0d.0h.11m, loss: 9.16 (8.69), lr: 0.0048[0m
+[32m2026-11-24 17:42:36.515 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [48/50], iter: [301/989], eta: 0d.0h.11m, loss: 9.16 (8.69), lr: 0.0044[0m
+[32m2026-11-24 17:43:00.437 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [48/50], iter: [401/989], eta: 0d.0h.11m, loss: 9.16 (8.71), lr: 0.0041[0m
+[32m2026-11-24 17:43:24.163 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [48/50], iter: [501/989], eta: 0d.0h.10m, loss: 9.16 (8.68), lr: 0.0038[0m
+[32m2026-11-24 17:43:48.072 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [48/50], iter: [601/989], eta: 0d.0h.10m, loss: 9.15 (8.78), lr: 0.0035[0m
+[32m2026-11-24 17:44:12.019 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [48/50], iter: [701/989], eta: 0d.0h.9m, loss: 9.15 (8.81), lr: 0.0032[0m
+[32m2026-11-24 17:44:35.992 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [48/50], iter: [801/989], eta: 0d.0h.9m, loss: 9.15 (8.81), lr: 0.0029[0m
+[32m2026-11-24 17:44:59.945 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [48/50], iter: [901/989], eta: 0d.0h.8m, loss: 9.15 (8.73), lr: 0.0027[0m
+[32m2026-11-24 17:45:41.312 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [49/50], iter: [1/989], eta: 0d.0h.8m, loss: 9.15 (8.92), lr: 0.0024[0m
+[32m2026-11-24 17:46:05.439 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [49/50], iter: [101/989], eta: 0d.0h.8m, loss: 9.15 (8.81), lr: 0.0022[0m
+[32m2026-11-24 17:46:29.495 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [49/50], iter: [201/989], eta: 0d.0h.7m, loss: 9.15 (8.80), lr: 0.0020[0m
+[32m2026-11-24 17:46:53.294 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [49/50], iter: [301/989], eta: 0d.0h.7m, loss: 9.15 (8.65), lr: 0.0018[0m
+[32m2026-11-24 17:47:17.060 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [49/50], iter: [401/989], eta: 0d.0h.6m, loss: 9.15 (8.70), lr: 0.0015[0m
+[32m2026-11-24 17:47:40.734 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [49/50], iter: [501/989], eta: 0d.0h.6m, loss: 9.15 (8.71), lr: 0.0014[0m
+[32m2026-11-24 17:48:04.562 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [49/50], iter: [601/989], eta: 0d.0h.5m, loss: 9.15 (8.80), lr: 0.0012[0m
+[32m2026-11-24 17:48:28.323 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [49/50], iter: [701/989], eta: 0d.0h.5m, loss: 9.15 (8.76), lr: 0.0010[0m
+[32m2026-11-24 17:48:52.342 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [49/50], iter: [801/989], eta: 0d.0h.5m, loss: 9.15 (8.62), lr: 0.0009[0m
+[32m2026-11-24 17:49:16.271 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [49/50], iter: [901/989], eta: 0d.0h.4m, loss: 9.14 (8.78), lr: 0.0007[0m
+[32m2026-11-24 17:49:58.013 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [50/50], iter: [1/989], eta: 0d.0h.4m, loss: 9.14 (8.74), lr: 0.0006[0m
+[32m2026-11-24 17:50:22.092 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [50/50], iter: [101/989], eta: 0d.0h.3m, loss: 9.14 (8.74), lr: 0.0005[0m
+[32m2026-11-24 17:50:45.666 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [50/50], iter: [201/989], eta: 0d.0h.3m, loss: 9.14 (8.78), lr: 0.0004[0m
+[32m2026-11-24 17:51:09.296 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [50/50], iter: [301/989], eta: 0d.0h.2m, loss: 9.14 (8.89), lr: 0.0003[0m
+[32m2026-11-24 17:51:32.983 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [50/50], iter: [401/989], eta: 0d.0h.2m, loss: 9.14 (8.74), lr: 0.0002[0m
+[32m2026-11-24 17:51:56.765 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [50/50], iter: [501/989], eta: 0d.0h.2m, loss: 9.14 (8.69), lr: 0.0001[0m
+[32m2026-11-24 17:52:20.634 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [50/50], iter: [601/989], eta: 0d.0h.1m, loss: 9.14 (8.66), lr: 0.0001[0m
+[32m2026-11-24 17:52:44.383 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [50/50], iter: [701/989], eta: 0d.0h.1m, loss: 9.14 (8.84), lr: 0.0001[0m
+[32m2026-11-24 17:53:08.019 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [50/50], iter: [801/989], eta: 0d.0h.0m, loss: 9.14 (8.78), lr: 0.0000[0m
+[32m2026-11-24 17:53:31.694 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mtrain[0m:[36m390[0m - [1mepoch: [50/50], iter: [901/989], eta: 0d.0h.0m, loss: 9.14 (8.75), lr: 0.0000[0m
+[32m2026-11-24 17:53:55.231 +00:00[0m | [1mINFO    [0m | [36m__mp_main__[0m:[36mmain_worker[0m:[36m323[0m - [1mTraining is done.[0m

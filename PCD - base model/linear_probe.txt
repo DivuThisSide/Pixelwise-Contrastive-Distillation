@@ -1,0 +1,13 @@
+loaded /home2/home/ankur_d/pcd_project/notebooks/runs/pcd/r18_backbone.pth <All keys matched successfully>
+cached features train (126689, 512) val (5000, 512) in 50s
+ep 10: loss 0.586 top1 75.84 top5 93.20
+ep 20: loss 0.609 top1 75.68 top5 92.96
+ep 30: loss 0.523 top1 75.72 top5 92.82
+ep 40: loss 0.450 top1 75.76 top5 92.74
+ep 50: loss 0.443 top1 75.80 top5 92.58
+ep 60: loss 0.397 top1 76.10 top5 92.44
+ep 70: loss 0.467 top1 75.46 top5 92.52
+ep 80: loss 0.425 top1 76.16 top5 92.70
+ep 90: loss 0.451 top1 75.98 top5 92.72
+ep 100: loss 0.423 top1 75.98 top5 92.74
+{"weights": "/home2/home/ankur_d/pcd_project/notebooks/runs/pcd/r18_backbone.pth", "protocol": "cached-center-crop", "final_top1": 75.97999572753906, "best_top1": 76.15999579429626}

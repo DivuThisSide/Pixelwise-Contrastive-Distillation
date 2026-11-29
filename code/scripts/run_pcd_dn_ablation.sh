@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Models: all taken from the original PCD paper (ICCV 2023): MoCo v3 ResNet-50 teacher (frozen) -> ResNet-18 student.
+# Hardware: Google Colab (1x T4), Kaggle (2x T4), Slurm cluster (1x RTX 6000 Ada, 40 CPUs, 24 h per job).
 # Sequential grid of presets from scripts/presets.txt (each run = pre-train + export + linear probe).
 #   DATA=/data/imagenet100 bash scripts/run_pcd_dn_ablation.sh [preset names...]
 # Presets with {delta} need a calibrated threshold: DELTA=... or $RUNS_DIR/fn_calibration.json from

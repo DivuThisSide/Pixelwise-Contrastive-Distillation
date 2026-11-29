@@ -124,3 +124,39 @@ python main_pcd.py {dataset_dir} --rank {index_of_current_node} --world-size {nu
 ```
 
 ## Models
+
+All models are taken from the original paper ([PCD, ICCV 2023](https://arxiv.org/abs/2211.00218)); nothing here is a
+new architecture. The project novelties (dense negatives, region-level contrast, cross-attention) only change the loss
+or add a block that is discarded after distillation.
+
+**Teachers** (frozen, self-supervised, `--teacher-arch`): `mocov3_r50` (default; MoCo v3 ResNet-50, 1000 epochs,
+`https://dl.fbaipublicfiles.com/moco-v3/r-50-1000ep/r-50-1000ep.pth.tar`), `mocov3_vit`, `byol_r50`, `swav_r50`,
+`barlow_twins_r50`.
+
+**Students** (`--student-arch`): `resnet18` (used for all results here), `resnet34`, `mobilenetv3_large`. Only the
+backbone is kept for fine-tuning / linear probing; the projection head, MHSA and cross-attention block are discarded.
+
+**Trained backbones** (ResNet-18, MoCo v3 R50 teacher, ImageNet-100, cached center-crop linear probe, final-epoch
+top-1) are stored under `results/`, as `r18_backbone.pth` and `r18_backbone_d2.pkl` (detectron2 format):
+
+| Run | Folder | Top-1 (%) |
+|---|---|---|
+| PCD base model | `results/pcd_base_model` | 75.98 |
+| PCD-DN (dense negatives) | `results/dense_negatives_dn` | 75.76 |
+| Cross-attention (30 ep) | `results/cross_attention_cka` | 76.12 |
+| A2: pooled queue + FN filter (50 ep) | `results/ablations/A2_pooled_queue_fn_filter` | 76.50 |
+| A3 | `results/ablations/A3_pooled_queue_intra_neg` | 76.96 |
+| A4 | `results/ablations/A4_ablation` | 75.94 |
+| PCD / PCD-region / PCD-region k=1 (20 ep) | `results/region_level_pcd/runs/` | 65.72 / 65.46 / 62.44 |
+
+The runs use different schedules (epochs, batch size) and platforms, so the rows are not a controlled comparison; the
+20-epoch region runs in particular are short-schedule results.
+
+## Hardware
+Trained and tested on three platforms:
+* **Google Colab**: 1x NVIDIA T4 (16 GB), 2 CPUs.
+* **Kaggle**: 2x NVIDIA T4 (16 GB each), 4 CPUs.
+* **Slurm cluster**: 1x NVIDIA RTX 6000 Ada, up to 40 CPUs, 24 h per job.
+
+Batch size is 128 per 16 GB GPU on Colab/Kaggle and 256 global on the cluster, with fp16/bf16 AMP. See the top-level
+`README.md` for setup and run commands for each platform.

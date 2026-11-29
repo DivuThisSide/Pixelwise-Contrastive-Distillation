@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.pth.tar
+/code/runs/
+/code/ckpt/
+/code/slurm_logs/

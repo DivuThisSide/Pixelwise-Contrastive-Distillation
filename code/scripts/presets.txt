@@ -1,0 +1,41 @@
+# name | extra main_pcd.py args ({delta} = calibrated false-negative threshold)
+# Single source of truth for scripts/run_pcd_dn_ablation.sh, scripts/slurm_pcd.sbatch and the notebook.
+#
+# --- paper reproduction ---
+pcd           |
+pcd_nomhsa    | --no-mhsa
+pcd_cross     | --pair-mode cross
+#
+# --- PCD-DN, full model ---
+dn_full       | --queue-mode pixel --intra-neg --fn-threshold {delta}
+#
+# --- PCD-DN, leave-one-out ablation (each drops one component of dn_full) ---
+dn_intra_fn   | --intra-neg --fn-threshold {delta}
+dn_pixq_fn    | --queue-mode pixel --fn-threshold {delta}
+dn_pixq_intra | --queue-mode pixel --intra-neg
+#
+# --- PCD-DN, single components (each added to vanilla PCD) ---
+dn_pixq       | --queue-mode pixel
+dn_intra      | --intra-neg
+dn_fn         | --fn-threshold {delta}
+dn_bothq      | --queue-mode both
+#
+# --- PCD-SP: teacher-graded soft positives inside the image (no radius, no intra threshold) ---
+dn_softpos       | --soft-pos
+dn_softpos_pixq  | --queue-mode pixel --soft-pos
+dn_softpos_fnq   | --queue-mode pixel --soft-pos --fn-threshold {delta} --fn-scope queue
+#
+# --- PCD-R: region-level contrast, regions = k-means clusters of the teacher map (DetCon-style) ---
+pcd_region         | --region-weight 1.0
+pcd_region_k1      | --region-weight 1.0 --region-k 1
+dn_softpos_region  | --soft-pos --region-weight 1.0
+#
+# --- false-negative filter scope (the queue-calibrated threshold removes ~43% of far intra negatives) ---
+dn_full_fnq   | --queue-mode pixel --intra-neg --fn-threshold {delta} --fn-scope queue
+#
+# --- cross-attention distillation (novelty 2): q = student tokens, k/v = teacher map ---
+# CKA variants of the proposal: no attention = pcd_nomhsa, self-attention only = pcd, self+cross = pcd_xattn
+pcd_xattn        | --xattn
+pcd_xattn_leak   | --xattn --xattn-kv target
+pcd_xattn_drop   | --xattn --xattn-drop 0.5
+pcd_xattn_nomhsa | --no-mhsa --xattn

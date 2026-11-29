@@ -1,0 +1,11 @@
+# Tested setup: Python 3.11, CUDA 12.4 wheels (install torch/torchvision first, see README "Setup")
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0
+torchvision==0.21.0
+timm
+loguru
+huggingface_hub
+pyarrow
+pillow
+numpy
+matplotlib   # analysis / figures only

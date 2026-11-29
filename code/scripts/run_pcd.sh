@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Models: all taken from the original PCD paper (ICCV 2023): MoCo v3 ResNet-50 teacher (frozen) -> ResNet-18 student.
+# Hardware: Google Colab (1x T4), Kaggle (2x T4), Slurm cluster (1x RTX 6000 Ada, 40 CPUs, 24 h per job).
 # PCD pre-training + backbone export + linear probe, on all visible GPUs of one node.
 #   DATA=/data/imagenet100 NAME=pcd_baseline bash scripts/run_pcd.sh [extra main_pcd.py args]
 # e.g. ablation without MHSA:   NAME=pcd_nomhsa  bash scripts/run_pcd.sh --no-mhsa

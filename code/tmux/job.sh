@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Models: all taken from the original PCD paper (ICCV 2023): MoCo v3 ResNet-50 teacher (frozen) -> ResNet-18 student.
+# Hardware: Google Colab (1x T4), Kaggle (2x T4), Slurm cluster (1x RTX 6000 Ada, 40 CPUs, 24 h per job).
 # The job that runs inside the tmux "train" window. Normally started by tmux/start.sh, not by hand.
 # Safe to re-run: finished runs (DONE) are skipped and unfinished ones resume from checkpoint_last.
 set -uo pipefail

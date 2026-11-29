@@ -1,6 +1,8 @@
 """Converted from pcd_colab_kaggle.ipynb. Cell markers (# %%) work in VS Code / Spyder / PyCharm.
 The notebook embedded the whole repo as a base64 git bundle; this script uses the repo in this folder instead
 (or clones it on Kaggle/Colab).
+Models: all taken from the original PCD paper (ICCV 2023): MoCo v3 ResNet-50 teacher (frozen) -> ResNet-18 student.
+Hardware: Google Colab (1x T4), Kaggle (2x T4), Slurm cluster (1x RTX 6000 Ada).
 """
 
 # %% [markdown]

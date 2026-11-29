@@ -1,0 +1,22 @@
+inject 2D rotary position embeddings into that MHSA block — either the original RoFormer formulation adapted per-axis, or the purpose-built "Rotary Position Embedding for Vision Transformer" (RoPE-Mixed) work, which was validated on the same benchmark trio PCD uses (ImageNet classification, COCO detection, ADE20k/CityScapes-style segmentation). The conceptual study here isn't "does the AP go up" — it's: what does adding relative-position awareness change about what the attention module is doing? You'd want to re-run PCD's own ERF visualization (Fig. 2) with and without RoPE to see whether the receptive field grows isotropically (uniform blob, as content-only attention would suggest) or becomes direction/distance-structured. You could also examine whether the attention maps start to resemble the "corresponding pixel" structure that the contrastive loss itself is built on — since PCD's positive pairs are defined by spatial correspondence between student and teacher, it would be a nice closed loop if position-aware attention made the student's internal pixel relationships mirror that same correspondence logic, rather than the two mechanisms (loss vs. attention) working on totally different bases (spatial vs. purely learned content similarity).
+
+Idea 1: Position-aware MHSA
+
+Step 1 — Get the baseline running.
+Clone the official repo, load the ResNet-50/MoCo-v3 teacher checkpoint and ResNet-18 student setup exactly as described in Sec. 3.2. You don't need the full 100-epoch/1024-batch ImageNet run to do this study — a shortened schedule (10–20 epochs, or a subset like ImageNet-100) is enough to get an attention module that's learned something meaningful; the point isn't SOTA numbers, it's having a real trained MHSA block to interrogate.
+
+Step 2 — Implement 2D RoPE inside the existing MHSA block.
+The module already treats each spatial location as a token (H×W tokens, embedding dim 64/head). Before the Q·K dot product, apply rotation matrices keyed on each token's (x, y) grid coordinate. Two variants worth trying, both well-specified in the reading list:
+
+Axial 2D-RoPE: split each head's dimension in half, rotate one half by the x-coordinate's angle, the other half by y's — this is the straightforward extension of RoFormer's 1D scheme.
+RoPE-Mixed (Heo et al.): learnable mixed-axis frequencies, shown to help specifically on COCO detection and segmentation-style tasks, which is why it's the stronger comparison point for PCD.
+Keep everything else in the MHSA block (heads=8, dim=64, output projection) untouched so the position encoding is the only variable.
+
+Step 3 — Don't stop at re-running Fig. 2.
+Reuse PCD's own ERF tool (they cite Luo et al. 2016 — gradient-magnitude backprop from a center output pixel to the input) but produce it for three variants: no-MHSA, MHSA-no-position (their original), MHSA+RoPE. This gives you a direct visual answer to "does position encoding change the shape of the ERF gain, not just its size."
+
+Step 4 — The actual diagnostic (this is the conceptual core).
+Pull the raw attention weight matrices from the trained MHSA block for a batch of images. For every query-key token pair, compute their spatial (Euclidean) distance in the grid, and plot attention weight against distance — aggregated across many images as a 2D histogram or binned curve. Do this for both variants. The no-position version should show a flat or noisy relationship (attention is purely content-driven, oblivious to distance). If RoPE is doing real work, you should see attention concentrate/decay structurally with distance and direction. That plot, not a benchmark table, is your deliverable — it's a direct, visual test of whether "position-aware attention" is doing anything conceptually different from what PCD shipped with.
+
+Step 5 (optional but strengthens it) — Tie it back to the correspondence structure of the loss.
+PCD's contrastive loss defines positive pairs as identical spatial location between student and teacher. Check whether RoPE-augmented attention weights correlate with which pixels end up as "hard positives/negatives" in the contrastive loss (e.g., are high-attention pairs also pairs the loss is straining to separate/attract?). This connects the architectural change to the paper's own stated mechanism instead of floating alongside it.

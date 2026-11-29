@@ -1,0 +1,5 @@
+variant,pretrain_epochs,pretrain_steps,gpus,probe_top1_final,probe_top1_best,probe_top5_final,top1_95ci_pm
+PCD,20,3280,3,65.72,65.72,88.00,1.32
+PCD-region,20,3280,3,65.46,65.58,88.50,1.32
+PCD-region k=1,20,3280,3,62.44,62.44,86.60,1.34
+PCD-xattn,30,14820,1,76.12,76.12,93.10,1.18

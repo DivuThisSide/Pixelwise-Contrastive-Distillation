@@ -1,0 +1,87 @@
+Cross-attention distillation: let the student "look at" the teacher, not just get compared to it.
+
+Right now PCD's information flow is strictly one-directional and post-hoc: student and teacher run independent forward passes, and the only place they ever interact is inside the contrastive loss at the very end (Eq. 3–4). The student's MHSA module only relates the student's own pixels to each other — it has zero access to the teacher's feature map while it's computing its representation.
+
+That's a real architectural choice with an NMT-flavored alternative sitting right next to it. The "evolution from RNNs to Transformers" framing in your reading list is really the story of encoder-decoder cross-attention: a decoder token doesn't just self-attend to other decoder tokens, it attends directly into the encoder's memory before producing its output. PCD's student module is structurally like a decoder that's been given self-attention but denied the cross-attention half of that picture — the teacher's feature map is sitting right there, computed and available, and never used as an attention target.
+
+The architecture: insert a cross-attention layer into the student's projection head, where student pixel-tokens are queries and the teacher's (SpatialAdaptor-processed) pixel-tokens are keys/values — exactly the encoder-decoder attention pattern, just with "encoder" replaced by "teacher backbone." This sits alongside (or replaces) the existing self-attention MHSA block. Practically: teacher features are already computed for the loss anyway, so this doesn't need a second forward pass — you're just also feeding them into the student's attention stage before the loss, rather than only after.
+
+Why this is a conceptual study, not a metric hunt. The interesting question isn't "does AP go up" — it's a genuine architectural tension: PCD's whole design is careful to keep the student's inference-time backbone independent of the teacher (the MHSA module is discarded after pretraining, so the deployed model never needs the teacher). Cross-attention to the teacher risks quietly breaking that principle — if the student's backbone learns to rely on "peeking" at teacher features through the cross-attention layer, it might produce features that look great pre-loss but that the backbone itself never actually learned to generate unassisted, since the shortcut gets deleted at fine-tuning time. That's directly analogous to exposure bias / teacher-forcing pathologies in NMT decoders, where a model trained with constant access to ground truth (or here, teacher features) can underperform once that crutch is removed at inference.
+
+So the actual investigation is: does forcing the backbone to route through a discarded cross-attention module produce a different kind of representation than PCD's current loss-only alignment — specifically, does the backbone's own features (probed before the cross-attention layer, ignoring the discarded module entirely) become more teacher-like, less teacher-like, or unchanged? You'd compare student backbone features (not the discarded head's features) across three variants — no attention, self-attention only (current PCD), self+cross-attention — using representational similarity (CKA) against the teacher, independent of any downstream task score. If cross-attention backbone features are more teacher-aligned, that's evidence the backbone is genuinely absorbing more structure through the richer training signal. If they're no more aligned (or the cross-attention module ends up doing all the work while the backbone coasts), that's evidence of the shortcut-learning failure mode — a real, publishable negative result about when direct teacher-access architectures help vs. hurt self-supervised distillation, and a natural companion finding to PCD's own claim that removing the teacher's projection head (their SpatialAdaptor motivation) loses real knowledge.
+
+Implementation: Cross-attention distillation
+
+Step 1 — Baseline (same as before).
+Get vanilla PCD training end-to-end: ResNet-50/MoCo-v3 teacher (frozen, momentum-updated), ResNet-18 student, SpatialAdaptor-modified teacher projection head, student's existing self-attention MHSA block. Shortened schedule is fine — you need a working reference to diff against, not SOTA numbers.
+
+Step 2 — Where exactly to insert cross-attention, and the leakage trap to avoid.
+
+The dangerous naive version: let cross-attention keys/values come from teacher's projected output t — the exact tensor the contrastive loss targets. Do that and the model can trivially satisfy the loss by having the cross-attention block copy t straight through (value ≈ target), without the backbone learning anything. This is the single biggest implementation risk, so the design choice that avoids it is important: source K/V from the teacher's raw backbone features (pre-SpatialAdaptor, pre-projection), while the loss target stays the SpatialAdaptor-projected t. Different tensors — the model can't cheat by copying.
+
+Block structure (standard decoder-layer pattern, since that's literally the analogy motivating this):
+
+student pixel-tokens (from backbone)
+        │
+   [self-attention]   (existing PCD MHSA — keep as-is)
+        │
+   [cross-attention]   Q = student tokens
+        │              K, V = teacher backbone tokens (pre-adaptor)
+        │              (bilinear-interpolated to match student's H×W, as PCD already does for size mismatches)
+        │
+   [projection head φ]  → output compared against t in contrastive loss
+
+Rough module:
+
+python
+class CrossAttentionBlock(nn.Module):
+    def __init__(self, dim=256, heads=8):
+        super().__init__()
+        self.q_proj = nn.Linear(dim, dim)
+        self.k_proj = nn.Linear(dim, dim)   # applied to teacher backbone features
+        self.v_proj = nn.Linear(dim, dim)
+        self.out_proj = nn.Conv2d(dim, dim, 1)
+        self.heads = heads
+
+    def forward(self, student_tokens, teacher_tokens):
+        # student_tokens: [B, N_s, C]   teacher_tokens: [B, N_t, C] (interpolated to N_s if needed)
+        q = self.q_proj(student_tokens)
+        k = self.k_proj(teacher_tokens.detach())   # teacher already frozen, but detach defensively
+        v = self.v_proj(teacher_tokens.detach())
+        attn = multi_head_attention(q, k, v, heads=self.heads)
+        return student_tokens + attn   # residual, same pattern as decoder cross-attn
+
+Feed teacher_tokens from the backbone's raw output (before their Conv–BN–CW-ReLU–Conv SpatialAdaptor stage), reshaped to [B, H*W, C] and bilinearly interpolated to the student's spatial resolution — you already have this interpolation utility in PCD's codebase for size-mismatched teacher/student pairs.
+
+Step 3 — Training loop change.
+Minimal: you already compute the teacher's raw backbone output on the way to building t (SpatialAdaptor is applied on top of that raw output). Just expose that intermediate tensor and route it into the new cross-attention block alongside the student's self-attention output. No second forward pass needed — everything is already computed.
+
+Discard the cross-attention block at fine-tuning time exactly like they discard the self-attention MHSA — only the backbone gets kept.
+
+Step 4 — The actual diagnostic (this is the point of the exercise).
+
+Build a fixed probing set (e.g. a few thousand held-out ImageNet or COCO images, untouched by training). For each of the three variants — no-attention, self-attention-only (original PCD), self+cross-attention — extract:
+
+Backbone features (before any projection head/attention module — this is what survives into fine-tuning)
+Post-attention features (what the loss actually sees during pretraining, including the soon-to-be-discarded modules)
+
+Compute linear CKA between each of these and the teacher's backbone features, on the same probing set:
+
+python
+def linear_cka(X, Y):
+    X = X - X.mean(0, keepdim=True)
+    Y = Y - Y.mean(0, keepdim=True)
+    hsic = (X.T @ Y).norm() ** 2
+    norm_x = (X.T @ X).norm()
+    norm_y = (Y.T @ Y).norm()
+    return hsic / (norm_x * norm_y)
+
+Now compare two numbers per variant: CKA(backbone, teacher) vs CKA(post-attention, teacher).
+
+If cross-attention helps for real: CKA(backbone, teacher) should be noticeably higher for the cross-attention variant than for self-attention-only PCD — the backbone itself absorbed more teacher-like structure.
+If it's shortcut learning: CKA(post-attention, teacher) will look great (near-trivial, since it had direct access to teacher features), but CKA(backbone, teacher) will barely move from the self-attention-only baseline — meaning all the apparent "improvement" lived in a module you're about to throw away.
+
+That backbone-vs-post-attention CKA gap, compared across the three variants, is your headline result — it's a direct, quantitative test of whether giving the student direct access to the teacher produces real learning or a discardable crutch, without needing a single downstream fine-tuning run to get a meaningful answer.
+
+Step 5 — Cheap sanity control.
+Freeze the trained backbone, re-attach a freshly initialized cross-attention block, and see how quickly/well it can align to the teacher using only the already-frozen backbone's features as queries. If a random new cross-attention head can match the "trained" one's performance almost immediately, that's further confirmation the backbone did the real work — if it takes much longer or plateaus lower, that also tells you something about how much structure was actually pushed into the backbone versus parked in the attention weights.

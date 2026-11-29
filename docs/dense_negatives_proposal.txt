@@ -1,0 +1,15 @@
+Dense, spatially-aware negatives (my top pick)
+
+Three observations from the paper’s own setup:
+
+Positives and negatives come from different distributions. Positives are pixel features. Negatives in the queue are globally pooled, averaged teacher vectors. The paper argues that mismatched distributions hurt (Table 3, variant a), and the same argument applies to the negatives.
+Nothing forces the student to tell apart positions within the same image. All negatives come from other images, so the student can lower the loss by recognizing scene-level content. That undermines the “pixel-level” claim.
+Scaling down to ImageNet-100 makes false negatives worse. A 65,536-entry queue holds many same-class images, since only about 1% of ImageNet-100 is a given class (vs 0.1% for ImageNet-1K).
+
+The method has three parts:
+
+Enqueue a few randomly sampled teacher pixel features per image instead of (or alongside) the pooled vector.
+Add intra-image negatives: other pixels of the same teacher map, masked to exclude nearby positions, which are likely the same object.
+Mask any negative whose similarity to the positive exceeds a threshold, to filter false negatives.
+
+It needs about 30 lines of change, and it ablates cleanly (pooled vs pixel queue, with and without intra-image negatives, with and without false-negative filtering). Name it something like “PCD-DN”.
